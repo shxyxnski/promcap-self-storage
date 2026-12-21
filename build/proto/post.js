@@ -116,7 +116,7 @@
     const span = (v, p) => { const a = v.map(Math.abs).sort((x, y) => x - y); return v.every((x) => x > 0) ? 'up ' + p(a[0]) + ' to ' + p(a[2]) : v.every((x) => x < 0) ? 'down ' + p(a[0]) + ' to ' + p(a[2]) : 'between ' + sgn(Math.min(...v)) + ' and ' + sgn(Math.max(...v)); };
     const h = document.createElement('section'); h.className = 'yard' + (allRows ? ' all' : ''); h.setAttribute('aria-label', 'Covered companies');
     h.innerHTML = '<h2>The three stocks are ' + span(r1, p0) + ' over a year; like-for-like revenue is ' + span(lf, p1) + '</h2>' +
-      '<div class="ovc" data-toc="Share prices"><div id="pcOv_w"></div><p class="src">Share prices rebased to 100, local currency, dividends excluded. Dashed: iShares European Property Yield ETF. ' + esc(LIVE.status) + '.</p></div>' +
+      '<div class="ovc" data-toc="Share prices"><div id="pcOv_w"></div><p class="src">Share prices rebased to 100 (1D: change since the previous close), local currency, dividends excluded. Dashed: iShares European Property Yield ETF. ' + esc(LIVE.status) + '.</p></div>' +
       '<div class="ledger"><div class="lr lh"><div class="ll"></div>' + KEYS.map((k) => '<a class="lv" data-k="' + k + '" href="#tab-' + k + '"><span class="nm">' + esc(CO[k].short) + '</span><span class="pr">' + pxFmt(k, CO[k].px) + ' ' + arrow(dayChg(k)[0]) + '</span></a>').join('') + '</div>' +
       G.map((g) => '<div class="lg' + (g[2] ? ' xtra' : '') + '"><h3>' + g[0] + '</h3>' + g[1].map((r) => '<div class="lr ' + (r[3] || '') + '"><div class="ll">' + r[0] + '</div>' + KEYS.map((k) => '<div class="lv">' + r[1](k, CO[k]) + '</div>').join('') + '</div>').join('') + '</div>').join('') + '</div>' +
       '<button class="morebtn" aria-expanded="' + allRows + '">' + (allRows ? 'Show fewer figures' : 'Show all figures') + '</button>';
@@ -140,6 +140,8 @@
     el.addEventListener('click', (e) => { if (!e.target.closest('a,button')) flip(); }); el.addEventListener('keydown', (e) => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(); } }); }
   function fold(id) {
     const d = document.getElementById('doc'); if (!PHONE.matches) return;
+const SN = { IPRP: 'Property ETF', SSS: 'Stor-Age', CITY: 'Cityvarasto', SRE: 'Sirius', REN: 'Renta', STOXX: 'STOXX 600' };
+    d.querySelectorAll('.chip[data-k]').forEach((c) => { const m = SN[c.dataset.k]; if (m) c.childNodes.forEach((n) => { if (n.nodeType === 3 && n.data.trim()) n.data = m + ' '; }); });
     [...d.querySelectorAll('.cap')].filter((c) => !c.closest('.phead')).forEach((c, i) => {
       const act = c.querySelector('.act'); if (act) act.remove();
       const t = c.textContent.trim().replace(/^\d+\.\s*/, ''), key = id + '|' + t, box = document.createElement('details'); box.className = 'fold';

@@ -256,7 +256,7 @@ html.proto[data-theme=dark]{color-scheme:dark;
   .proto .doc h2,.proto .doc .yard h2{font-size:26px;line-height:1.16;letter-spacing:-.025em;min-height:0}
   .proto .doc .lede{font-size:15.5px;margin:10px 0 22px}
   .yard{margin-bottom:34px}
-  .ovc .chips .note{display:none}.ovc .chips{gap:0 16px}.ovc{margin-top:18px}.ovc .chart{height:270px}.lv small .w{display:none}.lv small .s{display:inline}.lr.lead .lv{font-size:23px}
+  .proto .chips{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-bottom:8px}.proto .chips .note{display:none}.proto .chip{min-height:38px;min-width:0;font-size:14px;white-space:nowrap}.proto .chip i{flex:none}.proto .chip .r{margin-left:auto}.proto .chip .r .chg{font-size:13px}.ovc{margin-top:18px}.ovc .chart,.proto .chart.tall{height:310px}.lv small .w{display:none}.lv small .s{display:inline}.lr.lead .lv{font-size:23px}
   .lh .nm{font-size:16px}.lh .pr{font-size:13.5px}.lh .pr .chg{display:block}
   .meas{margin:12px 0 6px;gap:0 18px}.meas .mlab{flex-basis:100%;font-size:14px}.meas button{min-height:44px;font-size:15px}
   .fr{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}

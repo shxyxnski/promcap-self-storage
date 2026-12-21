@@ -1661,7 +1661,7 @@ html.proto[data-theme=dark]{color-scheme:dark;
   .proto .doc h2,.proto .doc .yard h2{font-size:26px;line-height:1.16;letter-spacing:-.025em;min-height:0}
   .proto .doc .lede{font-size:15.5px;margin:10px 0 22px}
   .yard{margin-bottom:34px}
-  .ovc .chips .note{display:none}.ovc .chips{gap:0 16px}.ovc{margin-top:18px}.ovc .chart{height:270px}.lv small .w{display:none}.lv small .s{display:inline}.lr.lead .lv{font-size:23px}
+  .proto .chips{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-bottom:8px}.proto .chips .note{display:none}.proto .chip{min-height:38px;min-width:0;font-size:14px;white-space:nowrap}.proto .chip i{flex:none}.proto .chip .r{margin-left:auto}.proto .chip .r .chg{font-size:13px}.ovc{margin-top:18px}.ovc .chart,.proto .chart.tall{height:310px}.lv small .w{display:none}.lv small .s{display:inline}.lr.lead .lv{font-size:23px}
   .lh .nm{font-size:16px}.lh .pr{font-size:13.5px}.lh .pr .chg{display:block}
   .meas{margin:12px 0 6px;gap:0 18px}.meas .mlab{flex-basis:100%;font-size:14px}.meas button{min-height:44px;font-size:15px}
   .fr{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
@@ -1820,10 +1820,29 @@ window.__dk = (c) => { if (!window.__DARK) return c; if (Array.isArray(c)) retur
   const Base = Chart, calm = matchMedia('(prefers-reduced-motion: reduce)');
   const isPrice = (cfg) => cfg.type === 'line' && cfg.data.datasets.some((d) => d._k);
   window.__reveal = new Set();                       // chart ids whose next draw should wipe in (set when the reader changes the period)
+  // phones: about 50 points a line instead of 100-260, thinner strokes, full width, an axis that hugs the lines
+  // equal distance on the axis = equal time. Old prices are weekly and recent ones daily, and thin stocks skip five-minute bars, so points are placed on an even time grid
+  function even(cfg) {
+    const D = cfg.data, La = D.labels, phone = innerWidth < 720; if (La.length < 8) return;
+    const day = /^\d{4}-\d\d-\d\d$/.test(La[0]), T = La.map((l) => day ? Date.parse(l) / 864e5 : +l.slice(0, 2) * 60 + +l.slice(3, 5)), t0 = T[0], t1 = T[T.length - 1], span = t1 - t0;
+    const step = phone ? Math.max(span / 50, day ? 1 : 5) : day ? (span > 400 ? 7 : 0) : 5; if (!step || (phone && La.length < 40 && day)) return;
+    const N = Math.round(span / step), ends = Array.from({ length: N + 1 }, (_, i) => i === N ? t1 : t0 + i * step), idx = ends.map(() => []); let b = 0;
+    T.forEach((t, i) => { while (b < N && t > ends[b] + 1e-6) b++; idx[b].push(i); });
+    const name = (t) => day ? new Date(Math.round(t) * 864e5).toISOString().slice(0, 10) : String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.round(t % 60)).padStart(2, '0');
+    D.datasets.forEach((d) => { const src = d.data; d.data = idx.map((g) => { for (let j = g.length - 1; j >= 0; j--) if (src[g[j]] != null) return src[g[j]]; return null; }); d.spanGaps = true; });
+    D.labels = idx.map((g, i) => g.length ? La[g[g.length - 1]] : name(ends[i]));
+  }
+  function slim(cfg) {
+    const D = cfg.data, y = cfg.options.scales && cfg.options.scales.y, x = cfg.options.scales && cfg.options.scales.x, multi = D.datasets.filter((d) => d._k).length > 1;
+    D.datasets.forEach((d) => { if (d._k) d.borderWidth = d.borderDash && d.borderDash.length ? 1.2 : 1.8; d.cubicInterpolationMode = 'monotone'; });
+    if (y && y.min == null && multi) { const v = D.datasets.filter((d) => !d.hidden).flatMap((d) => d.data).filter((q) => q != null); if (v.length) { const lo = Math.min(...v), hi = Math.max(...v), p = (hi - lo) * .06 || 1; y.min = lo - p; y.max = hi + p; y.ticks.includeBounds = false; } }
+    if (y) y.ticks.maxTicksLimit = 6; if (x) x.ticks.maxTicksLimit = 5;
+    cfg.options.layout = { padding: { right: multi ? 6 : 46, top: 6 } }; cfg.$bare = multi;
+  }
   class PC2 extends Base {
     constructor(el, cfg) {
       const id = el && el.id, o = cfg.options = cfg.options || {}; if (window.__DARK) cfg.data.datasets.forEach((d) => { d.borderColor = window.__dk(d.borderColor); d.backgroundColor = window.__dk(d.backgroundColor); });
-      if (isPrice(cfg)) { cfg.$price = 1; cfg.data.datasets.forEach((d) => { if (d.borderColor === '#1f8a4c') d.borderColor = window.__dk('#1f6a84'); }); if (o.scales && o.scales.y) { o.scales.y.border = { display: false }; o.scales.y.ticks = Object.assign({ maxTicksLimit: 7, padding: 8 }, o.scales.y.ticks); } o.layout = { padding: { right: innerWidth < 720 ? 76 : 82, top: 6 } }; }
+      if (isPrice(cfg)) { cfg.$price = 1; cfg.data.datasets.forEach((d) => { if (d.borderColor === '#1f8a4c') d.borderColor = window.__dk('#1f6a84'); }); if (o.scales && o.scales.y) { o.scales.y.border = { display: false }; o.scales.y.ticks = Object.assign({ maxTicksLimit: 7, padding: 8 }, o.scales.y.ticks); } o.layout = { padding: { right: 82, top: 6 } }; even(cfg); if (innerWidth < 720) slim(cfg); }
       super(el, cfg);
       if (window.__reveal.delete(id) && !calm.matches) {
         const t0 = performance.now(), step = (t) => { if (!this.ctx) return; const p = Math.min(1, (t - t0) / 650); this.$wipe = 1 - Math.pow(1 - p, 3); this.draw(); if (p < 1) requestAnimationFrame(step); else { this.$wipe = null; this.draw(); } };
@@ -1846,9 +1865,9 @@ window.__dk = (c) => { if (!window.__DARK) return c; if (Array.isArray(c)) retur
       ch.data.datasets.forEach((d, i) => { if (!ch.isDatasetVisible(i)) return; if (d._k) n++; const m = ch.getDatasetMeta(i).data; for (let j = d.data.length - 1; j >= 0; j--) if (d.data[j] != null && m[j]) { L.push({ y: m[j].y, x: m[j].x, d, v: d.data[j] }); break; } });
       L.sort((p, q) => p.y - q.y); L.forEach((l, i) => { l.ty = i && l.y < L[i - 1].ty + 14 ? L[i - 1].ty + 14 : l.y; });
       x.save(); x.textBaseline = 'middle'; x.textAlign = 'left';
-      L.forEach((l) => { const ref = !l.d._k; x.fillStyle = l.d.borderColor; if (!ref) { x.beginPath(); x.arc(l.x, l.y, 3, 0, 7); x.fill(); }
+      L.forEach((l) => { const ref = !l.d._k; x.fillStyle = l.d.borderColor; if (!ref) { x.beginPath(); x.arc(l.x, l.y, 3, 0, 7); x.fill(); } if (ch.config._config.$bare) return;
         x.font = (ref || SHORT[l.d._k] === undefined || l.d.borderDash && l.d.borderDash.length ? '400' : '600') + ' 11px Geist, Helvetica, Arial, sans-serif'; if (l.d._k === 'BYG') x.fillStyle = window.__DARK ? '#edbd2a' : '#8a6700';
-        x.fillText(ref ? l.d.label.replace('Mean target', 'Target') : n === 1 ? Number(l.v).toLocaleString('en-GB', { maximumFractionDigits: l.v < 100 ? 2 : 1 }) : SHORT[l.d._k] || l.d.label, a.right + 8, Math.min(l.ty, a.bottom)); });
+        x.fillText(ref ? l.d.label.replace('Mean target', 'Target').replace('Previous close', innerWidth < 720 ? 'Prev.' : 'Prev. close') : n === 1 ? Number(l.v).toLocaleString('en-GB', { maximumFractionDigits: l.v < 100 ? 2 : 1 }) : SHORT[l.d._k] || l.d.label, a.right + 8, Math.min(l.ty, a.bottom)); });
       x.restore();
     }
   });
@@ -3052,7 +3071,7 @@ function intraChart(id, keys, P, box) {
     const span = (v, p) => { const a = v.map(Math.abs).sort((x, y) => x - y); return v.every((x) => x > 0) ? 'up ' + p(a[0]) + ' to ' + p(a[2]) : v.every((x) => x < 0) ? 'down ' + p(a[0]) + ' to ' + p(a[2]) : 'between ' + sgn(Math.min(...v)) + ' and ' + sgn(Math.max(...v)); };
     const h = document.createElement('section'); h.className = 'yard' + (allRows ? ' all' : ''); h.setAttribute('aria-label', 'Covered companies');
     h.innerHTML = '<h2>The three stocks are ' + span(r1, p0) + ' over a year; like-for-like revenue is ' + span(lf, p1) + '</h2>' +
-      '<div class="ovc" data-toc="Share prices"><div id="pcOv_w"></div><p class="src">Share prices rebased to 100, local currency, dividends excluded. Dashed: iShares European Property Yield ETF. ' + esc(LIVE.status) + '.</p></div>' +
+      '<div class="ovc" data-toc="Share prices"><div id="pcOv_w"></div><p class="src">Share prices rebased to 100 (1D: change since the previous close), local currency, dividends excluded. Dashed: iShares European Property Yield ETF. ' + esc(LIVE.status) + '.</p></div>' +
       '<div class="ledger"><div class="lr lh"><div class="ll"></div>' + KEYS.map((k) => '<a class="lv" data-k="' + k + '" href="#tab-' + k + '"><span class="nm">' + esc(CO[k].short) + '</span><span class="pr">' + pxFmt(k, CO[k].px) + ' ' + arrow(dayChg(k)[0]) + '</span></a>').join('') + '</div>' +
       G.map((g) => '<div class="lg' + (g[2] ? ' xtra' : '') + '"><h3>' + g[0] + '</h3>' + g[1].map((r) => '<div class="lr ' + (r[3] || '') + '"><div class="ll">' + r[0] + '</div>' + KEYS.map((k) => '<div class="lv">' + r[1](k, CO[k]) + '</div>').join('') + '</div>').join('') + '</div>').join('') + '</div>' +
       '<button class="morebtn" aria-expanded="' + allRows + '">' + (allRows ? 'Show fewer figures' : 'Show all figures') + '</button>';
@@ -3076,6 +3095,8 @@ function intraChart(id, keys, P, box) {
     el.addEventListener('click', (e) => { if (!e.target.closest('a,button')) flip(); }); el.addEventListener('keydown', (e) => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(); } }); }
   function fold(id) {
     const d = document.getElementById('doc'); if (!PHONE.matches) return;
+const SN = { IPRP: 'Property ETF', SSS: 'Stor-Age', CITY: 'Cityvarasto', SRE: 'Sirius', REN: 'Renta', STOXX: 'STOXX 600' };
+    d.querySelectorAll('.chip[data-k]').forEach((c) => { const m = SN[c.dataset.k]; if (m) c.childNodes.forEach((n) => { if (n.nodeType === 3 && n.data.trim()) n.data = m + ' '; }); });
     [...d.querySelectorAll('.cap')].filter((c) => !c.closest('.phead')).forEach((c, i) => {
       const act = c.querySelector('.act'); if (act) act.remove();
       const t = c.textContent.trim().replace(/^\d+\.\s*/, ''), key = id + '|' + t, box = document.createElement('details'); box.className = 'fold';
