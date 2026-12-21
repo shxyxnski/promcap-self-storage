@@ -240,7 +240,7 @@ function legend() {
   }
   const cnt = (g) => ST.filter((r) => r.g === g).length;
   h += '<div class="lg-t" style="margin-top:' + (L0.none ? 0 : 10) + 'px">Stores (exact locations)</div>' + GROUPS.map((g) => '<label class="lg-row' + (state.grp.has(g) ? '' : ' off') + '"><input type="checkbox" data-g="' + g + '"' + (state.grp.has(g) ? ' checked' : '') + '> <span class="opdot sm" style="background:' + SG[g].color + ';border-radius:50%"></span> ' + esc(SG[g].name) + ' <span class="lg-n">' + fmt(cnt(g)) + '</span></label>').join('') +
-    '<p class="note">Big Yellow: 77 of 115 stores located; Safestore: UK only (Paris and continental stores not yet located). Private chains: Access, UK Storage Co, Homebox, Annexx, Bluespace, OhMyBox, MyPlace, Storebox.</p>';
+    '<p class="note">Big Yellow: 84 of 115 stores located. Safestore: all markets, including OhMyBox! (Spain), EasyBox (Italy, Nuveen JV) and Germany (Carlyle JV). Private chains: Access, UK Storage Co, Homebox, Annexx, Bluespace, MyPlace, Storebox.</p>';
   document.getElementById('legend').innerHTML = h;
   document.querySelectorAll('#legend input[data-g]').forEach((cb) => cb.onchange = () => { cb.checked ? state.grp.add(cb.dataset.g) : state.grp.delete(cb.dataset.g); drawStores(); });
 }
@@ -675,7 +675,7 @@ function viewPlayers(d) {
   const cnt = (g, iso) => ST.filter((r) => (g === 'BYG' ? (r.g === 'BYG' || r.g === 'ARM') : r.g === g) && r.cc === iso).length;
   const privIn = (iso) => ST.filter((r) => r.g === 'PRIV' && r.cc === iso).length;
   const card = (k, body) => '<div class="card"><div class="co" style="border-left:4px solid ' + OP_COL(k) + ';padding-left:10px"><b>' + esc(k === 'CITY' ? 'Cityvarasto' : CO[k].name) + '</b></div>' + body + '</div>';
-  const PB = ['Storebox', 'Homebox', 'Bluespace', 'MyPlace', 'Access', 'UKSC', 'Annexx', 'OhMyBox'];
+  const PB = ['Storebox', 'Homebox', 'Bluespace', 'MyPlace', 'Access', 'UKSC', 'Annexx'];
   const PINFO = { Storebox: 'Austria-founded, unstaffed micro-storage in towns', Homebox: 'Self-described French market leader (130+ centres)', Bluespace: 'Spain-focused, Madrid, Barcelona, Basque Country', MyPlace: 'German and Austrian cities', Access: 'UK, London-weighted', UKSC: 'UK regions', Annexx: 'French regional cities', OhMyBox: 'Madrid and Barcelona' };
   const pc = (b) => { const rs = ST.filter((r) => r.b === b), by = {}; rs.forEach((r) => { by[r.cc] = (by[r.cc] || 0) + 1; }); return [rs.length, Object.entries(by).sort((a, c) => c[1] - a[1]).map(([k, n]) => k + ' ' + n).join(', ')]; };
   d.innerHTML = T('Shurgard is pan-European, Safestore is the UK plus Paris and new continental markets, Big Yellow is London', 'Ownership, footprint and the private chains that compete with the covered companies. The four largest operators hold about 28% of European occupied space (Mordor Intelligence, 2024).', 'Landscape') +

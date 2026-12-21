@@ -65,7 +65,7 @@ FOOT = {
           'BE': {'rev': 7.4, 'g': -0.005, 'lfl': -0.005, 'ss_g': -0.005, 'ss_occ': 0.911, 'occ_chg': -0.006, 'rent': 243.8, 'rent_g': -0.005},
           'DK': {'rev': 4.5, 'g': 0.048, 'lfl': 0.048, 'ss_g': 0.048, 'ss_occ': 0.925, 'occ_chg': 0.007, 'rent': 325.4, 'rent_g': 0.045}},
  'SAFE': {'GB': {'stores': 144, 'note': '83 in London and the South East'}, 'FR': {'stores': 36, 'note': 'Paris region'}, 'ES': {'stores': 17},
-          'NL': {'stores': 15}, 'BE': {'stores': 7}, 'DE': {'stores': 10, 'note': 'joint venture with Carlyle'}, 'IT': {'stores': 12, 'note': 'joint venture with Nuveen'}},
+          'NL': {'stores': 15}, 'BE': {'stores': 7}, 'DE': {'stores': 10, 'note': 'joint venture with Carlyle; store finder lists 11 (Bonn added since)'}, 'IT': {'stores': 12, 'note': 'joint venture with Nuveen'}},
  'BYG': {'GB': {'stores': 115, 'note': '91 Big Yellow + 24 Armadillo; about 75% of stores by revenue in London and its commuter towns'}},
  'CITY': {'FI': {'stores': 100, 'note': 'approximately 100 facilities at end-2025'}}}
 
@@ -186,7 +186,7 @@ EXTRA = {
 # exact store locations: All The Places (run 2026-12-05; Storebox 2026-11-14), OpenStreetMap via Photon for Big Yellow/Armadillo
 BR = {'S': 'SHUR', 'F': 'SAFE', 'Y': 'BYG', 'R': 'ARM', 'A': 'Access', 'U': 'UKSC', 'H': 'Homebox', 'X': 'Annexx', 'B': 'Bluespace', 'O': 'OhMyBox', 'M': 'MyPlace', 'T': 'Storebox'}
 STORES = []
-for fn in ['stores_big.txt', 'stores_byg.txt', 'stores_priv.txt']:
+for fn in ['stores_big.txt', 'stores_byg.txt', 'stores_safe_eu.txt', 'stores_priv.txt']:
     for ln in open(fn, encoding='utf-8'):
         p = ln.rstrip('\n').split('|')
         if len(p) < 5: continue
@@ -308,8 +308,8 @@ SOURCES = [
  ['Share price history (5 years) and benchmarks', 'Yahoo Finance; daily top-up from Alpha Vantage when the file opens', '2026-12-18', 'R', 'https://finance.yahoo.com/quote/SHUR.BR/history/', 5],
  ['FactSet consensus NTA, DPS, multiples history', 'Not yet loaded: FactSet screenshots requested', None, 'A', '', 0],
  ['Exact store locations (Shurgard, Safestore UK, private chains)', 'All The Places run 2026-12-05 (Storebox 2026-11-14), CC0', '2026-12-05', 'R', 'https://www.alltheplaces.xyz/', 60],
- ['Exact store locations (Big Yellow, Armadillo)', 'OpenStreetMap via Photon geocoder, partial (77 of 115)', '2026-12-20', 'R', 'https://www.openstreetmap.org/', 180],
- ['Safestore Paris and continental store locations', 'Not yet loaded: not in All The Places or OpenStreetMap', None, 'A', '', 0]]
+ ['Exact store locations (Big Yellow, Armadillo)', 'OpenStreetMap via Photon geocoder, plus bigyellow.co.uk store pages; partial (84 of 115)', '2026-12-21', 'R', 'https://www.openstreetmap.org/', 180],
+ ['Safestore Paris and continental store locations', 'Safestore store finders: unepieceenplus.com, nl/be/de.safestore.com, ohmybox.es, easybox.it (98 stores)', '2026-12-21', 'R', 'https://www.unepieceenplus.com/', 90]]
 
 data = {'today': TODAY, 'fx': FX, 'geo': geo, 'countries': countries, 'foot': FOOT, 'co': CO, 'lfl': LFL, 'safe_mkt': SAFE_MKT,
         'rates': RATES, 'macro': MACRO, 'upcoming': UPCOMING, 'news': NEWS, 'byg_px': BYG_PX, 'sources': SOURCES, 'quartr': QUARTR, 'extra': EXTRA, 'stores': STORES, 'px': PX, 'cons': CONS, 'logo': LOGO, 'peers': PEERS, 'peercat': PEERCAT, 'delisted': DELISTED, 'privcap': PRIVCAP, 'backer': BACKER, 'desc': DESC, 'docs': DOCS, 'fxusd': FXUSD}

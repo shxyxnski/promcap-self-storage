@@ -1,0 +1,98 @@
+F|48.859459|2.360371|FR|Paris|75003|Paris 03 - Le Marais, 74 rue Vieille du Temple
+F|48.8329|2.589203|FR|Emerainville|77184|Marne La Vallée - Emerainville, 4 Avenue Spinoza
+F|48.846052|2.659858|FR|Bussy-St-Martin|77600|Marne la Vallée - Torcy, 8/12 rue des Epinettes
+F|48.647411|2.55565|FR|Combs-la-Ville|77380|Sénart - Combs La Ville, 7 boulevard Jean Monnet
+F|48.779659|2.216307|FR|Vélizy|78140|Vélizy, 16 rue Paul Dautier
+F|48.945043|2.063898|FR|Poissy|78300|Poissy, 35 rue Charles Edouard Jeanneret
+F|48.957578|2.331408|FR|Montmagny|95360|Epinay - Montmagny, 7 bis route de Saint-Leu
+F|48.98024|2.442121|FR|Gonesse|95500|Le Bourget - Gonesse, 1 route de Bonneuil
+F|48.768188|1.975321|FR|Trappes|78190|Coignières, Route de Chartres
+F|49.045126|2.079674|FR|Pontoise|95300|Cergy - Pontoise, 12 rue Lavoisier
+F|48.98901|1.675923|FR|Buchelay|78200|Buchelay-Mantes-la-Jolie, 5 Avenue de la Garonne
+F|49.02737|2.18679|FR|Taverny|95150|Taverny, 69 Avenue des Châtaigniers
+F|48.92956|1.9732|FR|Orgeval|78630|Orgeval, 597 rue de la Maison Blanche
+F|48.6572|2.275921|FR|Longpont-sur-Orge|91310|Longpont, 56/58 avenue de la Division Leclerc
+F|48.62396|2.36425|FR|Fleury-Mérogis|91700|Fleury-Mérogis, 3 Rue Clément Ader
+F|48.833433|2.227293|FR|Boulogne-Billancourt|92100|Boulogne, 23 quai Alphonse le Gallo
+F|48.911906|2.31332|FR|Clichy|92110|Clichy, 200 quai de Clichy
+F|48.816102|2.335627|FR|Gentilly|94250|Porte d'Orléans - Gentilly, 119 avenue Paul Vaillant Couturier
+F|48.812417|2.353692|FR|Kremlin-Bicêtre|94270|Porte d'Italie - Kremlin Bicêtre, 54-56 rue de la Convention
+F|48.821679|2.392742|FR|Ivry-sur-Seine|94200|Quai d'Ivry, 31 quai Marcel Boyer
+F|48.912837|2.357456|FR|La Plaine Saint-Denis|93210|La Plaine Saint-Denis, 203 avenue du Président Wilson
+F|48.9342|2.252|FR|Colombes|92700|Colombes, 32 Avenue Kléber
+F|48.899|2.2237|FR|Nanterre|92000|La Défense, 1 rue Gerty Archimède
+F|48.909164|2.344556|FR|Saint-Ouen|93400|Porte de Clignancourt - St Ouen, 45/57 avenue Michelet
+F|48.827592|2.394486|FR|Charenton|94220|Porte de Bercy - Charenton, 20 rue Escoffier
+F|48.805355|2.328627|FR|Arcueil|94110|Porte d'Orléans - Arcueil, 24 rue Berthollet
+F|48.909582|2.357727|FR|La Plaine Saint-Denis|93210|Porte de la Chapelle - St Denis, 151 avenue du Président Wilson
+F|48.83415|2.57048|FR|Noisy-le-Grand|93160|Noisy-le-Grand, 32 Rue du Ballon
+F|48.87947|2.3582|FR|Paris|75010|Paris 10 - Magenta Gare du Nord, 3 rue de Dunkerque
+F|48.879588|2.350954|FR|Paris|75010|Paris 10 - Lafayette, 12 rue Rocroy
+F|48.828489|2.34745|FR|Paris|75013|Paris 13 - Place d'Italie, 20-22 rue Barrault
+F|48.838707|2.319651|FR|Paris|75014|Paris 14 - Montparnasse, 24 rue du Commandant René Mouchotte
+F|48.837846|2.2945|FR|Paris|75015|Paris 15 - Convention, 159 rue Blomet
+F|48.885564|2.312392|FR|Paris|75017|Paris 17 - Cardinet, 114 rue du Cardinet
+F|48.89846|2.36714|FR|Paris|75018|Paris 18 - Porte d'Aubervilliers, 215 rue d'Aubervilliers
+F|48.85203|2.406062|FR|Paris|75020|Paris 20 - Pyrénées, 57 rue des Pyrénées
+F|52.273575|4.792229|NL|Aalsmeer|1432 DG|MijnSafestore Aalsmeer Schiphol, Braziliëlaan 20
+F|52.24456|5.96981|NL|Apeldoorn|7317 AW|MijnSafestore Apeldoorn, Stadhoudersmolenweg 51
+F|52.35818|5.25867|NL|Almere|1327 GA|MijnSafestore Almere, De Strubbenweg 3
+F|52.0786501|5.04598902|NL|Utrecht|3454 PD|MijnSafestore Utrecht, Boteyken 191, De Meern
+F|52.3616|4.7666|NL|Amsterdam|1067 TG|MijnSafestore Amsterdam Nieuw West, Bromostraat 10
+F|52.388071|4.663561|NL|Haarlem|2031 BN|MijnSafestore Haarlem XL, Waarderweg 31
+F|52.33631|4.922|NL|Amsterdam|1096 BD|MijnSafestore Amsterdam Oost, Daniël Goedkoopstraat 31 A
+F|52.389821|4.662742|NL|Haarlem|2031 BN|MijnSafestore Haarlem XXL, Waarderweg 9
+F|52.180914|5.430482|NL|Amersfoort|3825 PP|MijnSafestore Amersfoort Vathorst, Rigaweg 51
+F|52.034264|4.330514|NL|Rijswijk|2288 GG|MijnSafestore Haaglanden, Polakweg 17
+F|51.82073|5.78378|NL|Nijmegen|6537 TM|MijnSafestore Nijmegen, Van Rosenburgweg 110
+F|51.943836|4.501729|NL|Rotterdam|3034 KA|MijnSafestore Rotterdam, Boezembocht 24
+F|52.33973|4.84307|NL|Amsterdam|1059 CJ|MijnSafestore Amsterdam Zuid, Pilotenstraat 32
+F|52.257408|5.120159|NL|'s-Graveland|1243 JE|MijnSafestore Het Gooi, Cannenburgerweg 12-14
+F|52.38219|4.86746|NL|Amsterdam|1051 DB|MijnSafestore Amsterdam Centrum-West, Isaac Gogelweg 2
+F|50.596036|4.361973|BE|Nivelles|1400|MySafestore Nivelles, Chaussée de Namur 60
+F|50.440349|4.437956|BE|Jumet (Charleroi)|6040|MySafestore Charleroi, Chaussée de Bruxelles 151
+F|50.672785|5.528014|BE|Alleur (Liège)|4432|MySafestore Alleur (Liège Nord), Avenue du Progrès 9
+F|50.626053|5.585614|BE|Liège|4020|MySafestore Liège Centre, Rue Saint-Vincent 12
+F|50.873079|4.486314|BE|Zaventem|1930|MySafestore Zaventem, Sterrebeekstraat 163
+F|50.820243|4.320331|BE|Forest (Brussels)|1190|MySafestore Forest, Rue Saint-Denis 270
+F|50.915332|4.487617|BE|Steenokkerzeel|1820|MySafestore Bruxelles Aéroport - Melsbroek, Kalkoven 55
+F|52.57638|13.30144|DE|Berlin|13509|Safestore Berlin (Carlyle JV), Straße 22 Nr. 14
+F|50.740362|7.074999|DE|Bonn|53119|Safestore Bonn (Carlyle JV), Bornheimer Straße 151a
+F|49.48791|11.00353|DE|Fürth|90765|Safestore Fürth (Carlyle JV), Dieselstr. 19
+F|49.406071|8.66199|DE|Heidelberg|69115|Safestore Heidelberg (Carlyle JV), Eppelheimer Str. 28
+F|49.47264|8.47781|DE|Mannheim|68163|Safestore Mannheim (Carlyle JV), John-Deere-Str. 79
+F|48.38604|10.03034|DE|Neu-Ulm|89231|Safestore Neu-Ulm (Carlyle JV), Von-Liebig-Str. 4
+F|49.44158|11.0623|DE|Nürnberg|90443|Safestore Nürnberg (Carlyle JV), An den Rampen 38
+F|48.50459|9.21158|DE|Reutlingen|72760|Safestore Reutlingen (Carlyle JV), Storlachstr. 4
+F|48.845624|9.131893|DE|Korntal-Münchingen|70825|Safestore Stuttgart (Carlyle JV), Schwieberdinger Straße 112
+F|51.2751|6.8058|DE|Düsseldorf|40472|Safestore Düsseldorf (Carlyle JV), Theodorstraße 128
+F|50.08311|8.61974|DE|Frankfurt am Main|60528|Safestore Frankfurt-Niederrad (Carlyle JV), Colmarer Str. 1
+F|40.447927|-3.578094|ES|Madrid|28022|OhMyBox! Barajas, Calle Mijancas 1
+F|42.833756|-1.662927|ES|Artica (Pamplona)|31013|OhMyBox! Pamplona, Calle Madres de la Plaza de Mayo 20
+F|41.388282|2.144442|ES|Barcelona|08029|OhMyBox! Calle Calàbria, Carrer de Calàbria 273
+F|40.37789|-3.69498|ES|Madrid|28041|OhMyBox! Calle Antonio López, C. de Antonio López 245
+F|41.39881|2.18165|ES|Barcelona|08013|OhMyBox! Calle Marina, Carrer de la Marina 153
+F|41.38965|2.15461|ES|Barcelona|08036|OhMyBox! Calle Provenza, Calle Provenza 157 Bis
+F|40.371891|-3.744614|ES|Madrid|28044|OhMyBox! Carabanchel, Calle de Reus 5-7
+F|41.37694|2.15869|ES|Barcelona|08015|OhMyBox! Calle Tamarit, Carrer de Tamarit 95
+F|40.48807|-3.68842|ES|Madrid|28034|OhMyBox! Hospital Ramon y Cajal, C. de Manuel Tovar 23
+F|41.382153|2.148817|ES|Barcelona|08015|OhMyBox! Calle València, Carrer de València 49
+F|40.326013|-3.747988|ES|Leganés|28914|OhMyBox! Leganés, Calle Rey Pastor 11
+F|41.44034|2.20331|ES|Barcelona|08030|OhMyBox! Carrer de Caracas, Carrer de Caracas 5
+F|41.3714|2.08999|ES|Esplugues de Llobregat|08950|OhMyBox! Esplugues, Calle Vic 1
+F|40.407|-3.667|ES|Madrid|28007|OhMyBox! Retiro, Plaza Perseo 9
+F|41.400627|2.189321|ES|Barcelona|08018|OhMyBox! Glòries, Carrer d'Àlaba 140
+F|41.375706|2.159346|ES|Barcelona|08015|OhMyBox! Manso, Carrer de Manso 9
+F|40.432059|-3.628343|ES|Madrid|28037|OhMyBox! San Blas, Calle Emilio Muñoz 31
+F|44.4207|8.8815|IT|Genova|16154|EasyBox Genova Campi (Nuveen JV), Via Pier Luigi Bagnasco 3
+F|43.8108|11.1829|IT|Sesto Fiorentino|50019|EasyBox Firenze Nord (Nuveen JV), Via Amedeo Avogadro 21
+F|45.1059|7.7035|IT|Torino|10154|EasyBox Torino Nord (Nuveen JV), Corso Giulio Cesare 300
+F|41.8947|12.4173|IT|Roma|00165|EasyBox Roma Aurelia (Nuveen JV), Via Aurelia 631
+F|45.5042|9.1311|IT|Milano|20156|EasyBox Milano Certosa (Nuveen JV), Via Montefeltro 8/10
+F|45.512|9.2951|IT|Vimodrone|20055|EasyBox Milano Vimodrone (Nuveen JV), Via De Padova 14
+F|41.8985|12.5272|IT|Roma|00185|EasyBox Roma Centro (Nuveen JV), Circonvallazione Tiburtina 130
+F|45.0308|7.6133|IT|Torino|10137|EasyBox Torino Sud (Nuveen JV), Strada della Manta 2
+F|45.4493|9.1196|IT|Milano|20152|EasyBox Milano Ovest (Nuveen JV), Via Bisceglie 89/91
+F|45.455|9.2535|IT|Milano|20138|EasyBox Milano Est (Nuveen JV), Via Piero Portaluppi 9
+F|45.5436|9.2211|IT|Cinisello Balsamo|20092|EasyBox Milano Nord (Nuveen JV), Viale Fulvio Testi 59
+F|45.4961|9.1801|IT|Milano|20158|EasyBox Milano Centro (Nuveen JV), Via Edoardo Porro 2

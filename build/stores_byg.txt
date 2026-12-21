@@ -75,3 +75,10 @@ R|50.7052|-3.5304|GB|Exeter|EX2 8PU|103 Grace Road West
 R|50.4853|-3.5418|GB|Torquay|TQ2 8JH|Barton Hill Road
 R|51.2920|1.0986|GB|Canterbury|CT1 1DX|Marshwood Close
 R|51.3966|-0.3783|GB|West Molesey|KT8 2QZ|36 Central Avenue
+Y|51.54175|-0.12516|GB|London|N7 9AX|Big Yellow Kings Cross
+Y|51.47346|-0.138509|GB|London|SW8 4UB|Big Yellow Nine Elms
+Y|51.47978|-0.087712|GB|London|SE5 7SW|Big Yellow Camberwell
+Y|51.550235|-0.143588|GB|London|NW5 3EW|Big Yellow Kentish Town
+Y|51.395471|-0.049092|GB|Beckenham|BR3 4AA|Big Yellow Beckenham
+Y|51.388853|-0.121474|GB|Croydon|CR0 3EU|Big Yellow Croydon
+Y|51.410754|-0.191991|GB|London|SW19 3BE|Big Yellow Merton
