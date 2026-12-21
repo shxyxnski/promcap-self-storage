@@ -1,0 +1,168 @@
+/* ---------------------------------------------------------------- phone layout (demo) */
+:root{--bar:3.75rem;--safe-b:env(safe-area-inset-bottom,0px);--appbar-h:120px}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.bnav,.sbtn,.mopt,.scrim,.tclose{display:none}
+.num,td.num{font-variant-numeric:tabular-nums}
+
+/* touch: bigger targets wherever the pointer is a finger, whatever the width */
+@media (pointer:coarse){
+  .pp,.cu,.chip,.subnav button,.btn,.tabs button{min-height:2.5rem}
+  select,input[type=search]{min-height:2.75rem;font-size:1rem}
+  .qbar .qi{min-height:2.75rem}
+}
+@media (hover:none){.covcard:hover{box-shadow:none}}
+
+/* ---------- sheet (More menu) */
+.sheet{width:min(100%,32rem);max-width:none;max-height:85dvh;margin:auto auto 0;padding:0;border:0;border-radius:14px 14px 0 0;background:var(--paper);color:inherit;overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet::backdrop{background:rgb(14 47 63/.45)}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 10px;border-bottom:1px solid var(--chart-grid);font-size:1.0625rem}
+.sh-x{border:0;background:transparent;font-size:18px;width:2.75rem;height:2.75rem;margin:-8px -10px -8px 0;color:var(--ink-muted)}
+.sheet .body{flex:1;min-height:0;overflow-y:auto;padding:6px 18px calc(14px + var(--safe-b))}
+.sh-i{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--chart-grid);background:transparent;padding:14px 0;font:inherit;color:var(--ink-title);min-height:3.5rem}
+.sh-i b{font-size:1rem;font-weight:600}
+.sh-i span{font-size:.8125rem;color:var(--text-src)}
+.sh-n{font-size:.75rem;color:var(--text-src);margin:14px 0 0;line-height:1.7}
+@media (min-width:700px) and (min-height:501px){.sheet{margin:auto;border-radius:14px}}
+
+@media (max-width:719px){
+  html,body{overflow-x:visible}
+  body{padding-bottom:calc(var(--bar) + var(--safe-b))}
+
+  /* header: one compact row; search opens on its own row */
+  .site-header{flex-wrap:nowrap;align-items:center;gap:10px;padding:8px 12px 6px}
+  .site-header .logo{height:22px}
+  .titles{flex:1;min-width:0}
+  .titles .kicker,.titles .rule,.er{display:none}
+  .titles h1{font-size:1.125rem;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gsearch{display:none}
+  .sbtn{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;margin:-6px -8px -6px 0;border:0;background:transparent;color:var(--ink-title)}
+  .sbtn svg{width:22px;height:22px}
+  .site-header.searching{flex-wrap:wrap}
+  .site-header.searching .gsearch{display:flex;order:5;flex:1 0 100%}
+  .site-header.searching .gsearch input{width:100%;font-size:1rem;min-height:2.75rem}
+  .site-header.searching .gsearch .kbd{display:none}
+  #gres{width:100%;max-height:60dvh}
+  .tabs-wrap{display:none}
+
+  /* price strip: three equal boxes */
+  .qbar{padding:6px 10px 8px;gap:6px}
+
+  /* bottom navigation */
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1300;background:var(--paper);border-top:1px solid var(--chart-grid);padding:0 env(safe-area-inset-right,0px) var(--safe-b) env(safe-area-inset-left,0px);box-shadow:0 -4px 14px rgb(14 47 63/.06)}
+  .bnav button{flex:1;min-width:0;min-height:var(--bar);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;font:inherit;font-size:.6875rem;color:var(--ink-muted);touch-action:manipulation;position:relative}
+  .bnav button svg{width:24px;height:24px}
+  .bnav button[aria-current=true]{color:var(--blue-900);font-weight:600}
+  .bnav button[aria-current=true]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;background:var(--red-600)}
+
+  /* pages */
+  .doc{padding:14px 14px 28px}
+  .doc h2{font-size:1.375rem;line-height:1.2;text-wrap:balance}
+  .site-footer{padding:14px 14px 18px;font-size:.75rem}
+
+  /* map: fills the screen between the pinned bars; options in a sheet; KPIs below */
+  #mapwrap{height:calc(100dvh - var(--appbar-h) - var(--bar) - var(--safe-b));min-height:360px}
+  #maptools{display:none!important}
+  #maptools.open{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:1400;flex-direction:column;align-items:stretch;gap:12px;padding:46px 18px calc(18px + var(--safe-b));border-radius:14px 14px 0 0;border:0;box-shadow:0 -10px 30px rgb(0 0 0/.18);max-height:80dvh;overflow-y:auto}
+  #maptools.open label{display:flex;flex-direction:column;gap:4px;font-size:.8125rem}
+  #maptools.open label.chk{flex-direction:row;align-items:center;gap:10px;font-size:1rem;min-height:2.75rem}
+  #maptools.open label.chk input{width:22px;height:22px}
+  #maptools.open select{width:100%}
+  #maptools.open .count{font-size:.8125rem;color:var(--text-src)}
+  .tclose{display:block;position:absolute;top:8px;right:12px;margin:0}
+  .scrim{position:fixed;inset:0;z-index:1350;background:rgb(14 47 63/.45)}
+  .scrim.on{display:block}
+  .mopt{display:flex;align-items:center;gap:6px;position:absolute;left:58px;top:10px;z-index:600;min-height:2.75rem;padding:0 14px;border:1px solid var(--ctl-border);background:var(--paper);font:inherit;font-size:.875rem;font-weight:600;color:var(--ink-title);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+  .mopt svg{width:18px;height:18px}
+  #layerui{max-width:min(62vw,240px);font-size:.75rem}
+  #layerui .fh{cursor:pointer;min-height:2rem;display:flex;align-items:center}
+  #layerui .fh::after{content:"▾";margin-left:auto;padding-left:10px}
+  #layerui.folded{padding:4px 10px}
+  #layerui.folded .fh::after{content:"▸"}
+  #layerui.folded #legend{display:none}
+  #jump{bottom:12px}
+  #jump button{min-height:2.5rem}
+  #strip{border-top:1px solid var(--chart-grid)}
+  #panel{width:100%;max-width:100%}
+
+  /* charts: drawn at the box size, a bit taller than wide-screen ratios */
+  .chart{height:clamp(15rem,64vw,19rem)}
+  .chart.tall{height:clamp(17rem,84vw,23rem)}
+
+  /* tables people compare down a column: scroll inside the box with the first column pinned */
+  .tw.pin{overflow-x:auto;overscroll-behavior-x:contain;border-right:1px solid var(--chart-grid)}
+  .tw.pin table.t th:first-child,.tw.pin table.t td:first-child{position:sticky;left:0;z-index:1;background:var(--paper);box-shadow:1px 0 0 var(--chart-grid)}
+  .tw.pin table.t tbody tr:nth-child(even) td:first-child{background:var(--surface-stripe)}
+
+  /* tables people read one row at a time: rows become cards */
+  table.t.cards,table.t.cards tbody{display:block}
+  table.t.cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.t.cards tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--chart-grid);background:transparent!important}
+  table.t.cards td{border:0!important;padding:0!important;text-align:left!important;min-width:0!important;font-size:.875rem}
+  table.t.cards td:first-child{grid-column:1/-1}
+  table.t.cards td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;color:var(--text-src);font-size:.6875rem;line-height:1.3;margin-bottom:1px}
+  table.t.cards td .pv{display:none}
+  table.t.cards tr{border-left:3px solid transparent;padding-left:10px}
+  table.t.cards tr.cov{border-left-color:var(--blue-900)}
+  table.t.cards tr.tier{display:block;padding:10px 12px;margin-top:10px;background:var(--surface-stripe)!important;border-top:2px solid var(--blue-900)}
+  table.t.cards tr.tier td{font-size:.8125rem}
+  table.t.cards td:last-child svg{max-width:100%}
+  #tPeers td:first-child{min-width:0!important}
+  #tPriv2 tr,#tDel tr,#tPriv tr{grid-template-columns:minmax(0,1fr)}
+  .tw:has(table.cards){overflow:visible}
+  .tact{display:none}
+
+  /* landscape phone */
+  @media (max-height:500px){
+    .appbar{position:static}
+    #mapwrap{height:calc(100dvh - var(--bar) - var(--safe-b))}
+    .chart,.chart.tall{height:min(70svh,14rem)}
+  }
+}
+/* landscape phones and short screens wider than the phone breakpoint: do not pin the header */
+@media (max-height:500px) and (min-width:720px){.appbar{position:static}}
+
+/* ---------- fixes from the device check */
+.pv{font-size:11px!important}
+@media (pointer:coarse){
+  .toolbar label.chk{min-height:2.75rem;display:inline-flex;align-items:center;gap:8px}
+  .toolbar label.chk input{width:22px;height:22px}
+  input[type=range]{min-height:2.75rem}
+  .leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:20px}
+}
+/* in-between widths (foldables open, tablets, landscape phones): one-line header, lighter price strip */
+@media (min-width:720px) and (max-width:1099px){
+  .site-header{flex-wrap:nowrap;align-items:center;padding:10px 18px 6px}
+  .titles .kicker,.titles .rule,.er{display:none}
+  .titles{flex:1;min-width:0}
+  .titles h1{font-size:1.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gsearch input{width:min(300px,34vw)}
+  .gsearch .kbd{display:none}
+  .qbar .qi>svg,.qbar .qm{display:none}
+  .qbar .qi{flex:1 1 0;min-width:0}
+  .tabs-wrap{padding:0 10px}
+}
+/* short screens: nothing pinned at the top */
+@media (max-height:650px) and (min-width:720px){.appbar{position:static}}
+@media (max-width:400px){.titles h1 .hx{display:none}}
+.qbar .qn small{font-size:11px}
+#legend input[type=checkbox]{width:20px!important;height:20px;flex:none}
+@media not all and (hover:hover) and (pointer:fine){
+  .toolbar label.chk{min-height:2.75rem;display:inline-flex;align-items:center;gap:8px}
+  .toolbar label.chk input{width:22px;height:22px}
+  input[type=range]{min-height:2.75rem}
+  .leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important;font-size:20px!important}
+  #legend label{min-height:2.25rem;align-items:center}
+}
+.er small{font-size:11px!important}
+@media not all and (hover:hover) and (pointer:fine){#jump button{min-height:2.75rem}}
+.ratebar i,.ratebar span,.tag{font-size:11px!important}
+@media not all and (hover:hover) and (pointer:fine){
+  .md,.pp,.cu,.chip{min-height:2.5rem}
+  .ditem .dt a{display:inline-block;padding:7px 0 3px}
+  .ditem .dk{margin-top:9px}
+  a.srcl{display:inline-block;padding:10px 6px;margin:-10px -6px}
+}
+.ditem .dk{font-size:11px}
+p.lede,.findings li,p.src{max-width:82ch}
+@media not all and (hover:hover) and (pointer:fine){.src a,p.src a,.feed .h a{display:inline-block;padding:5px 0;line-height:1.35}}
