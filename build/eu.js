@@ -412,7 +412,7 @@ async function liveUpdate() {
     }
   }
   if (got) { LIVE.src = 'live'; LIVE.status = 'Close ' + dmy(lastOf('SHUR')[0]) + ' · updated from Alpha Vantage' + (fresh ? ' just now' : ' (cached < 6h)'); }
-  qbar();
+  qbar(); strip();
   if (state.tab !== 'map') { const y = window.scrollY; renderDoc(state.tab); window.scrollTo(0, y); }
 }
 
@@ -422,7 +422,7 @@ const logoChip = (k, size) => { const L0 = LOGO[k], h = size || 26;
   return '<span class="lchip" style="background:' + L0.bg + ';height:' + h + 'px" data-fb="' + esc(CO[k].short) + '"><img src="' + esc(L0.img) + '" alt="' + esc(CO[k].short) + '" style="height:' + Math.round(h * 0.62) + 'px" onerror="this.parentNode.classList.add(\'fb\');this.remove()"></span>'; };
 const fav = (k) => '<img class="fav" src="' + esc(LOGO[k].fav) + '" alt="" onerror="this.style.display=\'none\'">';
 const arrow = (v, d = 1, pp) => v == null ? '<span class="chg">—</span>' : '<span class="chg ' + (v > 0 ? 'up' : v < 0 ? 'dn' : '') + '">' + (v > 0 ? '▲' : v < 0 ? '▼' : '■') + ' ' + (pp ? Math.abs(v * 100).toFixed(d) + 'pp' : Math.abs(v * 100).toFixed(d) + '%') + '</span>';
-const heatCell = (v, lo, hi) => { if (v == null) return ''; const t = Math.max(-1, Math.min(1, v >= 0 ? v / hi : v / lo)); return 'background:' + (t >= 0 ? 'rgba(31,138,76,' + (0.08 + t * 0.32).toFixed(2) + ')' : 'rgba(196,31,20,' + (0.08 - t * 0.32).toFixed(2) + ')'); };
+const heatCell = (v, lo, hi) => { if (v == null) return ''; const t = Math.max(-1, Math.min(1, v >= 0 ? v / hi : v / lo)); return 'background:' + (t >= 0 ? 'rgba(' + (window.__UPRGB || '31,138,76') + ',' + (0.08 + t * 0.32).toFixed(2) + ')' : 'rgba(196,31,20,' + (0.08 - t * 0.32).toFixed(2) + ')'); };
 function spark(k, days, w = 90, h = 26) {
   const e = lastOf(k)[0], st = shiftD(e, days), v = SER[k].filter((x) => x[0] >= st).map((x) => x[1]); if (v.length < 2) return '';
   const lo = Math.min(...v), hi = Math.max(...v), sx = w / (v.length - 1), sy = hi > lo ? h / (hi - lo) : 0;
@@ -627,14 +627,14 @@ const subnav = (act) => '<div class="subnav"><button data-go="cov"' + (act === '
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.subnav [data-go], .covcard[data-go]'); if (b) { e.preventDefault(); showTab(b.dataset.go); } });
 function viewCov(d) {
   const tot = KEYS.reduce((a, k) => a + CO[k].mcap_eur, 0), st = KEYS.reduce((a, k) => a + CO[k].stores, 0);
-  d.innerHTML = subnav('cov') + T('Three names, three different stories: a pan-European compounder, a UK/Paris turnaround and a London pure play', 'Combined market cap ' + eurM(tot) + ' across ' + fmt(st) + ' stores. All three trade below EPRA NTA; the gap is widest at Shurgard and Safestore, whose valuers have not yet moved. Click a card for the full profile.', 'Coverage Universe') +
+  d.innerHTML = subnav('cov') + T('The three covered names: Shurgard across seven countries, Safestore in the UK, Paris and beyond, Big Yellow in the UK', 'Combined market cap ' + eurM(tot) + ' across ' + fmt(st) + ' stores. All three trade below EPRA NTA. Click a card for the full profile.', 'Coverage Universe') +
     '<div class="covgrid">' + KEYS.map((k) => { const c = CO[k], cs = CONS[k], up = DATA.upcoming.find((u) => u[1] === k && u[0] >= DATA.today);
       return '<a href="#" class="covcard" data-go="' + k + '"><div class="ch">' + logoChip(k, 30) + '<span class="cx">' + esc(c.tk) + ' · ' + esc(c.exch) + '</span></div>' +
         '<div class="cp"><b>' + pxFmt(k, c.px) + '</b> ' + arrow(dayChg(k)[0]) + '<span class="yt">YTD ' + sgn(retOver(k, 'YTD')) + '</span></div>' + spark(k, 182, 320, 46) +
         '<div class="cm">' + [['P/NTA', x1(c.pnta, 2)], ['Div. yield', pct(c.yld)], ['LTV', pct(c.ltv)], ['LFL revenue', sgn(c.lfl)], ['Occupancy', pct(c.occ)], ['Target upside', sgn(cs.tMean / c.px - 1)]].map((m) => '<div><span>' + m[0] + '</span><b>' + m[1] + '</b></div>').join('') + '</div>' +
         ratingBar(cs.rec).split('<div class="note"')[0] +
         '<p class="cd">' + esc(DATA.desc[k]) + '</p>' + (up ? '<div class="cn">Next: <b>' + dmy(up[0]) + '</b> · ' + esc(up[2]) + '</div>' : '') + '<div class="cgo">Open profile →</div></a>'; }).join('') + '</div>' +
-    '<div class="grid2">' + chartBox('cCovP', 'Price / EPRA NTA vs loan-to-value', 'Bubble size = market cap (€). Lower-left = cheapest with the least leverage.') + chartBox('cCovR', 'Returns: YTD and 1 year (%)', 'Price returns, local currency.') + '</div>' +
+    '<div class="grid2">' + chartBox('cCovP', 'Price / EPRA NTA vs loan-to-value', 'Bubble size = market cap (€).') + chartBox('cCovR', 'Returns: YTD and 1 year (%)', 'Price returns, local currency.') + '</div>' +
     '<div class="cap">Latest results and call transcripts</div><div class="covdocs">' + KEYS.map((k) => '<div class="covdoc"><div class="ch">' + logoChip(k, 24) + '</div>' + docList(k) + '</div>').join('') + '</div>' +
     '<p class="src">Results, presentations and Shurgard\'s transcript link to the company IR sites (checked ' + dmy(DATA.today) + '). Safestore and Big Yellow do not publish transcripts: ' + (DATA.files && Object.keys(DATA.files).length ? 'those PDFs are generated from Quartr and download straight from this file; Quartr text is licensed to PromCap\'s subscription for internal research.' : 'those link to Quartr (login required).') + '</p>' +
     '<div class="cap">Key dates across the coverage</div><div class="feed">' + DATA.upcoming.filter((u) => u[0] >= DATA.today && (KEYS.includes(u[1]))).map((u) => '<div class="it"><div class="d">' + dmy(u[0]) + ' · in ' + (-ageD(u[0])) + ' days · ' + esc(CO[u[1]].short) + pv(u[3]) + '</div><div class="h">' + esc(u[2]) + '</div></div>').join('') + '</div>';
@@ -711,12 +711,12 @@ function viewPlayers(d) {
       { hh: 'Big Yellow stores' + pv('R'), num: 1, f: (i) => F.BYG[i] ? fmt(F.BYG[i].stores) : '—' },
       { hh: 'Private chain stores on the map' + pv('R'), num: 1, f: (i) => privIn(i) || '—' }], ctys.slice().sort((a, b) => ((COUNTRY[b] || {}).space || 0) - ((COUNTRY[a] || {}).space || 0)), null, 'tFoot') +
     '<p class="src">Store counts as reported: ' + qsrc(Q.SHUR_Q3_cty, 'Shurgard Q3-26') + ' (338 stores at end-September; revenue Q3-26), ' + qsrc(Q.SAFE_Q4, 'Safestore Q4-26') + ', ' + qsrc(Q.BYG_H1, 'Big Yellow H1 FY27') + ' (incl. 24 Armadillo). Market space, density and occupancy: FEDESSA 2025. Private chains: only the chains on the map, so a floor, not a total.</p>' +
-    '<p class="note"><b>Map coverage.</b> Shurgard: 365 stores on the map, from its own store finder; that is more than the 338 reported because the finder also lists stores opened since September, three still under construction and UK stores Shurgard runs for other owners. Safestore: ' + fmt(ST.filter((r) => r.g === 'SAFE').length) + ' of ' + fmt(CO.SAFE.stores) + '. Big Yellow and Armadillo: ' + fmt(ST.filter((r) => r.g === 'BYG' || r.g === 'ARM').length) + ' of ' + fmt(CO.BYG.stores) + ', the rest being added from bigyellow.co.uk.</p>' +
+    '<p class="note"><b>Map coverage.</b> Shurgard: 365 stores on the map, from its own store finder; that is more than the 338 reported because the finder also lists stores opened since September, three still under construction and UK stores Shurgard runs for other owners. Safestore: ' + fmt(ST.filter((r) => r.g === 'SAFE').length) + ' of ' + fmt(Object.values(F.SAFE).reduce((a, x) => a + (x.stores || 0), 0)) + ' including the joint ventures. Big Yellow and Armadillo: ' + fmt(ST.filter((r) => r.g === 'BYG' || r.g === 'ARM').length) + ' of ' + fmt(CO.BYG.stores) + ', the rest being added from bigyellow.co.uk.</p>' +
     '<div class="cap">2. Private chains on the map</div>' +
     tblX([{ h: 'Chain', f: (b) => BRAND[b] }, { hh: 'Mapped stores' + pv('R'), num: 1, f: (b) => fmt(pc(b)[0]) }, { h: 'Countries', f: (b) => pc(b)[1] }, { h: 'Profile', f: (b) => PINFO[b] }, { h: 'Owner / backer', f: (b) => DATA.backer[b] || '—' }], PB, null, 'tPriv') +
     '<div class="grid2">' + chartBox('cShMix', '3. Shurgard revenue by country, Q3-26 (€m)', qsrc(Q.SHUR_Q3_cty, 'Shurgard Q3-26') + '.') + chartBox('cMapped', '4. Mapped stores by country and operator', 'Market Map store layer.') + '</div>' +
-    chartBox('cFed', '6. Occupancy vs rent by country (bubble = storage space)', 'FEDESSA/CBRE 2025 survey (at 31 Mar 2025). Dark: markets with a covered company.', true) +
-    '<div class="cap">5. Scale and balance sheet</div>' +
+    chartBox('cFed', '5. Occupancy vs rent by country (bubble = storage space)', 'FEDESSA/CBRE 2025 survey (at 31 Mar 2025). Dark: markets with a covered company.', true) +
+    '<div class="cap">6. Scale and balance sheet</div>' +
     tblX([{ h: 'Company', f: (k) => CO[k].name }, { h: 'Listing', f: (k) => CO[k].exch }, { h: 'Year end', f: (k) => CO[k].fy }, { hh: 'Stores' + pv('R'), num: 1, f: (k) => fmt(CO[k].stores) }, { h: 'Space', f: (k) => CO[k].area }, { hh: 'Property value' + pv('R'), num: 1, f: (k) => locM(k, CO[k].prop) }, { hh: 'Net debt' + pv('R'), num: 1, f: (k) => locM(k, CO[k].nd) }, { hh: 'LTV' + pv('R'), num: 1, heat: 'lo', f: (k) => pct(CO[k].ltv) }, { h: 'Next event', f: (k) => CO[k].next }], KEYS, null, 'tScale');
   const SH = F.SHUR, sk = Object.keys(SH).sort((a, b) => SH[b].rev - SH[a].rev);
   vchart('cShMix', 'bar', sk.map((i) => COUNTRY[i].name), [bar('Revenue €m', sk.map((i) => SH[i].rev), C.r9)], { legend: false, horizontal: true });

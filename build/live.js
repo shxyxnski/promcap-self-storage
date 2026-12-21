@@ -37,7 +37,7 @@ liveUpdate = async function () {
   const ok = await liveYahoo();
   if (!ok) return _avUpdate();
   if (LIVE_AT === LIVE_J.asof) return; LIVE_AT = LIVE_J.asof;
-  qbar();
+  qbar(); strip();
   if (state.tab !== 'map') { const y = window.scrollY; renderDoc(state.tab); window.scrollTo(0, y); }
 };
 // refresh every 5 minutes while the page is open and visible
