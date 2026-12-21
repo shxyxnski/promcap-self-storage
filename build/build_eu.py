@@ -6,7 +6,7 @@ js = open(D + 'eu.js').read().replace("'__FH_KEY__'", "'" + key + "'").replace("
 import json, base64
 PUBLIC = os.environ.get('PUBLIC') == '1'   # public site: Quartr-derived transcripts are linked to Quartr instead of embedded (licence: internal research)
 dd = json.load(open(D + 'eu_data.json'))
-dd['files'] = {} if PUBLIC else {x[3]: base64.b64encode(open(D + x[3], 'rb').read()).decode() for k in dd['docs'] for x in dd['docs'][k] if x[3].startswith('docs/')}
+dd['files'] = {} if PUBLIC else {x[3]: base64.b64encode(open(D + x[3], 'rb').read()).decode() for k in dd['docs'] for x in dd['docs'][k] if x[3].startswith('docs/') and os.path.exists(D + x[3])}
 data = json.dumps(dd, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
 parts = {'__LEAFLET_CSS__': open(D + 'leaflet.css').read(), '__MC_CSS__': open(D + 'mc.css').read(), '__MC_JS__': open(D + 'mc.js').read(), '__PC7_CSS__': open(D + 'pc7.css').read(), '__EU_CSS__': open(D + 'eu.css').read(),
          '__LOGO__': open(D + 'logo.txt').read().strip(), '__LEAFLET_JS__': open(D + 'leaflet.js').read(), '__CHART_JS__': open(D + 'chart.js').read(),

@@ -212,3 +212,38 @@ td .ratebar{width:170px}
 .ditem .dt{font-size:13px;font-weight:600}
 .ditem .dt a{color:var(--ink-title)}
 .ditem .dn{font-size:11.5px;color:var(--text-src);line-height:1.4}
+/* v7: phone layout */
+#mapwrap{overflow:hidden}
+.scen-grid>*,.grid2>*,.covgrid>*,.covdocs>*,.phead>*{min-width:0}
+.tile svg,.covcard svg,.chartcell svg{max-width:100%}
+@media (max-width:720px){
+  html,body{overflow-x:hidden}
+  .titles h1{font-size:24px;line-height:1.05}
+  .titles .kick,.titles small{font-size:10px}
+  .qbar{padding:6px 10px;gap:6px;-webkit-overflow-scrolling:touch}
+  .qbar .qi{flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 8px}
+  .qbar .qi>svg,.qbar .qi>img,.qbar .qi>.fav,.qbar .qm,.qbar .qs,.qbar .qn small{display:none}
+  .qbar .qn{font-size:12px}
+  .qbar .qp{font-size:13px;flex-direction:row;gap:5px;align-items:baseline;white-space:nowrap}
+  #tPeers td:first-child{min-width:180px!important}
+  #layerui{max-height:38%}
+  .grid2,.grid2.wide{grid-template-columns:minmax(0,1fr)!important}
+  .chartcell table.t{display:block;overflow-x:auto}
+  .tiles,.tiles.six{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .tile .v{font-size:22px}
+  .phead{grid-template-columns:minmax(0,1fr)!important;gap:12px;padding:12px}
+  .phead .pl{flex-wrap:wrap;gap:10px}
+  .phead .pl h2{font-size:22px}
+  .phead .big{font-size:22px}
+  .subnav{flex-wrap:nowrap;overflow-x:auto;gap:6px}
+  .subnav button{flex:0 0 auto;padding:6px 10px}
+  .subnav .note{display:none}
+  .covcard{padding:12px}
+  .covcard .cp{font-size:21px}
+  .covdoc{padding:10px}
+  .ditem .dk{flex-basis:66px}
+  .scen-panel{overflow-x:hidden}
+  #panel{width:100%;max-width:100%}
+  .doc h2{font-size:22px}
+  table.t{font-size:12px}
+}
