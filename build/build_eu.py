@@ -16,7 +16,7 @@ parts = {'__LEAFLET_CSS__': open(D + 'leaflet.css').read(), '__MC_CSS__': open(D
          '__DATA__': data, '__EU_JS__': js}
 if PROTO:
     b64 = lambda n: 'data:font/woff2;base64,' + base64.b64encode(open(D + 'proto/' + n, 'rb').read()).decode()
-    parts['__EU_CSS__'] += '\n' + open(D + 'proto/proto.css').read().replace('__GEIST__', b64('geist.woff2')).replace('__STENCIL__', b64('stencil.woff2'))
+    parts['__EU_CSS__'] += '\n' + open(D + 'proto/proto.css').read().replace('__GEIST__', b64('geist.woff2'))
     parts['__CHART_JS__'] += '\n;' + open(D + 'proto/pre.js').read()
     t = t.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)
 for k, v in parts.items():
