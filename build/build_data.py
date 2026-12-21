@@ -57,13 +57,13 @@ for iso, (n, sp, occ, rent, pop) in FED.items():
 
 # ---------------------------------------------------------------- listed operator footprint by country
 FOOT = {
- 'SHUR': {'GB': {'rev': 29.9, 'g': 0.058, 'lfl': 0.038, 'ss_g': 0.008, 'ss_occ': 0.874, 'occ_chg': 0.005, 'rent': 369.9, 'rent_g': -0.002},
-          'NL': {'rev': 24.3, 'g': 0.045, 'lfl': 0.035, 'ss_g': 0.024, 'ss_occ': 0.906, 'occ_chg': 0.004, 'rent': 266.2, 'rent_g': 0.018},
-          'FR': {'rev': 23.5, 'g': 0.008, 'lfl': 0.002, 'ss_g': 0.000, 'ss_occ': 0.896, 'occ_chg': 0.010, 'rent': 273.1, 'rent_g': -0.017},
-          'DE': {'rev': 15.4, 'g': 0.066, 'lfl': 0.051, 'ss_g': 0.023, 'ss_occ': 0.877, 'occ_chg': 0.013, 'rent': 296.8, 'rent_g': 0.006},
-          'SE': {'rev': 13.7, 'g': 0.072, 'lfl': 0.055, 'ss_g': 0.055, 'ss_occ': 0.918, 'occ_chg': 0.008, 'rent': 264.6, 'rent_g': 0.038},
-          'BE': {'rev': 7.4, 'g': -0.005, 'lfl': -0.005, 'ss_g': -0.005, 'ss_occ': 0.911, 'occ_chg': -0.006, 'rent': 243.8, 'rent_g': -0.005},
-          'DK': {'rev': 4.5, 'g': 0.048, 'lfl': 0.048, 'ss_g': 0.048, 'ss_occ': 0.925, 'occ_chg': 0.007, 'rent': 325.4, 'rent_g': 0.045}},
+ 'SHUR': {'GB': {'rev': 29.9, 'stores': 78, 'g': 0.058, 'lfl': 0.038, 'ss_g': 0.008, 'ss_occ': 0.874, 'occ_chg': 0.005, 'rent': 369.9, 'rent_g': -0.002},
+          'NL': {'rev': 24.3, 'stores': 71, 'g': 0.045, 'lfl': 0.035, 'ss_g': 0.024, 'ss_occ': 0.906, 'occ_chg': 0.004, 'rent': 266.2, 'rent_g': 0.018},
+          'FR': {'rev': 23.5, 'stores': 70, 'g': 0.008, 'lfl': 0.002, 'ss_g': 0.000, 'ss_occ': 0.896, 'occ_chg': 0.010, 'rent': 273.1, 'rent_g': -0.017},
+          'DE': {'rev': 15.4, 'stores': 47, 'g': 0.066, 'lfl': 0.051, 'ss_g': 0.023, 'ss_occ': 0.877, 'occ_chg': 0.013, 'rent': 296.8, 'rent_g': 0.006},
+          'SE': {'rev': 13.7, 'stores': 41, 'g': 0.072, 'lfl': 0.055, 'ss_g': 0.055, 'ss_occ': 0.918, 'occ_chg': 0.008, 'rent': 264.6, 'rent_g': 0.038},
+          'BE': {'rev': 7.4, 'stores': 21, 'g': -0.005, 'lfl': -0.005, 'ss_g': -0.005, 'ss_occ': 0.911, 'occ_chg': -0.006, 'rent': 243.8, 'rent_g': -0.005},
+          'DK': {'rev': 4.5, 'stores': 10, 'g': 0.048, 'lfl': 0.048, 'ss_g': 0.048, 'ss_occ': 0.925, 'occ_chg': 0.007, 'rent': 325.4, 'rent_g': 0.045}},
  'SAFE': {'GB': {'stores': 144, 'note': '83 in London and the South East'}, 'FR': {'stores': 36, 'note': 'Paris region'}, 'ES': {'stores': 17},
           'NL': {'stores': 15}, 'BE': {'stores': 7}, 'DE': {'stores': 10, 'note': 'joint venture with Carlyle; store finder lists 11 (Bonn added since)'}, 'IT': {'stores': 12, 'note': 'joint venture with Nuveen'}},
  'BYG': {'GB': {'stores': 115, 'note': '91 Big Yellow + 24 Armadillo; about 75% of stores by revenue in London and its commuter towns'}},
@@ -186,7 +186,7 @@ EXTRA = {
 # exact store locations: All The Places (run 2026-12-05; Storebox 2026-11-14), OpenStreetMap via Photon for Big Yellow/Armadillo
 BR = {'S': 'SHUR', 'F': 'SAFE', 'Y': 'BYG', 'R': 'ARM', 'A': 'Access', 'U': 'UKSC', 'H': 'Homebox', 'X': 'Annexx', 'B': 'Bluespace', 'O': 'OhMyBox', 'M': 'MyPlace', 'T': 'Storebox'}
 STORES = []
-for fn in ['stores_big.txt', 'stores_byg.txt', 'stores_safe_eu.txt', 'stores_priv.txt']:
+for fn in ['stores_shur.txt', 'stores_big.txt', 'stores_byg.txt', 'stores_safe_eu.txt', 'stores_priv.txt']:
     for ln in open(fn, encoding='utf-8'):
         p = ln.rstrip('\n').split('|')
         if len(p) < 5: continue
@@ -307,7 +307,8 @@ SOURCES = [
  ['Results documents and transcripts', 'Company IR sites (checked 21 Dec 2026); Quartr transcripts', '2026-12-21', 'R', 'https://www.shurgard.com/corporate/investors/reports-and-presentations', 60],
  ['Share price history (5 years) and benchmarks', 'Yahoo Finance; daily top-up from Alpha Vantage when the file opens', '2026-12-18', 'R', 'https://finance.yahoo.com/quote/SHUR.BR/history/', 5],
  ['FactSet consensus NTA, DPS, multiples history', 'Not yet loaded: FactSet screenshots requested', None, 'A', '', 0],
- ['Exact store locations (Shurgard, Safestore UK, private chains)', 'All The Places run 2026-12-05 (Storebox 2026-11-14), CC0', '2026-12-05', 'R', 'https://www.alltheplaces.xyz/', 60],
+ ['Exact store locations (Shurgard)', 'Shurgard store finder, shurgard.com (365 stores incl. 3 not yet open)', '2026-12-21', 'R', 'https://www.shurgard.com/corporate/about-shurgard/all-stores', 90],
+ ['Exact store locations (Safestore UK, private chains)', 'All The Places run 2026-12-05 (Storebox 2026-11-14), CC0', '2026-12-05', 'R', 'https://www.alltheplaces.xyz/', 60],
  ['Exact store locations (Big Yellow, Armadillo)', 'OpenStreetMap via Photon geocoder, plus bigyellow.co.uk store pages; partial (84 of 115)', '2026-12-21', 'R', 'https://www.openstreetmap.org/', 180],
  ['Safestore Paris and continental store locations', 'Safestore store finders: unepieceenplus.com, nl/be/de.safestore.com, ohmybox.es, easybox.it (98 stores)', '2026-12-21', 'R', 'https://www.unepieceenplus.com/', 90]]
 
