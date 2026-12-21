@@ -64,7 +64,7 @@
     const hs = [...t.querySelectorAll('thead th')].map((th) => th.textContent.replace(/\s+/g, ' ').trim());
     t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (!td.hasAttribute('colspan') && hs[i]) td.setAttribute('data-label', hs[i]); }));
     t.classList.toggle('cards', CARDS.includes(t.id));
-    const box = t.closest('.tw'); if (box && !CARDS.includes(t.id)) { box.classList.add('pin'); box.setAttribute('tabindex', '0'); box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Table, scrolls sideways'); }
+    const box = t.closest('.tw'); if (box && !CARDS.includes(t.id)) { box.classList.add('tpin'); box.setAttribute('tabindex', '0'); box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Table, scrolls sideways'); }
   });
 
   // any re-render of the page (tab switch, live price refresh) gets the labels again

@@ -217,7 +217,7 @@ td .ratebar{width:170px}
 .scen-grid>*,.grid2>*,.covgrid>*,.covdocs>*,.phead>*{min-width:0}
 .tile svg,.covcard svg,.chartcell svg{max-width:100%}
 @media (max-width:720px){
-  html,body{overflow-x:hidden}
+
   .titles h1{font-size:24px;line-height:1.05}
   .titles .kick,.titles small{font-size:10px}
   .qbar{padding:6px 10px;gap:6px;-webkit-overflow-scrolling:touch}

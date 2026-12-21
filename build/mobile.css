@@ -90,9 +90,10 @@ html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%
   .chart.tall{height:clamp(17rem,84vw,23rem)}
 
   /* tables people compare down a column: scroll inside the box with the first column pinned */
-  .tw.pin{overflow-x:auto;overscroll-behavior-x:contain;border-right:1px solid var(--chart-grid)}
-  .tw.pin table.t th:first-child,.tw.pin table.t td:first-child{position:sticky;left:0;z-index:1;background:var(--paper);box-shadow:1px 0 0 var(--chart-grid)}
-  .tw.pin table.t tbody tr:nth-child(even) td:first-child{background:var(--surface-stripe)}
+  .tw.tpin{overflow-x:auto;overscroll-behavior-x:contain}
+  .tw.tpin table.t{min-width:100%}
+  .tw.tpin table.t th:first-child,.tw.tpin table.t td:first-child{position:sticky;left:0;z-index:1;background:var(--paper);box-shadow:1px 0 0 var(--chart-grid)}
+  .tw.tpin table.t tbody tr:nth-child(even) td:first-child{background:var(--surface-stripe)}
 
   /* tables people read one row at a time: rows become cards */
   table.t.cards,table.t.cards tbody{display:block}
