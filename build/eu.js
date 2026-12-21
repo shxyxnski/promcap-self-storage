@@ -451,6 +451,7 @@ function priceChart(id, opt) {
   const P = PC[id] = Object.assign({ period: '1Y', mode: 'rebase', cur: 'local', on: new Set(opt.on || ['SHUR', 'SAFE', 'BYG', 'IPRP']) }, PC[id] || {});
   const keys = opt.keys, box = document.getElementById(id + '_w'); if (!box) return;
   const draw = () => {
+    if (P.period === '1D') { if (keys.some((k) => INTRA[k])) return intraChart(id, keys, P, box); P.period = '1Y'; }
     const end = KEYS.map((k) => lastOf(k)[0]).sort().pop(), st0 = startFor(P.period, end), st = st0 < PXD[0] ? PXD[0] : st0;
     const dates = [...new Set(keys.flatMap((k) => SER[k].filter((x) => x[0] >= st).map((x) => x[0])))].sort();
     const conv = (k, d, v) => { if (P.cur !== 'EUR' || v == null) return v; const m = SM[k].cur; return m === 'GBp' ? v / 100 * valAt('FX', d) : m === 'GBP' ? v * valAt('FX', d) : v; };
@@ -467,7 +468,7 @@ function priceChart(id, opt) {
     box.querySelectorAll('.pp').forEach((b) => b.classList.toggle('on', b.dataset.p === P.period));
     box.querySelectorAll('.chip[data-k]').forEach((b) => { const k = b.dataset.k, r = (() => { const v = dates.map((d) => valAt(k, d)); const a = conv(k, dates[0], v[0]), z = conv(k, dates[dates.length - 1], v[v.length - 1]); return a && z ? z / a - 1 : null; })(); b.classList.toggle('off', !P.on.has(k)); const s = b.querySelector('.r'); if (s) s.innerHTML = arrow(r); });
   };
-  box.innerHTML = '<div class="pctl"><span class="seg">' + Object.keys(PERIODS).map((p) => '<button class="pp" data-p="' + p + '">' + p + '</button>').join('') + '</span>' +
+  box.innerHTML = '<div class="pctl"><span class="seg">' + (keys.some((k) => INTRA[k]) ? '<button class="pp" data-p="1D">1D</button>' : '') + Object.keys(PERIODS).map((p) => '<button class="pp" data-p="' + p + '">' + p + '</button>').join('') + '</span>' +
     (keys.length > 1 ? '<span class="seg"><button class="md" data-m="rebase">Rebased = 100</button><button class="md" data-m="price">Price</button></span><span class="seg"><button class="cu" data-c="local">Local ccy</button><button class="cu" data-c="EUR">All in EUR</button></span>' : '') + '</div>' +
     (keys.length > 1 ? '<div class="chips">' + keys.map((k) => '<button class="chip" data-k="' + k + '"><i style="background:' + SM[k].color + (SM[k].bench ? ';opacity:.7' : '') + '"></i>' + (KEYS.includes(k) ? fav(k) : '') + esc(SM[k].name) + ' <span class="r"></span></button>').join('') + '<span class="note">Click to add or remove a line</span></div>' : '') +
     '<div class="chart tall"><canvas id="' + id + '"></canvas></div>';
@@ -882,4 +883,4 @@ KEYS.forEach(derive);
 setBase(); styleChoro(); drawStores(); qbar();
 const h0 = (location.hash.match(/#tab-(\w+)/) || [])[1];
 showTab(ROUTES.includes(h0) ? h0 : 'map');
-setTimeout(liveUpdate, 400);
+setTimeout(() => liveUpdate(), 400);

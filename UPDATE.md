@@ -12,11 +12,11 @@ Run from the repository root. Every change must keep a source in `build/build_da
      Big Yellow https://corporate.bigyellow.co.uk/investors/reports-and-presentations
 2. News: web search for each covered name, the peers in `PEERS`/`PEERCAT`, European self-storage deals (take-privates, platform sales), ECB and Bank of England decisions. Add dated items with links to `NEWS`; add deals to `PRIVCAP` / `DELISTED` when confirmed.
 3. Calendar: roll `UPCOMING` (drop past items, add newly announced dates; mark unconfirmed dates `E`).
-4. Prices and consensus: only if reachable. Live prices already top up in the page. Yahoo consensus (`CONS`, `PEERS`) needs a browser on the owner's laptop; if not available, leave as is and keep its as-of date honest.
+4. Prices and consensus update themselves: the GitHub Action `.github/workflows/live-prices.yml` writes delayed Yahoo quotes, daily closes, today's intraday prices and (after the close) analyst consensus to `live.json` on the `live-data` branch every 15 minutes in trading hours; the page reads it on load and every 5 minutes. Do not edit the `live-data` branch. Check the Action is still running (latest `live.json` under a day old on weekdays); if it has failed, say so in the summary. The snapshot values in `build/build_data.py` are only the fallback.
 5. Set `TODAY` to the run date. Build and check:
    ```
    cd build && python3 build_data.py && PUBLIC=1 python3 build_eu.py && node -e "1"
    ```
    Open `index.html` headless if possible and confirm no page errors.
-6. Commit with a message listing what changed (e.g. "Weekly update 28 Dec 2026: Safestore FY26 results, 3 news items") and push to `main`. GitHub Pages republishes in about a minute.
+6. Pull first (`git pull --rebase`), then commit with a message listing what changed (e.g. "Weekly update 28 Dec 2026: Safestore FY26 results, 3 news items") and push to `main`. GitHub Pages republishes in about a minute.
 7. If nothing changed, do not commit.

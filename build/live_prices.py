@@ -33,7 +33,7 @@ if os.environ.get('STATS') == 'true':
             s = {k: num(info.get(k)) for k in ['targetMeanPrice', 'targetMedianPrice', 'targetHighPrice', 'targetLowPrice', 'numberOfAnalystOpinions', 'recommendationMean',
                                               'fiftyDayAverage', 'twoHundredDayAverage', 'beta', 'heldPercentInstitutions', 'heldPercentInsiders', 'dividendYield',
                                               'forwardPE', 'trailingPE', 'enterpriseToEbitda', 'enterpriseValue', 'marketCap', 'revenueGrowth', 'ebitdaMargins']}
-            if s.get('dividendYield') and s['dividendYield'] > 1: s['dividendYield'] /= 100   # newer Yahoo returns percent
+            if s.get('dividendYield') and s['dividendYield'] > 0.3: s['dividendYield'] /= 100   # Yahoo sometimes returns percent
             if sym in COVERED:
                 try:
                     r = t.recommendations

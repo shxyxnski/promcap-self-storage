@@ -3,7 +3,7 @@ D = os.path.dirname(os.path.abspath(__file__)) + '/'
 t = open(D + 'eu_template.html').read()
 key = 'dbnlua1r01qpqmfl6tqgdbnlua1r01qpqmfl6tr0'
 DEMO = os.environ.get('DEMO') == '1'   # optional preview build at /demo/; the phone layout itself is always included
-js = ('window.__H0 = location.hash;\n' + open(D + 'eu.js').read() + '\n' + open(D + 'mobile.js').read()).replace("'__FH_KEY__'", "'" + key + "'").replace("'__AV_KEY__'", "'TCGRZCS946PU5MUU'")
+js = ('window.__H0 = location.hash;\n' + open(D + 'eu.js').read() + '\n' + open(D + 'live.js').read() + '\n' + open(D + 'mobile.js').read()).replace("'__FH_KEY__'", "'" + key + "'").replace("'__AV_KEY__'", "'TCGRZCS946PU5MUU'")
 import json, base64
 PUBLIC = os.environ.get('PUBLIC') == '1'   # public site: Quartr-derived transcripts are linked to Quartr instead of embedded (licence: internal research)
 dd = json.load(open(D + 'eu_data.json'))
