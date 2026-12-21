@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------- live prices: delayed Yahoo Finance quotes written every 15 minutes by a GitHub Action
 const LIVE_URL = 'https://raw.githubusercontent.com/shxyxnski/promcap-self-storage/live-data/live.json';
-var INTRA = {};   // key -> [[epoch seconds, price], ...] for today's session
+var INTRA = INTRA || {};   // key -> [[epoch seconds, price], ...] for today's session (also declared at the top of eu.js)
 var LIVE_J = null, LIVE_AT = null;
 const _avUpdate = liveUpdate;
 async function liveYahoo() {

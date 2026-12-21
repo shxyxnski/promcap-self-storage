@@ -1,3 +1,4 @@
+var INTRA = {};   // filled by live.js; declared here so charts drawn on first load can read it
 // =====================================================================  European Self Storage Monitor (PromCap)
 const C = { r9: '#7a0c06', r8: '#9e160d', r6: '#c41f14', r3: '#e3837b', r1: '#f7dedb', b9: '#0e2f3f', b7: '#234b97', b6: '#2e7b96', b3: '#9cc3d3', b1: '#e3eff4', acc: '#005eff', axis: '#595959', grid: '#d8dde1', zero: '#1f2a33', grey: '#9aa5ac' };
 const OPS = {
