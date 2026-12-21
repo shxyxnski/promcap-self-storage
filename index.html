@@ -1330,21 +1330,21 @@ html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%
   .tw.tpin table.t tbody tr:nth-child(even) td:first-child{background:var(--surface-stripe)}
 
   /* tables people read one row at a time: rows become cards */
-  table.t.cards,table.t.cards tbody{display:block}
-  table.t.cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  table.t.cards tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--chart-grid);background:transparent!important}
-  table.t.cards td{border:0!important;padding:0!important;text-align:left!important;min-width:0!important;font-size:.875rem}
-  table.t.cards td:first-child{grid-column:1/-1}
-  table.t.cards td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;color:var(--text-src);font-size:.6875rem;line-height:1.3;margin-bottom:1px}
-  table.t.cards td .pv{display:none}
-  table.t.cards tr{border-left:3px solid transparent;padding-left:10px}
-  table.t.cards tr.cov{border-left-color:var(--blue-900)}
-  table.t.cards tr.tier{display:block;padding:10px 12px;margin-top:10px;background:var(--surface-stripe)!important;border-top:2px solid var(--blue-900)}
-  table.t.cards tr.tier td{font-size:.8125rem}
-  table.t.cards td:last-child svg{max-width:100%}
+  table.t.tcards,table.t.tcards tbody{display:block}
+  table.t.tcards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.t.tcards tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--chart-grid);background:transparent!important}
+  table.t.tcards td{border:0!important;padding:0!important;text-align:left!important;min-width:0!important;font-size:.875rem}
+  table.t.tcards td:first-child{grid-column:1/-1}
+  table.t.tcards td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;color:var(--text-src);font-size:.6875rem;line-height:1.3;margin-bottom:1px}
+  table.t.tcards td .pv{display:none}
+  table.t.tcards tr{border-left:3px solid transparent;padding-left:10px}
+  table.t.tcards tr.cov{border-left-color:var(--blue-900)}
+  table.t.tcards tr.tier{display:block;padding:10px 12px;margin-top:10px;background:var(--surface-stripe)!important;border-top:2px solid var(--blue-900)}
+  table.t.tcards tr.tier td{font-size:.8125rem}
+  table.t.tcards td:last-child svg{max-width:100%}
   #tPeers td:first-child{min-width:0!important}
   #tPriv2 tr,#tDel tr,#tPriv tr{grid-template-columns:minmax(0,1fr)}
-  .tw:has(table.cards){overflow:visible}
+  .tw:has(table.tcards){overflow:visible}
   .tact{display:none}
 
   /* landscape phone */
@@ -2492,7 +2492,7 @@ function intraChart(id, keys, P, box) {
     t.querySelectorAll('td a').forEach((a) => { if (a.textContent === 'link') { a.textContent = 'Source'; a.classList.add('srcl'); } });
     const hs = [...t.querySelectorAll('thead th')].map((th) => th.textContent.replace(/\s+/g, ' ').trim());
     t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (!td.hasAttribute('colspan') && hs[i]) td.setAttribute('data-label', hs[i]); }));
-    t.classList.toggle('cards', CARDS.includes(t.id));
+    t.classList.toggle('tcards', CARDS.includes(t.id));
     const box = t.closest('.tw'); if (box && !CARDS.includes(t.id)) { box.classList.add('tpin'); box.setAttribute('tabindex', '0'); box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Table, scrolls sideways'); }
   });
 

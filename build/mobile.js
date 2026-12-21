@@ -63,7 +63,7 @@
     t.querySelectorAll('td a').forEach((a) => { if (a.textContent === 'link') { a.textContent = 'Source'; a.classList.add('srcl'); } });
     const hs = [...t.querySelectorAll('thead th')].map((th) => th.textContent.replace(/\s+/g, ' ').trim());
     t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (!td.hasAttribute('colspan') && hs[i]) td.setAttribute('data-label', hs[i]); }));
-    t.classList.toggle('cards', CARDS.includes(t.id));
+    t.classList.toggle('tcards', CARDS.includes(t.id));
     const box = t.closest('.tw'); if (box && !CARDS.includes(t.id)) { box.classList.add('tpin'); box.setAttribute('tabindex', '0'); box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Table, scrolls sideways'); }
   });
 
