@@ -89,7 +89,7 @@
     const span = (v, p) => { const a = v.map(Math.abs).sort((x, y) => x - y); return v.every((x) => x > 0) ? 'up ' + p(a[0]) + ' to ' + p(a[2]) : v.every((x) => x < 0) ? 'down ' + p(a[0]) + ' to ' + p(a[2]) : 'between ' + sgn(Math.min(...v)) + ' and ' + sgn(Math.max(...v)); };
     const h = document.createElement('section'); h.className = 'yard' + (allRows ? ' all' : ''); h.setAttribute('aria-label', 'Covered companies');
     h.innerHTML = '<h2>The three stocks are ' + span(r1, p0) + ' over a year; like-for-like revenue is ' + span(lf, p1) + '</h2>' +
-      '<div class="ovc"><div id="pcOv_w"></div><p class="src">Share prices rebased to 100, local currency, dividends excluded. Dashed: iShares European Property Yield ETF. ' + esc(LIVE.status) + '.</p></div>' +
+      '<div class="ovc" data-toc="Share prices"><div id="pcOv_w"></div><p class="src">Share prices rebased to 100, local currency, dividends excluded. Dashed: iShares European Property Yield ETF. ' + esc(LIVE.status) + '.</p></div>' +
       '<div class="ledger"><div class="lr lh"><div class="ll"></div>' + KEYS.map((k) => '<a class="lv" data-k="' + k + '" href="#tab-' + k + '"><span class="nm">' + esc(CO[k].short) + '</span><span class="pr">' + pxFmt(k, CO[k].px) + ' ' + arrow(dayChg(k)[0]) + '</span></a>').join('') + '</div>' +
       G.map((g) => '<div class="lg' + (g[2] ? ' xtra' : '') + '"><h3>' + g[0] + '</h3>' + g[1].map((r) => '<div class="lr ' + (r[3] || '') + '"><div class="ll">' + r[0] + '</div>' + KEYS.map((k) => '<div class="lv">' + r[1](k, CO[k]) + '</div>').join('') + '</div>').join('') + '</div>').join('') + '</div>' +
       '<button class="morebtn" aria-expanded="' + allRows + '">' + (allRows ? 'Show fewer figures' : 'Show all figures') + '</button>';
@@ -130,8 +130,33 @@
     const le = d.querySelector(':scope > .lede'); if (le && le.textContent.length > 110) tap(le, id + '~lede');
     const ab = d.querySelector('.about'); if (ab) tap(ab, id + '~about');
   }
+  // ---- page contents: a slim marker on the right edge that opens on hover, focus or tap
+  const toc = document.createElement('nav'); toc.className = 'toc2'; toc.setAttribute('aria-label', 'On this page'); document.body.appendChild(toc);
+  let heads = [], shut, held = false;
+  const barH = () => document.querySelector('.appbar').offsetHeight;
+  const topOf = (e) => e.getBoundingClientRect().top;
+  function setCur(i) { toc.querySelectorAll('button').forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
+  function spy() { if (held || !heads.length) return; let i = 0; heads.forEach((h, j) => { if (topOf(h) <= barH() + 60) i = j; }); if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = heads.length - 1; setCur(i); }
+  function buildToc() {
+    const d = document.getElementById('doc'); heads = state.tab === 'map' ? [] : [...d.querySelectorAll('.cap,.lg h3,[data-toc]')].filter((e) => !e.closest('.phead') && e.offsetParent);
+    toc.hidden = heads.length < 2;
+    const name = (e) => { if (e.dataset.toc) return e.dataset.toc; const c = e.cloneNode(true); c.querySelectorAll('.act,button,.pv').forEach((x) => x.remove()); return c.textContent.trim().replace(/^\d+\.\s*/, ''); };
+    toc.innerHTML = '<p>On this page</p>' + heads.map((e) => '<button><i></i><span>' + esc(name(e)) + '</span></button>').join('');
+    toc.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { if (!toc.classList.contains('open')) return; held = true; setCur(i); const h = heads[i];
+      scrollTo({ top: scrollY + topOf(h) - barH() - 22, behavior: calm.matches ? 'auto' : 'smooth' }); h.classList.remove('here'); void h.offsetWidth; h.classList.add('here'); }));
+    spy();
+  }
+  const openToc = (on) => { clearTimeout(shut); toc.classList.toggle('open', on); };
+  toc.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') openToc(true); });
+  toc.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(shut); shut = setTimeout(() => openToc(false), 220); } });
+  toc.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) openToc(true); }); toc.addEventListener('focusout', (e) => { if (!toc.contains(e.relatedTarget) && !toc.matches(':hover')) openToc(false); });
+  toc.addEventListener('keydown', (e) => { if (e.key === 'Escape') { openToc(false); document.activeElement.blur(); } });
+  document.addEventListener('click', (e) => { if (toc.contains(e.target)) { if (!toc.classList.contains('open')) setTimeout(() => openToc(true), 0); } else openToc(false); if (e.target.closest && e.target.closest('.morebtn')) buildToc(); });
+  ['wheel', 'touchmove', 'keydown'].forEach((v) => addEventListener(v, () => { held = false; }, { passive: true }));
+  let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; spy(); }); }, { passive: true });
+
   const renderBase = renderDoc;
-  renderDoc = function (id) { renderBase(id); fold(id); };
+  renderDoc = function (id) { renderBase(id); fold(id); held = false; buildToc(); };
   PHONE.addEventListener('change', () => { if (state.tab !== 'map') renderDoc(state.tab); });
 
   // ---- wipe a price chart in only when the reader changes its period
@@ -140,7 +165,7 @@
   // ---- page changes cross-fade; the company name carries over to its profile
   const showBase = showTab; let first = true;
   showTab = function (id, after) {
-    const run = () => { showBase(id, after); document.body.dataset.tab = id; moveMark(); };
+    const run = () => { showBase(id, after); document.body.dataset.tab = id; moveMark(); buildToc(); };
     if (first || !document.startViewTransition || calm.matches || document.hidden || id === state.tab) { first = false; return run(); }
     const t = document.startViewTransition(run); [t.ready, t.finished, t.updateCallbackDone].forEach((p) => p.catch(() => {}));
   };

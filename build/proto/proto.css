@@ -187,6 +187,23 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
 .proto #jump button,.proto #layerui{border:0;box-shadow:0 1px 5px rgb(14 30 40/.18)}
 .proto .toolbar select{border:0;border-bottom:1px solid #9aa5ac;font-size:14px}
 
+/* ---------------------------------------------------------------- page contents, right edge */
+.toc2{position:fixed;right:0;top:calc(50% + 40px);transform:translateY(-50%);z-index:1100;width:32px;max-height:calc(100dvh - 170px);padding:12px 0 12px 8px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--hair);transition:width .24s cubic-bezier(.3,.8,.2,1),box-shadow .24s;cursor:pointer}
+.toc2[hidden]{display:none}
+.toc2 p{font-size:13px;color:var(--quiet);margin:0;height:0;opacity:0;white-space:nowrap;padding-left:26px;transition:height .24s,opacity .16s}
+.toc2 button{display:flex;align-items:center;gap:12px;width:292px;height:12px;border:0;background:none;padding:0;text-align:left;color:var(--quiet);transition:height .24s cubic-bezier(.3,.8,.2,1),color .15s}
+.toc2 i{flex:none;width:14px;height:2px;background:#a9b4bb;transition:background .15s}
+.toc2 span{opacity:0;font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .16s}
+.toc2 [aria-current] i{background:var(--red-600);height:3px}
+.toc2.open{width:316px;overflow-y:auto;box-shadow:0 0 0 1px var(--hair),-6px 10px 34px rgb(14 30 40/.14)}
+.toc2.open p{height:28px;opacity:1}.toc2.open button{height:auto;min-height:34px;padding:6px 14px 6px 0}.toc2.open span{opacity:1;white-space:normal}
+.toc2.open [aria-current]{color:#000;font-weight:600}
+.toc2 button:hover{color:#000}.toc2 button:hover i{background:#1f2a33}
+.here{animation:here 1.6s ease-out}@keyframes here{0%,35%{background:var(--wall);box-shadow:0 0 0 8px var(--wall)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+@media (min-width:720px){.proto .doc{padding-right:max(var(--gut),46px)}}
+@media (max-width:719px){.toc2{display:none}}
+@media print{.toc2{display:none}}
+
 /* ---------------------------------------------------------------- movement */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
 .proto [data-tab=cov] .lh [data-k=SHUR] .nm,.proto .phead[data-k=SHUR] .pl h2{view-transition-name:co-shur}

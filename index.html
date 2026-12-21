@@ -1780,6 +1780,17 @@ if (HAS_CHART) {
   Chart.defaults.plugins.legend.position = 'bottom'; Chart.defaults.plugins.legend.labels.boxWidth = 10; Chart.defaults.plugins.legend.labels.boxHeight = 10;
   Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(14,47,63,0.94)'; Chart.defaults.plugins.tooltip.cornerRadius = 2;
   Chart.defaults.elements.bar.borderRadius = 0; Chart.defaults.elements.point.radius = 3; Chart.defaults.elements.line.borderWidth = 2; Chart.defaults.elements.line.tension = 0.25;
+  // country names on the rent and occupancy chart: inside large bubbles, otherwise on whichever side is free
+  Chart.register({ id: 'names', afterDatasetsDraw(ch) {
+    if (ch.canvas.id !== 'cFed') return;
+    const x = ch.ctx, A = ch.chartArea, B = ch.data.datasets.map((d, i) => { const m = ch.getDatasetMeta(i).data[0]; return { n: d.label, x: m.x, y: m.y, r: d.data[0].r }; }), used = [];
+    const hit = (p, q) => p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1];
+    x.save(); x.font = '12px ' + Chart.defaults.font.family; x.textBaseline = 'middle';
+    B.slice().sort((p, q) => q.r - p.r).forEach((b) => { const w = x.measureText(b.n).width, h = 14;
+      const c = [[b.x + b.r + 5, b.y], [b.x - b.r - 5 - w, b.y], [b.x - w / 2, b.y - b.r - 10], [b.x - w / 2, b.y + b.r + 10]]; if (w + 8 < b.r * 2) c.unshift([b.x - w / 2, b.y, 1]);
+      for (const p of c) { const box = [p[0] - 2, p[1] - h / 2, p[0] + w + 2, p[1] + h / 2]; if (box[0] < A.left || box[2] > A.right || box[1] < A.top || box[3] > A.bottom || used.some((u) => hit(box, u)) || (!p[2] && B.some((o) => hit(box, [o.x - o.r, o.y - o.r, o.x + o.r, o.y + o.r])))) continue;
+        used.push(box); x.fillStyle = p[2] ? '#fff' : '#1f2a33'; x.fillText(b.n, p[0], p[1]); break; } });
+    x.restore(); } });
   Chart.register({ id: 'whiteBg', beforeDraw(ch) { const x = ch.ctx; x.save(); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, ch.width, ch.height); x.restore(); } });
 }
 function vchart(id, type, labels, datasets, o = {}) {
@@ -2195,7 +2206,7 @@ function viewPlayers(d) {
     '<div class="cap">2. Private chains on the map</div>' +
     tblX([{ h: 'Chain', f: (b) => BRAND[b] }, { hh: 'Mapped stores' + pv('R'), num: 1, f: (b) => fmt(pc(b)[0]) }, { h: 'Countries', f: (b) => pc(b)[1] }, { h: 'Profile', f: (b) => PINFO[b] }, { h: 'Owner / backer', f: (b) => DATA.backer[b] || '—' }], PB, null, 'tPriv') +
     '<div class="grid2">' + chartBox('cShMix', '3. Shurgard revenue by country, Q3-26 (€m)', qsrc(Q.SHUR_Q3_cty, 'Shurgard Q3-26') + '.') + chartBox('cMapped', '4. Mapped stores by country and operator', 'Market Map store layer.') + '</div>' +
-    chartBox('cFed', '5. Occupancy vs rent by country (bubble = storage space)', 'FEDESSA/CBRE 2025 survey (at 31 Mar 2025). Dark: markets with a covered company.', true) +
+    chartBox('cFed', '5. Rent and occupancy by country', 'Further right means higher rent, further up means fuller stores, and a larger bubble means more storage space in the country. Red: markets where Shurgard, Safestore or Big Yellow operates. Whole-market averages, FEDESSA/CBRE 2025 survey (at 31 Mar 2025).', true) +
     '<div class="cap">6. Scale and balance sheet</div>' +
     tblX([{ h: 'Company', f: (k) => CO[k].name }, { h: 'Listing', f: (k) => CO[k].exch }, { h: 'Year end', f: (k) => CO[k].fy }, { hh: 'Stores' + pv('R'), num: 1, f: (k) => fmt(CO[k].stores) }, { h: 'Space', f: (k) => CO[k].area }, { hh: 'Property value' + pv('R'), num: 1, f: (k) => locM(k, CO[k].prop) }, { hh: 'Net debt' + pv('R'), num: 1, f: (k) => locM(k, CO[k].nd) }, { hh: 'LTV' + pv('R'), num: 1, heat: 'lo', f: (k) => pct(CO[k].ltv) }, { h: 'Next event', f: (k) => CO[k].next }], KEYS, null, 'tScale');
   const SH = F.SHUR, sk = Object.keys(SH).sort((a, b) => SH[b].rev - SH[a].rev);

@@ -1592,6 +1592,23 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
 .proto #jump button,.proto #layerui{border:0;box-shadow:0 1px 5px rgb(14 30 40/.18)}
 .proto .toolbar select{border:0;border-bottom:1px solid #9aa5ac;font-size:14px}
 
+/* ---------------------------------------------------------------- page contents, right edge */
+.toc2{position:fixed;right:0;top:calc(50% + 40px);transform:translateY(-50%);z-index:1100;width:32px;max-height:calc(100dvh - 170px);padding:12px 0 12px 8px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--hair);transition:width .24s cubic-bezier(.3,.8,.2,1),box-shadow .24s;cursor:pointer}
+.toc2[hidden]{display:none}
+.toc2 p{font-size:13px;color:var(--quiet);margin:0;height:0;opacity:0;white-space:nowrap;padding-left:26px;transition:height .24s,opacity .16s}
+.toc2 button{display:flex;align-items:center;gap:12px;width:292px;height:12px;border:0;background:none;padding:0;text-align:left;color:var(--quiet);transition:height .24s cubic-bezier(.3,.8,.2,1),color .15s}
+.toc2 i{flex:none;width:14px;height:2px;background:#a9b4bb;transition:background .15s}
+.toc2 span{opacity:0;font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .16s}
+.toc2 [aria-current] i{background:var(--red-600);height:3px}
+.toc2.open{width:316px;overflow-y:auto;box-shadow:0 0 0 1px var(--hair),-6px 10px 34px rgb(14 30 40/.14)}
+.toc2.open p{height:28px;opacity:1}.toc2.open button{height:auto;min-height:34px;padding:6px 14px 6px 0}.toc2.open span{opacity:1;white-space:normal}
+.toc2.open [aria-current]{color:#000;font-weight:600}
+.toc2 button:hover{color:#000}.toc2 button:hover i{background:#1f2a33}
+.here{animation:here 1.6s ease-out}@keyframes here{0%,35%{background:var(--wall);box-shadow:0 0 0 8px var(--wall)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+@media (min-width:720px){.proto .doc{padding-right:max(var(--gut),46px)}}
+@media (max-width:719px){.toc2{display:none}}
+@media print{.toc2{display:none}}
+
 /* ---------------------------------------------------------------- movement */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
 .proto [data-tab=cov] .lh [data-k=SHUR] .nm,.proto .phead[data-k=SHUR] .pl h2{view-transition-name:co-shur}
@@ -2111,6 +2128,17 @@ if (HAS_CHART) {
   Chart.defaults.plugins.legend.position = 'bottom'; Chart.defaults.plugins.legend.labels.boxWidth = 10; Chart.defaults.plugins.legend.labels.boxHeight = 10;
   Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(14,47,63,0.94)'; Chart.defaults.plugins.tooltip.cornerRadius = 2;
   Chart.defaults.elements.bar.borderRadius = 0; Chart.defaults.elements.point.radius = 3; Chart.defaults.elements.line.borderWidth = 2; Chart.defaults.elements.line.tension = 0.25;
+  // country names on the rent and occupancy chart: inside large bubbles, otherwise on whichever side is free
+  Chart.register({ id: 'names', afterDatasetsDraw(ch) {
+    if (ch.canvas.id !== 'cFed') return;
+    const x = ch.ctx, A = ch.chartArea, B = ch.data.datasets.map((d, i) => { const m = ch.getDatasetMeta(i).data[0]; return { n: d.label, x: m.x, y: m.y, r: d.data[0].r }; }), used = [];
+    const hit = (p, q) => p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1];
+    x.save(); x.font = '12px ' + Chart.defaults.font.family; x.textBaseline = 'middle';
+    B.slice().sort((p, q) => q.r - p.r).forEach((b) => { const w = x.measureText(b.n).width, h = 14;
+      const c = [[b.x + b.r + 5, b.y], [b.x - b.r - 5 - w, b.y], [b.x - w / 2, b.y - b.r - 10], [b.x - w / 2, b.y + b.r + 10]]; if (w + 8 < b.r * 2) c.unshift([b.x - w / 2, b.y, 1]);
+      for (const p of c) { const box = [p[0] - 2, p[1] - h / 2, p[0] + w + 2, p[1] + h / 2]; if (box[0] < A.left || box[2] > A.right || box[1] < A.top || box[3] > A.bottom || used.some((u) => hit(box, u)) || (!p[2] && B.some((o) => hit(box, [o.x - o.r, o.y - o.r, o.x + o.r, o.y + o.r])))) continue;
+        used.push(box); x.fillStyle = p[2] ? '#fff' : '#1f2a33'; x.fillText(b.n, p[0], p[1]); break; } });
+    x.restore(); } });
   Chart.register({ id: 'whiteBg', beforeDraw(ch) { const x = ch.ctx; x.save(); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, ch.width, ch.height); x.restore(); } });
 }
 function vchart(id, type, labels, datasets, o = {}) {
@@ -2526,7 +2554,7 @@ function viewPlayers(d) {
     '<div class="cap">2. Private chains on the map</div>' +
     tblX([{ h: 'Chain', f: (b) => BRAND[b] }, { hh: 'Mapped stores' + pv('R'), num: 1, f: (b) => fmt(pc(b)[0]) }, { h: 'Countries', f: (b) => pc(b)[1] }, { h: 'Profile', f: (b) => PINFO[b] }, { h: 'Owner / backer', f: (b) => DATA.backer[b] || '—' }], PB, null, 'tPriv') +
     '<div class="grid2">' + chartBox('cShMix', '3. Shurgard revenue by country, Q3-26 (€m)', qsrc(Q.SHUR_Q3_cty, 'Shurgard Q3-26') + '.') + chartBox('cMapped', '4. Mapped stores by country and operator', 'Market Map store layer.') + '</div>' +
-    chartBox('cFed', '5. Occupancy vs rent by country (bubble = storage space)', 'FEDESSA/CBRE 2025 survey (at 31 Mar 2025). Dark: markets with a covered company.', true) +
+    chartBox('cFed', '5. Rent and occupancy by country', 'Further right means higher rent, further up means fuller stores, and a larger bubble means more storage space in the country. Red: markets where Shurgard, Safestore or Big Yellow operates. Whole-market averages, FEDESSA/CBRE 2025 survey (at 31 Mar 2025).', true) +
     '<div class="cap">6. Scale and balance sheet</div>' +
     tblX([{ h: 'Company', f: (k) => CO[k].name }, { h: 'Listing', f: (k) => CO[k].exch }, { h: 'Year end', f: (k) => CO[k].fy }, { hh: 'Stores' + pv('R'), num: 1, f: (k) => fmt(CO[k].stores) }, { h: 'Space', f: (k) => CO[k].area }, { hh: 'Property value' + pv('R'), num: 1, f: (k) => locM(k, CO[k].prop) }, { hh: 'Net debt' + pv('R'), num: 1, f: (k) => locM(k, CO[k].nd) }, { hh: 'LTV' + pv('R'), num: 1, heat: 'lo', f: (k) => pct(CO[k].ltv) }, { h: 'Next event', f: (k) => CO[k].next }], KEYS, null, 'tScale');
   const SH = F.SHUR, sk = Object.keys(SH).sort((a, b) => SH[b].rev - SH[a].rev);
@@ -2962,7 +2990,7 @@ function intraChart(id, keys, P, box) {
     const span = (v, p) => { const a = v.map(Math.abs).sort((x, y) => x - y); return v.every((x) => x > 0) ? 'up ' + p(a[0]) + ' to ' + p(a[2]) : v.every((x) => x < 0) ? 'down ' + p(a[0]) + ' to ' + p(a[2]) : 'between ' + sgn(Math.min(...v)) + ' and ' + sgn(Math.max(...v)); };
     const h = document.createElement('section'); h.className = 'yard' + (allRows ? ' all' : ''); h.setAttribute('aria-label', 'Covered companies');
     h.innerHTML = '<h2>The three stocks are ' + span(r1, p0) + ' over a year; like-for-like revenue is ' + span(lf, p1) + '</h2>' +
-      '<div class="ovc"><div id="pcOv_w"></div><p class="src">Share prices rebased to 100, local currency, dividends excluded. Dashed: iShares European Property Yield ETF. ' + esc(LIVE.status) + '.</p></div>' +
+      '<div class="ovc" data-toc="Share prices"><div id="pcOv_w"></div><p class="src">Share prices rebased to 100, local currency, dividends excluded. Dashed: iShares European Property Yield ETF. ' + esc(LIVE.status) + '.</p></div>' +
       '<div class="ledger"><div class="lr lh"><div class="ll"></div>' + KEYS.map((k) => '<a class="lv" data-k="' + k + '" href="#tab-' + k + '"><span class="nm">' + esc(CO[k].short) + '</span><span class="pr">' + pxFmt(k, CO[k].px) + ' ' + arrow(dayChg(k)[0]) + '</span></a>').join('') + '</div>' +
       G.map((g) => '<div class="lg' + (g[2] ? ' xtra' : '') + '"><h3>' + g[0] + '</h3>' + g[1].map((r) => '<div class="lr ' + (r[3] || '') + '"><div class="ll">' + r[0] + '</div>' + KEYS.map((k) => '<div class="lv">' + r[1](k, CO[k]) + '</div>').join('') + '</div>').join('') + '</div>').join('') + '</div>' +
       '<button class="morebtn" aria-expanded="' + allRows + '">' + (allRows ? 'Show fewer figures' : 'Show all figures') + '</button>';
@@ -3003,8 +3031,33 @@ function intraChart(id, keys, P, box) {
     const le = d.querySelector(':scope > .lede'); if (le && le.textContent.length > 110) tap(le, id + '~lede');
     const ab = d.querySelector('.about'); if (ab) tap(ab, id + '~about');
   }
+  // ---- page contents: a slim marker on the right edge that opens on hover, focus or tap
+  const toc = document.createElement('nav'); toc.className = 'toc2'; toc.setAttribute('aria-label', 'On this page'); document.body.appendChild(toc);
+  let heads = [], shut, held = false;
+  const barH = () => document.querySelector('.appbar').offsetHeight;
+  const topOf = (e) => e.getBoundingClientRect().top;
+  function setCur(i) { toc.querySelectorAll('button').forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
+  function spy() { if (held || !heads.length) return; let i = 0; heads.forEach((h, j) => { if (topOf(h) <= barH() + 60) i = j; }); if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = heads.length - 1; setCur(i); }
+  function buildToc() {
+    const d = document.getElementById('doc'); heads = state.tab === 'map' ? [] : [...d.querySelectorAll('.cap,.lg h3,[data-toc]')].filter((e) => !e.closest('.phead') && e.offsetParent);
+    toc.hidden = heads.length < 2;
+    const name = (e) => { if (e.dataset.toc) return e.dataset.toc; const c = e.cloneNode(true); c.querySelectorAll('.act,button,.pv').forEach((x) => x.remove()); return c.textContent.trim().replace(/^\d+\.\s*/, ''); };
+    toc.innerHTML = '<p>On this page</p>' + heads.map((e) => '<button><i></i><span>' + esc(name(e)) + '</span></button>').join('');
+    toc.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { if (!toc.classList.contains('open')) return; held = true; setCur(i); const h = heads[i];
+      scrollTo({ top: scrollY + topOf(h) - barH() - 22, behavior: calm.matches ? 'auto' : 'smooth' }); h.classList.remove('here'); void h.offsetWidth; h.classList.add('here'); }));
+    spy();
+  }
+  const openToc = (on) => { clearTimeout(shut); toc.classList.toggle('open', on); };
+  toc.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') openToc(true); });
+  toc.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(shut); shut = setTimeout(() => openToc(false), 220); } });
+  toc.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) openToc(true); }); toc.addEventListener('focusout', (e) => { if (!toc.contains(e.relatedTarget) && !toc.matches(':hover')) openToc(false); });
+  toc.addEventListener('keydown', (e) => { if (e.key === 'Escape') { openToc(false); document.activeElement.blur(); } });
+  document.addEventListener('click', (e) => { if (toc.contains(e.target)) { if (!toc.classList.contains('open')) setTimeout(() => openToc(true), 0); } else openToc(false); if (e.target.closest && e.target.closest('.morebtn')) buildToc(); });
+  ['wheel', 'touchmove', 'keydown'].forEach((v) => addEventListener(v, () => { held = false; }, { passive: true }));
+  let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; spy(); }); }, { passive: true });
+
   const renderBase = renderDoc;
-  renderDoc = function (id) { renderBase(id); fold(id); };
+  renderDoc = function (id) { renderBase(id); fold(id); held = false; buildToc(); };
   PHONE.addEventListener('change', () => { if (state.tab !== 'map') renderDoc(state.tab); });
 
   // ---- wipe a price chart in only when the reader changes its period
@@ -3013,7 +3066,7 @@ function intraChart(id, keys, P, box) {
   // ---- page changes cross-fade; the company name carries over to its profile
   const showBase = showTab; let first = true;
   showTab = function (id, after) {
-    const run = () => { showBase(id, after); document.body.dataset.tab = id; moveMark(); };
+    const run = () => { showBase(id, after); document.body.dataset.tab = id; moveMark(); buildToc(); };
     if (first || !document.startViewTransition || calm.matches || document.hidden || id === state.tab) { first = false; return run(); }
     const t = document.startViewTransition(run); [t.ready, t.finished, t.updateCallbackDone].forEach((p) => p.catch(() => {}));
   };
