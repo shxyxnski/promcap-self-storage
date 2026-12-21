@@ -59,8 +59,10 @@
 /* ---------------------------------------------------------------- overview: valuation range chart and ledger */
 .proto .doc{padding:44px var(--gut) 72px;max-width:1480px}
 .yard{margin-bottom:56px}
-.proto .doc .yard h2{font-size:clamp(30px,3.3vw,50px);line-height:1.08;max-width:21em;min-height:2.16em}
-.meas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin:30px 0 26px}
+.proto .doc .yard h2{font-size:clamp(28px,2.9vw,44px);line-height:1.1;max-width:22em}
+.ovc{margin-top:30px}.ovc .pctl .seg:nth-child(n+2){display:none}.ovc .chart{height:clamp(300px,44vh,430px)}
+.proto .doc .fsay{font-size:17px;margin:0;max-width:none;color:#000}
+.meas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin:12px 0 14px}
 .meas .mlab{font-size:15px;color:var(--quiet)}
 .meas button{border:0;background:none;padding:6px 0;font-size:15px;color:var(--quiet);box-shadow:inset 0 -1px 0 #c3ccd1;transition:color .15s,box-shadow .15s}
 .meas button:hover{color:#000}
@@ -93,8 +95,11 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
 .key .k1{width:11px;height:11px;border-radius:50%;background:#1f2a33}.key .k2{width:24px;height:9px;background:#d3dbe0}.key .k3{width:24px;height:10px;background:linear-gradient(#1f2a33,#1f2a33) 60% 0/3px 100% no-repeat,linear-gradient(#8796a0,#8796a0) 0 50%/100% 2px no-repeat}
 .ledger{margin-top:58px}
 .lr{display:grid;grid-template-columns:minmax(170px,230px) repeat(3,minmax(0,1fr));column-gap:clamp(18px,3vw,44px);padding:13px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.lr.xtra{display:none}.all .lr.xtra{display:grid}
-.lh{border-bottom:1.5px solid #1f2a33;padding-bottom:8px}.lh .lv{font-size:14.5px;font-weight:600}
+.lg.xtra{display:none}.all .lg.xtra{display:block}
+.proto .doc .lg h3{font-size:15px;font-weight:600;color:#000;margin:30px 0 0;padding-bottom:9px;border-bottom:1.5px solid #1f2a33}
+.lr.lead .lv{font-size:27px;letter-spacing:-.03em}.lr.lead .ll{color:#000}
+.lv small .s{display:none}.lh .lv{display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none!important}.lh a:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.lh{border:0;padding:0}
 .ll{font-size:15px;color:var(--quiet)}
 .lv{font-size:18px;color:#000;font-variant-numeric:tabular-nums;min-width:0;letter-spacing:-.01em}
 .lv small{display:block;font-size:13px;letter-spacing:0;color:var(--quiet);margin-top:1px}
@@ -184,9 +189,9 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
 
 /* ---------------------------------------------------------------- movement */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
-.proto [data-tab=cov] .fr[data-k=SHUR] .nm,.proto .phead[data-k=SHUR] .pl h2{view-transition-name:co-shur}
-.proto [data-tab=cov] .fr[data-k=SAFE] .nm,.proto .phead[data-k=SAFE] .pl h2{view-transition-name:co-safe}
-.proto [data-tab=cov] .fr[data-k=BYG] .nm,.proto .phead[data-k=BYG] .pl h2{view-transition-name:co-byg}
+.proto [data-tab=cov] .lh [data-k=SHUR] .nm,.proto .phead[data-k=SHUR] .pl h2{view-transition-name:co-shur}
+.proto [data-tab=cov] .lh [data-k=SAFE] .nm,.proto .phead[data-k=SAFE] .pl h2{view-transition-name:co-safe}
+.proto [data-tab=cov] .lh [data-k=BYG] .nm,.proto .phead[data-k=BYG] .pl h2{view-transition-name:co-byg}
 .proto .phead .pl h2{width:fit-content}
 .proto .appbar{view-transition-name:bar}
 ::view-transition-group(co-shur),::view-transition-group(co-safe),::view-transition-group(co-byg){animation-duration:.4s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
@@ -207,8 +212,9 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
   .proto .doc h2,.proto .doc .yard h2{font-size:26px;line-height:1.16;letter-spacing:-.025em;min-height:0}
   .proto .doc .lede{font-size:15.5px;margin:10px 0 22px}
   .yard{margin-bottom:34px}
-  .proto .yard h2{min-height:3.48em!important}
-  .meas{margin:22px 0 10px;gap:0 18px}.meas .mlab{flex-basis:100%;font-size:14px}.meas button{min-height:44px;font-size:15px}
+  .ovc .chips .note{display:none}.ovc .chips{gap:0 16px}.ovc{margin-top:18px}.ovc .chart{height:270px}.lv small .w{display:none}.lv small .s{display:inline}.lr.lead .lv{font-size:23px}
+  .lh .nm{font-size:16px}.lh .pr{font-size:13.5px}.lh .pr .chg{display:block}
+  .meas{margin:12px 0 6px;gap:0 18px}.meas .mlab{flex-basis:100%;font-size:14px}.meas button{min-height:44px;font-size:15px}
   .fr{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
   a.fr{height:auto;padding:18px 0 16px}a.fr:hover{background:none}
   .fr .tr{grid-column:1/-1;grid-row:2;height:44px;margin-top:8px}
@@ -219,7 +225,7 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
   .proto .doc .key{gap:8px 18px;margin-top:12px}
   .ledger{margin-top:36px}
   .lr{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;row-gap:3px;padding:14px 0}.ll{grid-column:1/-1;font-size:14px}.lh .ll{display:none}
-  .lv{font-size:17px}.yard:not(.all) .lv small{display:none}.lv small{font-size:12px;line-height:1.35}
+  .lv{font-size:17px}.lv small{font-size:12px;line-height:1.35}
   .lr.txt{grid-template-columns:1fr;row-gap:14px}
   .proto .doc .morebtn{min-height:48px}
 

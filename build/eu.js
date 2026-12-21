@@ -453,7 +453,9 @@ function priceChart(id, opt) {
   const keys = opt.keys, box = document.getElementById(id + '_w'); if (!box) return;
   const draw = () => {
     if (P.period === '1D') { if (keys.some((k) => INTRA[k])) return intraChart(id, keys, P, box); P.period = '1Y'; }
-    const end = KEYS.map((k) => lastOf(k)[0]).sort().pop(), st0 = startFor(P.period, end), st = st0 < PXD[0] ? PXD[0] : st0;
+    const end = KEYS.map((k) => lastOf(k)[0]).sort().pop(), st0 = startFor(P.period, end), st1 = st0 < PXD[0] ? PXD[0] : st0;
+    // start from the last close on or before the start date, so the returns match the returns tables
+    const st = keys.flatMap((k) => { const p = SER[k].filter((x) => x[0] <= st1); return p.length ? [p[p.length - 1][0]] : []; }).sort().pop() || st1;
     const dates = [...new Set(keys.flatMap((k) => SER[k].filter((x) => x[0] >= st).map((x) => x[0])))].sort();
     const conv = (k, d, v) => { if (P.cur !== 'EUR' || v == null) return v; const m = SM[k].cur; return m === 'GBp' ? v / 100 * valAt('FX', d) : m === 'GBP' ? v * valAt('FX', d) : v; };
     const single = keys.length === 1 || P.mode === 'price';

@@ -24,51 +24,79 @@
   };
   let base = 'nta', allRows = false, drawn = false;
   const share = (k) => CO[k].px / BASE[base].v(k, CO[k]);
-  function paintField(from0) {
+  function paintField() {
     const F = document.querySelector('.field'); if (!F) return;
     const B = BASE[base], M = KEYS.map((k) => { const c = CO[k], t = CONS[k], b = B.v(k, c); return { k, px: c.px / b, lo: Math.min(c.lo52, c.px) / b, hi: Math.max(c.hi52, c.px) / b, tl: t.tLo / b, tm: t.tMean / b, th: t.tHi / b }; });
     const all = M.flatMap((m) => [m.lo, m.hi, m.tl, m.th, 1]), lo = Math.floor((Math.min(...all) - .02) * 5) / 5, hi = Math.ceil((Math.max(...all) + .02) * 5) / 5;
     const X = (v) => (v - lo) / (hi - lo) * 100, put = (e, l, w) => { e.style.left = l.toFixed(2) + '%'; if (w != null) e.style.width = w.toFixed(2) + '%'; };
     M.forEach((m) => { const r = F.querySelector('.fr[data-k=' + m.k + ']'), q = (c) => r.querySelector(c), p = X(m.px);
-      if (from0) { put(q('.rng'), p, 0); put(q('.tgt'), p, 0); put(q('.tm'), p); put(q('.dot2'), p); }
-      else { put(q('.rng'), X(m.lo), X(m.hi) - X(m.lo)); put(q('.tgt'), X(m.tl), X(m.th) - X(m.tl)); put(q('.tm'), X(m.tm)); put(q('.dot2'), p); }
+      { put(q('.rng'), X(m.lo), X(m.hi) - X(m.lo)); put(q('.tgt'), X(m.tl), X(m.th) - X(m.tl)); put(q('.tm'), X(m.tm)); put(q('.dot2'), p); }
       q('.fp b').textContent = Math.round(m.px * 100) + '%'; put(q('.bl'), X(1));
       r.setAttribute('aria-label', CO[m.k].name + ', ' + pxFmt(m.k, CO[m.k].px) + ', ' + Math.round(m.px * 100) + '% of ' + B.s + '. Open the profile.'); });
     const ticks = []; for (let v = lo; v <= hi + .001; v += .2) ticks.push(v);
     F.querySelector('.ax').innerHTML = ticks.map((v) => '<span style="left:' + X(v).toFixed(2) + '%"' + (Math.abs(v - 1) < .01 ? ' class="on"' : '') + '>' + Math.round(v * 100) + '%</span>').join('');
     const bn = F.querySelector('.bname2'); bn.textContent = B.line; put(bn, X(1)); bn.classList.toggle('rt', X(1) > 80);
     const n = KEYS.map((k) => Math.round(share(k) * 100) + '%');
-    document.querySelector('.yard h2').textContent = 'Shurgard trades at ' + n[0] + ' of ' + B.s + ', Safestore at ' + n[1] + ' and Big Yellow at ' + n[2];
+    document.querySelector('.fsay').textContent = 'Shurgard trades at ' + n[0] + ' of ' + B.s + ', Safestore at ' + n[1] + ' and Big Yellow at ' + n[2] + '.';
     document.querySelectorAll('.meas button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === base)));
   }
-  const covBase = viewCov;
-  viewCov = function (d) {
-    covBase(d);
-    ['.subnav', '.kick', 'h2', '.rule', '.lede', '.covgrid'].forEach((s) => { const e = d.querySelector(':scope > ' + s); if (e) e.remove(); });
-    const nextUp = (k) => DATA.upcoming.find((u) => u[1] === k && u[0] >= DATA.today);
-    // [label, value, note, always shown?]
-    const rows = [
-      ['Dividend yield', (k, c) => pct(c.yld), null, 1], ['Like-for-like revenue', (k, c) => sgn(c.lfl), (k, c) => c.lfl_lbl, 1], ['Occupancy', (k, c) => pct(c.occ), (k, c) => c.occ_lbl, 1],
-      ['Loan-to-value', (k, c) => pct(c.ltv), null, 1], ['Next date', (k) => { const u = nextUp(k); return u ? dmy(u[0]) : '—'; }, (k) => (nextUp(k) || [])[2], 1],
-      ['Price / EPRA NTA', (k, c) => x1(c.pnta, 2), (k, c) => 'NTA ' + mmmyy(c.nta_date)], ['Year to date', (k) => arrow(retOver(k, 'YTD'))], ['One year', (k) => arrow(retOver(k, '1Y'))],
-      ['52-week range', (k, c) => pxFmt(k, c.lo52) + ' to ' + pxFmt(k, c.hi52)], ['Analyst targets', (k) => pxFmt(k, CONS[k].tLo) + ' to ' + pxFmt(k, CONS[k].tHi), (k) => 'Mean ' + pxFmt(k, CONS[k].tMean) + ', ' + CONS[k].nA + ' analysts'],
-      ['Analyst ratings', (k) => ratingBar(CONS[k].rec).split('<div class="note"')[0]], ['Net debt / EBITDA', (k, c) => x1(c.ndebitda)], ['Stores', (k, c) => fmt(c.stores)], ['The company', (k) => '<p>' + esc(DATA.desc[k]) + '</p>', null, 0, 'txt']];
-    const h = document.createElement('section'); h.className = 'yard' + (allRows ? ' all' : ''); h.setAttribute('aria-label', 'Covered companies');
-    h.innerHTML = '<h2 aria-live="polite"></h2>' +
-      '<div class="meas" role="group" aria-label="Measure the share price against"><span class="mlab">Share price against</span>' + Object.entries(BASE).map(([id, m]) => '<button data-m="' + id + '" aria-pressed="false">' + m.b + '</button>').join('') + '</div>' +
+  const fieldHtml = () => '<p class="fsay" aria-live="polite"></p><div class="meas" role="group" aria-label="Measure the share price against"><span class="mlab">Share price against</span>' + Object.entries(BASE).map(([id, m]) => '<button data-m="' + id + '" aria-pressed="false">' + m.b + '</button>').join('') + '</div>' +
       '<div class="field"><div class="fr fhd" aria-hidden="true"><span></span><span class="tr"><span class="bname2"></span></span><span></span></div>' +
       KEYS.map((k) => { const c = CO[k], t = CONS[k]; return '<a class="fr" data-k="' + k + '" href="#tab-' + k + '" style="--co:' + SM[k].color + '"><span class="fn"><span class="nm">' + esc(c.short) + '</span><span class="pr">' + pxFmt(k, c.px) + ' ' + arrow(dayChg(k)[0]) + '</span></span>' +
         '<span class="tr"><i class="bl"></i><i class="rng"><u>' + pxFmt(k, c.lo52) + '</u><u>' + pxFmt(k, c.hi52) + '</u></i><i class="tgt"><u>' + pxFmt(k, t.tLo) + '</u><u>' + pxFmt(k, t.tHi) + '</u></i><i class="tm"></i><i class="dot2"></i></span><span class="fp"><b></b></span></a>'; }).join('') +
       '<div class="fr fax" aria-hidden="true"><span></span><span class="tr ax"></span><span></span></div></div>' +
       '<p class="key"><span><i class="k1"></i>Share price</span><span><i class="k2"></i>52-week range</span><span><i class="k3"></i>Analyst targets, low to high, with the mean</span></p>' +
-      '<div class="ledger"><div class="lr lh"><div class="ll"></div>' + KEYS.map((k) => '<div class="lv">' + esc(CO[k].short) + '</div>').join('') + '</div>' +
-      rows.map((r) => '<div class="lr ' + (r[4] || '') + (r[3] ? '' : ' xtra') + '"><div class="ll">' + r[0] + '</div>' + KEYS.map((k) => { const n = r[2] && r[2](k, CO[k]); return '<div class="lv">' + r[1](k, CO[k]) + (n ? '<small>' + esc(n) + '</small>' : '') + '</div>'; }).join('') + '</div>').join('') + '</div>' +
-      '<button class="morebtn" aria-expanded="' + allRows + '">' + (allRows ? 'Show fewer figures' : 'Show all figures') + '</button><p class="lnote">' + esc(LIVE.status) + '. EPRA NTA as last reported: ' + KEYS.map((k) => CO[k].short + ' ' + mmmyy(CO[k].nta_date)).join(', ') + '.</p>';
-    d.prepend(h);
-    h.querySelectorAll('a.fr').forEach((a) => a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); showTab(a.dataset.k); }));
-    h.querySelectorAll('.meas button').forEach((b) => b.addEventListener('click', () => { base = b.dataset.m; paintField(); }));
+      '<p class="src">Asset value is EPRA net tangible assets per share as last reported: ' + KEYS.map((k) => CO[k].short + ' ' + mmmyy(CO[k].nta_date)).join(', ') + '.</p>';
+  const links = (h) => h.querySelectorAll('a[data-k]').forEach((a) => a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); showTab(a.dataset.k); }));
+
+  // Comps: the range chart sits just before the valuation table
+  const compsBase = viewComps;
+  viewComps = function (d) {
+    compsBase(d);
+    const at = [...d.querySelectorAll(':scope > .cap')].find((c) => /Valuation/.test(c.textContent)); if (!at) return;
+    const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = 'Share price in context';
+    const w = document.createElement('div'); w.className = 'rwrap still'; w.innerHTML = fieldHtml(); at.before(cap, w); links(w);
+    w.querySelectorAll('.meas button').forEach((b) => b.addEventListener('click', () => { base = b.dataset.m; paintField(); }));
+    paintField(); requestAnimationFrame(() => w.classList.remove('still'));
+  };
+
+  // Overview: what the market did, how the business is doing, what you pay, what comes next
+  const covBase = viewCov;
+  viewCov = function (d) {
+    covBase(d);
+    ['.subnav', '.kick', 'h2', '.rule', '.lede', '.covgrid'].forEach((s) => { const e = d.querySelector(':scope > ' + s); if (e) e.remove(); });
+    const nextRes = (k) => DATA.upcoming.find((u) => u[1] === k && u[0] >= DATA.today && /result|trading/i.test(u[2]));
+    const tail = (s) => String(s).split(', ').slice(1).join(', ') || s;          // period only, for phones
+    const N = (full, sh) => full ? '<small><span class="w">' + esc(full) + '</span><span class="s">' + esc(sh == null ? full : sh) + '</span></small>' : '';
+    // [label, cell html, in the "all figures" set?, class]
+    const G = [
+      ['Operating performance', [
+        ['Like-for-like revenue growth', (k, c) => sgn(c.lfl) + N(c.lfl_lbl, tail(c.lfl_lbl)), 0, 'lead'],
+        ['Occupancy', (k, c) => pct(c.occ) + N(c.occ_lbl, tail(c.occ_lbl))],
+        ['Rent growth', (k, c) => sgn(c.rentg) + N(c.rentg_lbl, tail(c.rentg_lbl))]]],
+      ['Valuation', [
+        ['Price / NTA', (k, c) => x1(c.pnta, 2) + N('EPRA NTA, ' + mmmyy(c.nta_date), mmmyy(c.nta_date))],
+        ['Implied property yield', (k, c) => pct(c.noi_y || c.ebitda_y) + (c.noi_y ? '' : N('On group EBITDA, a lower bound', 'Lower bound'))],
+        ['Price / earnings', (k, c) => x1(c.px / CONS[k].eps0[0]) + N('Consensus ' + CONS[k].fy0, CONS[k].fy0.split(' ')[0])],
+        ['Dividend yield', (k, c) => pct(c.yld)]]],
+      ['Coming up', [
+        ['Next results', (k) => { const u = nextRes(k); return u ? dmy(u[0]) + N(u[2], u[3] === 'E' || /unconfirmed/.test(u[2]) ? 'Unconfirmed' : '') : '—'; }]]],
+      ['More figures', [
+        ['Loan-to-value', (k, c) => pct(c.ltv)], ['Net debt / EBITDA', (k, c) => x1(c.ndebitda)],
+        ['52-week range', (k, c) => pxFmt(k, c.lo52) + ' to ' + pxFmt(k, c.hi52)], ['Analyst targets', (k) => pxFmt(k, CONS[k].tLo) + ' to ' + pxFmt(k, CONS[k].tHi) + N('Mean ' + pxFmt(k, CONS[k].tMean) + ', ' + CONS[k].nA + ' analysts')],
+        ['Analyst ratings', (k) => ratingBar(CONS[k].rec).split('<div class="note"')[0]], ['Stores', (k, c) => fmt(c.stores)], ['The company', (k) => '<p>' + esc(DATA.desc[k]) + '</p>', 0, 'txt']], 1]];
+    const r1 = KEYS.map((k) => retOver(k, '1Y')), lf = KEYS.map((k) => CO[k].lfl), p0 = (v) => Math.abs(v * 100).toFixed(0) + '%', p1 = (v) => Math.abs(v * 100).toFixed(1) + '%';
+    const span = (v, p) => { const a = v.map(Math.abs).sort((x, y) => x - y); return v.every((x) => x > 0) ? 'up ' + p(a[0]) + ' to ' + p(a[2]) : v.every((x) => x < 0) ? 'down ' + p(a[0]) + ' to ' + p(a[2]) : 'between ' + sgn(Math.min(...v)) + ' and ' + sgn(Math.max(...v)); };
+    const h = document.createElement('section'); h.className = 'yard' + (allRows ? ' all' : ''); h.setAttribute('aria-label', 'Covered companies');
+    h.innerHTML = '<h2>The three stocks are ' + span(r1, p0) + ' over a year; like-for-like revenue is ' + span(lf, p1) + '</h2>' +
+      '<div class="ovc"><div id="pcOv_w"></div><p class="src">Share prices rebased to 100, local currency, dividends excluded. Dashed: iShares European Property Yield ETF. ' + esc(LIVE.status) + '.</p></div>' +
+      '<div class="ledger"><div class="lr lh"><div class="ll"></div>' + KEYS.map((k) => '<a class="lv" data-k="' + k + '" href="#tab-' + k + '"><span class="nm">' + esc(CO[k].short) + '</span><span class="pr">' + pxFmt(k, CO[k].px) + ' ' + arrow(dayChg(k)[0]) + '</span></a>').join('') + '</div>' +
+      G.map((g) => '<div class="lg' + (g[2] ? ' xtra' : '') + '"><h3>' + g[0] + '</h3>' + g[1].map((r) => '<div class="lr ' + (r[3] || '') + '"><div class="ll">' + r[0] + '</div>' + KEYS.map((k) => '<div class="lv">' + r[1](k, CO[k]) + '</div>').join('') + '</div>').join('') + '</div>').join('') + '</div>' +
+      '<button class="morebtn" aria-expanded="' + allRows + '">' + (allRows ? 'Show fewer figures' : 'Show all figures') + '</button>';
+    d.prepend(h); links(h);
     const mb = h.querySelector('.morebtn'); mb.addEventListener('click', () => { allRows = !allRows; h.classList.toggle('all', allRows); mb.setAttribute('aria-expanded', allRows); mb.textContent = allRows ? 'Show fewer figures' : 'Show all figures'; });
-    if (!drawn && !calm.matches) { drawn = true; paintField(true); void h.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => paintField())); } else { h.classList.add('still'); paintField(); requestAnimationFrame(() => h.classList.remove('still')); }
+    if (!drawn) { drawn = true; window.__reveal.add('pcOv'); }
+    priceChart('pcOv', { keys: ['SHUR', 'SAFE', 'BYG', 'IPRP'] });
   };
 
   // ---- company profile: description under the name

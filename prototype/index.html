@@ -1464,8 +1464,10 @@ p.lede,.findings li,p.src{max-width:82ch}
 /* ---------------------------------------------------------------- overview: valuation range chart and ledger */
 .proto .doc{padding:44px var(--gut) 72px;max-width:1480px}
 .yard{margin-bottom:56px}
-.proto .doc .yard h2{font-size:clamp(30px,3.3vw,50px);line-height:1.08;max-width:21em;min-height:2.16em}
-.meas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin:30px 0 26px}
+.proto .doc .yard h2{font-size:clamp(28px,2.9vw,44px);line-height:1.1;max-width:22em}
+.ovc{margin-top:30px}.ovc .pctl .seg:nth-child(n+2){display:none}.ovc .chart{height:clamp(300px,44vh,430px)}
+.proto .doc .fsay{font-size:17px;margin:0;max-width:none;color:#000}
+.meas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin:12px 0 14px}
 .meas .mlab{font-size:15px;color:var(--quiet)}
 .meas button{border:0;background:none;padding:6px 0;font-size:15px;color:var(--quiet);box-shadow:inset 0 -1px 0 #c3ccd1;transition:color .15s,box-shadow .15s}
 .meas button:hover{color:#000}
@@ -1498,8 +1500,11 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
 .key .k1{width:11px;height:11px;border-radius:50%;background:#1f2a33}.key .k2{width:24px;height:9px;background:#d3dbe0}.key .k3{width:24px;height:10px;background:linear-gradient(#1f2a33,#1f2a33) 60% 0/3px 100% no-repeat,linear-gradient(#8796a0,#8796a0) 0 50%/100% 2px no-repeat}
 .ledger{margin-top:58px}
 .lr{display:grid;grid-template-columns:minmax(170px,230px) repeat(3,minmax(0,1fr));column-gap:clamp(18px,3vw,44px);padding:13px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.lr.xtra{display:none}.all .lr.xtra{display:grid}
-.lh{border-bottom:1.5px solid #1f2a33;padding-bottom:8px}.lh .lv{font-size:14.5px;font-weight:600}
+.lg.xtra{display:none}.all .lg.xtra{display:block}
+.proto .doc .lg h3{font-size:15px;font-weight:600;color:#000;margin:30px 0 0;padding-bottom:9px;border-bottom:1.5px solid #1f2a33}
+.lr.lead .lv{font-size:27px;letter-spacing:-.03em}.lr.lead .ll{color:#000}
+.lv small .s{display:none}.lh .lv{display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none!important}.lh a:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.lh{border:0;padding:0}
 .ll{font-size:15px;color:var(--quiet)}
 .lv{font-size:18px;color:#000;font-variant-numeric:tabular-nums;min-width:0;letter-spacing:-.01em}
 .lv small{display:block;font-size:13px;letter-spacing:0;color:var(--quiet);margin-top:1px}
@@ -1589,9 +1594,9 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
 
 /* ---------------------------------------------------------------- movement */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
-.proto [data-tab=cov] .fr[data-k=SHUR] .nm,.proto .phead[data-k=SHUR] .pl h2{view-transition-name:co-shur}
-.proto [data-tab=cov] .fr[data-k=SAFE] .nm,.proto .phead[data-k=SAFE] .pl h2{view-transition-name:co-safe}
-.proto [data-tab=cov] .fr[data-k=BYG] .nm,.proto .phead[data-k=BYG] .pl h2{view-transition-name:co-byg}
+.proto [data-tab=cov] .lh [data-k=SHUR] .nm,.proto .phead[data-k=SHUR] .pl h2{view-transition-name:co-shur}
+.proto [data-tab=cov] .lh [data-k=SAFE] .nm,.proto .phead[data-k=SAFE] .pl h2{view-transition-name:co-safe}
+.proto [data-tab=cov] .lh [data-k=BYG] .nm,.proto .phead[data-k=BYG] .pl h2{view-transition-name:co-byg}
 .proto .phead .pl h2{width:fit-content}
 .proto .appbar{view-transition-name:bar}
 ::view-transition-group(co-shur),::view-transition-group(co-safe),::view-transition-group(co-byg){animation-duration:.4s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
@@ -1612,8 +1617,9 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
   .proto .doc h2,.proto .doc .yard h2{font-size:26px;line-height:1.16;letter-spacing:-.025em;min-height:0}
   .proto .doc .lede{font-size:15.5px;margin:10px 0 22px}
   .yard{margin-bottom:34px}
-  .proto .yard h2{min-height:3.48em!important}
-  .meas{margin:22px 0 10px;gap:0 18px}.meas .mlab{flex-basis:100%;font-size:14px}.meas button{min-height:44px;font-size:15px}
+  .ovc .chips .note{display:none}.ovc .chips{gap:0 16px}.ovc{margin-top:18px}.ovc .chart{height:270px}.lv small .w{display:none}.lv small .s{display:inline}.lr.lead .lv{font-size:23px}
+  .lh .nm{font-size:16px}.lh .pr{font-size:13.5px}.lh .pr .chg{display:block}
+  .meas{margin:12px 0 6px;gap:0 18px}.meas .mlab{flex-basis:100%;font-size:14px}.meas button{min-height:44px;font-size:15px}
   .fr{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
   a.fr{height:auto;padding:18px 0 16px}a.fr:hover{background:none}
   .fr .tr{grid-column:1/-1;grid-row:2;height:44px;margin-top:8px}
@@ -1624,7 +1630,7 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
   .proto .doc .key{gap:8px 18px;margin-top:12px}
   .ledger{margin-top:36px}
   .lr{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;row-gap:3px;padding:14px 0}.ll{grid-column:1/-1;font-size:14px}.lh .ll{display:none}
-  .lv{font-size:17px}.yard:not(.all) .lv small{display:none}.lv small{font-size:12px;line-height:1.35}
+  .lv{font-size:17px}.lv small{font-size:12px;line-height:1.35}
   .lr.txt{grid-template-columns:1fr;row-gap:14px}
   .proto .doc .morebtn{min-height:48px}
 
@@ -2256,7 +2262,9 @@ function priceChart(id, opt) {
   const keys = opt.keys, box = document.getElementById(id + '_w'); if (!box) return;
   const draw = () => {
     if (P.period === '1D') { if (keys.some((k) => INTRA[k])) return intraChart(id, keys, P, box); P.period = '1Y'; }
-    const end = KEYS.map((k) => lastOf(k)[0]).sort().pop(), st0 = startFor(P.period, end), st = st0 < PXD[0] ? PXD[0] : st0;
+    const end = KEYS.map((k) => lastOf(k)[0]).sort().pop(), st0 = startFor(P.period, end), st1 = st0 < PXD[0] ? PXD[0] : st0;
+    // start from the last close on or before the start date, so the returns match the returns tables
+    const st = keys.flatMap((k) => { const p = SER[k].filter((x) => x[0] <= st1); return p.length ? [p[p.length - 1][0]] : []; }).sort().pop() || st1;
     const dates = [...new Set(keys.flatMap((k) => SER[k].filter((x) => x[0] >= st).map((x) => x[0])))].sort();
     const conv = (k, d, v) => { if (P.cur !== 'EUR' || v == null) return v; const m = SM[k].cur; return m === 'GBp' ? v / 100 * valAt('FX', d) : m === 'GBP' ? v * valAt('FX', d) : v; };
     const single = keys.length === 1 || P.mode === 'price';
@@ -2889,51 +2897,79 @@ function intraChart(id, keys, P, box) {
   };
   let base = 'nta', allRows = false, drawn = false;
   const share = (k) => CO[k].px / BASE[base].v(k, CO[k]);
-  function paintField(from0) {
+  function paintField() {
     const F = document.querySelector('.field'); if (!F) return;
     const B = BASE[base], M = KEYS.map((k) => { const c = CO[k], t = CONS[k], b = B.v(k, c); return { k, px: c.px / b, lo: Math.min(c.lo52, c.px) / b, hi: Math.max(c.hi52, c.px) / b, tl: t.tLo / b, tm: t.tMean / b, th: t.tHi / b }; });
     const all = M.flatMap((m) => [m.lo, m.hi, m.tl, m.th, 1]), lo = Math.floor((Math.min(...all) - .02) * 5) / 5, hi = Math.ceil((Math.max(...all) + .02) * 5) / 5;
     const X = (v) => (v - lo) / (hi - lo) * 100, put = (e, l, w) => { e.style.left = l.toFixed(2) + '%'; if (w != null) e.style.width = w.toFixed(2) + '%'; };
     M.forEach((m) => { const r = F.querySelector('.fr[data-k=' + m.k + ']'), q = (c) => r.querySelector(c), p = X(m.px);
-      if (from0) { put(q('.rng'), p, 0); put(q('.tgt'), p, 0); put(q('.tm'), p); put(q('.dot2'), p); }
-      else { put(q('.rng'), X(m.lo), X(m.hi) - X(m.lo)); put(q('.tgt'), X(m.tl), X(m.th) - X(m.tl)); put(q('.tm'), X(m.tm)); put(q('.dot2'), p); }
+      { put(q('.rng'), X(m.lo), X(m.hi) - X(m.lo)); put(q('.tgt'), X(m.tl), X(m.th) - X(m.tl)); put(q('.tm'), X(m.tm)); put(q('.dot2'), p); }
       q('.fp b').textContent = Math.round(m.px * 100) + '%'; put(q('.bl'), X(1));
       r.setAttribute('aria-label', CO[m.k].name + ', ' + pxFmt(m.k, CO[m.k].px) + ', ' + Math.round(m.px * 100) + '% of ' + B.s + '. Open the profile.'); });
     const ticks = []; for (let v = lo; v <= hi + .001; v += .2) ticks.push(v);
     F.querySelector('.ax').innerHTML = ticks.map((v) => '<span style="left:' + X(v).toFixed(2) + '%"' + (Math.abs(v - 1) < .01 ? ' class="on"' : '') + '>' + Math.round(v * 100) + '%</span>').join('');
     const bn = F.querySelector('.bname2'); bn.textContent = B.line; put(bn, X(1)); bn.classList.toggle('rt', X(1) > 80);
     const n = KEYS.map((k) => Math.round(share(k) * 100) + '%');
-    document.querySelector('.yard h2').textContent = 'Shurgard trades at ' + n[0] + ' of ' + B.s + ', Safestore at ' + n[1] + ' and Big Yellow at ' + n[2];
+    document.querySelector('.fsay').textContent = 'Shurgard trades at ' + n[0] + ' of ' + B.s + ', Safestore at ' + n[1] + ' and Big Yellow at ' + n[2] + '.';
     document.querySelectorAll('.meas button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === base)));
   }
-  const covBase = viewCov;
-  viewCov = function (d) {
-    covBase(d);
-    ['.subnav', '.kick', 'h2', '.rule', '.lede', '.covgrid'].forEach((s) => { const e = d.querySelector(':scope > ' + s); if (e) e.remove(); });
-    const nextUp = (k) => DATA.upcoming.find((u) => u[1] === k && u[0] >= DATA.today);
-    // [label, value, note, always shown?]
-    const rows = [
-      ['Dividend yield', (k, c) => pct(c.yld), null, 1], ['Like-for-like revenue', (k, c) => sgn(c.lfl), (k, c) => c.lfl_lbl, 1], ['Occupancy', (k, c) => pct(c.occ), (k, c) => c.occ_lbl, 1],
-      ['Loan-to-value', (k, c) => pct(c.ltv), null, 1], ['Next date', (k) => { const u = nextUp(k); return u ? dmy(u[0]) : '—'; }, (k) => (nextUp(k) || [])[2], 1],
-      ['Price / EPRA NTA', (k, c) => x1(c.pnta, 2), (k, c) => 'NTA ' + mmmyy(c.nta_date)], ['Year to date', (k) => arrow(retOver(k, 'YTD'))], ['One year', (k) => arrow(retOver(k, '1Y'))],
-      ['52-week range', (k, c) => pxFmt(k, c.lo52) + ' to ' + pxFmt(k, c.hi52)], ['Analyst targets', (k) => pxFmt(k, CONS[k].tLo) + ' to ' + pxFmt(k, CONS[k].tHi), (k) => 'Mean ' + pxFmt(k, CONS[k].tMean) + ', ' + CONS[k].nA + ' analysts'],
-      ['Analyst ratings', (k) => ratingBar(CONS[k].rec).split('<div class="note"')[0]], ['Net debt / EBITDA', (k, c) => x1(c.ndebitda)], ['Stores', (k, c) => fmt(c.stores)], ['The company', (k) => '<p>' + esc(DATA.desc[k]) + '</p>', null, 0, 'txt']];
-    const h = document.createElement('section'); h.className = 'yard' + (allRows ? ' all' : ''); h.setAttribute('aria-label', 'Covered companies');
-    h.innerHTML = '<h2 aria-live="polite"></h2>' +
-      '<div class="meas" role="group" aria-label="Measure the share price against"><span class="mlab">Share price against</span>' + Object.entries(BASE).map(([id, m]) => '<button data-m="' + id + '" aria-pressed="false">' + m.b + '</button>').join('') + '</div>' +
+  const fieldHtml = () => '<p class="fsay" aria-live="polite"></p><div class="meas" role="group" aria-label="Measure the share price against"><span class="mlab">Share price against</span>' + Object.entries(BASE).map(([id, m]) => '<button data-m="' + id + '" aria-pressed="false">' + m.b + '</button>').join('') + '</div>' +
       '<div class="field"><div class="fr fhd" aria-hidden="true"><span></span><span class="tr"><span class="bname2"></span></span><span></span></div>' +
       KEYS.map((k) => { const c = CO[k], t = CONS[k]; return '<a class="fr" data-k="' + k + '" href="#tab-' + k + '" style="--co:' + SM[k].color + '"><span class="fn"><span class="nm">' + esc(c.short) + '</span><span class="pr">' + pxFmt(k, c.px) + ' ' + arrow(dayChg(k)[0]) + '</span></span>' +
         '<span class="tr"><i class="bl"></i><i class="rng"><u>' + pxFmt(k, c.lo52) + '</u><u>' + pxFmt(k, c.hi52) + '</u></i><i class="tgt"><u>' + pxFmt(k, t.tLo) + '</u><u>' + pxFmt(k, t.tHi) + '</u></i><i class="tm"></i><i class="dot2"></i></span><span class="fp"><b></b></span></a>'; }).join('') +
       '<div class="fr fax" aria-hidden="true"><span></span><span class="tr ax"></span><span></span></div></div>' +
       '<p class="key"><span><i class="k1"></i>Share price</span><span><i class="k2"></i>52-week range</span><span><i class="k3"></i>Analyst targets, low to high, with the mean</span></p>' +
-      '<div class="ledger"><div class="lr lh"><div class="ll"></div>' + KEYS.map((k) => '<div class="lv">' + esc(CO[k].short) + '</div>').join('') + '</div>' +
-      rows.map((r) => '<div class="lr ' + (r[4] || '') + (r[3] ? '' : ' xtra') + '"><div class="ll">' + r[0] + '</div>' + KEYS.map((k) => { const n = r[2] && r[2](k, CO[k]); return '<div class="lv">' + r[1](k, CO[k]) + (n ? '<small>' + esc(n) + '</small>' : '') + '</div>'; }).join('') + '</div>').join('') + '</div>' +
-      '<button class="morebtn" aria-expanded="' + allRows + '">' + (allRows ? 'Show fewer figures' : 'Show all figures') + '</button><p class="lnote">' + esc(LIVE.status) + '. EPRA NTA as last reported: ' + KEYS.map((k) => CO[k].short + ' ' + mmmyy(CO[k].nta_date)).join(', ') + '.</p>';
-    d.prepend(h);
-    h.querySelectorAll('a.fr').forEach((a) => a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); showTab(a.dataset.k); }));
-    h.querySelectorAll('.meas button').forEach((b) => b.addEventListener('click', () => { base = b.dataset.m; paintField(); }));
+      '<p class="src">Asset value is EPRA net tangible assets per share as last reported: ' + KEYS.map((k) => CO[k].short + ' ' + mmmyy(CO[k].nta_date)).join(', ') + '.</p>';
+  const links = (h) => h.querySelectorAll('a[data-k]').forEach((a) => a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); showTab(a.dataset.k); }));
+
+  // Comps: the range chart sits just before the valuation table
+  const compsBase = viewComps;
+  viewComps = function (d) {
+    compsBase(d);
+    const at = [...d.querySelectorAll(':scope > .cap')].find((c) => /Valuation/.test(c.textContent)); if (!at) return;
+    const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = 'Share price in context';
+    const w = document.createElement('div'); w.className = 'rwrap still'; w.innerHTML = fieldHtml(); at.before(cap, w); links(w);
+    w.querySelectorAll('.meas button').forEach((b) => b.addEventListener('click', () => { base = b.dataset.m; paintField(); }));
+    paintField(); requestAnimationFrame(() => w.classList.remove('still'));
+  };
+
+  // Overview: what the market did, how the business is doing, what you pay, what comes next
+  const covBase = viewCov;
+  viewCov = function (d) {
+    covBase(d);
+    ['.subnav', '.kick', 'h2', '.rule', '.lede', '.covgrid'].forEach((s) => { const e = d.querySelector(':scope > ' + s); if (e) e.remove(); });
+    const nextRes = (k) => DATA.upcoming.find((u) => u[1] === k && u[0] >= DATA.today && /result|trading/i.test(u[2]));
+    const tail = (s) => String(s).split(', ').slice(1).join(', ') || s;          // period only, for phones
+    const N = (full, sh) => full ? '<small><span class="w">' + esc(full) + '</span><span class="s">' + esc(sh == null ? full : sh) + '</span></small>' : '';
+    // [label, cell html, in the "all figures" set?, class]
+    const G = [
+      ['Operating performance', [
+        ['Like-for-like revenue growth', (k, c) => sgn(c.lfl) + N(c.lfl_lbl, tail(c.lfl_lbl)), 0, 'lead'],
+        ['Occupancy', (k, c) => pct(c.occ) + N(c.occ_lbl, tail(c.occ_lbl))],
+        ['Rent growth', (k, c) => sgn(c.rentg) + N(c.rentg_lbl, tail(c.rentg_lbl))]]],
+      ['Valuation', [
+        ['Price / NTA', (k, c) => x1(c.pnta, 2) + N('EPRA NTA, ' + mmmyy(c.nta_date), mmmyy(c.nta_date))],
+        ['Implied property yield', (k, c) => pct(c.noi_y || c.ebitda_y) + (c.noi_y ? '' : N('On group EBITDA, a lower bound', 'Lower bound'))],
+        ['Price / earnings', (k, c) => x1(c.px / CONS[k].eps0[0]) + N('Consensus ' + CONS[k].fy0, CONS[k].fy0.split(' ')[0])],
+        ['Dividend yield', (k, c) => pct(c.yld)]]],
+      ['Coming up', [
+        ['Next results', (k) => { const u = nextRes(k); return u ? dmy(u[0]) + N(u[2], u[3] === 'E' || /unconfirmed/.test(u[2]) ? 'Unconfirmed' : '') : '—'; }]]],
+      ['More figures', [
+        ['Loan-to-value', (k, c) => pct(c.ltv)], ['Net debt / EBITDA', (k, c) => x1(c.ndebitda)],
+        ['52-week range', (k, c) => pxFmt(k, c.lo52) + ' to ' + pxFmt(k, c.hi52)], ['Analyst targets', (k) => pxFmt(k, CONS[k].tLo) + ' to ' + pxFmt(k, CONS[k].tHi) + N('Mean ' + pxFmt(k, CONS[k].tMean) + ', ' + CONS[k].nA + ' analysts')],
+        ['Analyst ratings', (k) => ratingBar(CONS[k].rec).split('<div class="note"')[0]], ['Stores', (k, c) => fmt(c.stores)], ['The company', (k) => '<p>' + esc(DATA.desc[k]) + '</p>', 0, 'txt']], 1]];
+    const r1 = KEYS.map((k) => retOver(k, '1Y')), lf = KEYS.map((k) => CO[k].lfl), p0 = (v) => Math.abs(v * 100).toFixed(0) + '%', p1 = (v) => Math.abs(v * 100).toFixed(1) + '%';
+    const span = (v, p) => { const a = v.map(Math.abs).sort((x, y) => x - y); return v.every((x) => x > 0) ? 'up ' + p(a[0]) + ' to ' + p(a[2]) : v.every((x) => x < 0) ? 'down ' + p(a[0]) + ' to ' + p(a[2]) : 'between ' + sgn(Math.min(...v)) + ' and ' + sgn(Math.max(...v)); };
+    const h = document.createElement('section'); h.className = 'yard' + (allRows ? ' all' : ''); h.setAttribute('aria-label', 'Covered companies');
+    h.innerHTML = '<h2>The three stocks are ' + span(r1, p0) + ' over a year; like-for-like revenue is ' + span(lf, p1) + '</h2>' +
+      '<div class="ovc"><div id="pcOv_w"></div><p class="src">Share prices rebased to 100, local currency, dividends excluded. Dashed: iShares European Property Yield ETF. ' + esc(LIVE.status) + '.</p></div>' +
+      '<div class="ledger"><div class="lr lh"><div class="ll"></div>' + KEYS.map((k) => '<a class="lv" data-k="' + k + '" href="#tab-' + k + '"><span class="nm">' + esc(CO[k].short) + '</span><span class="pr">' + pxFmt(k, CO[k].px) + ' ' + arrow(dayChg(k)[0]) + '</span></a>').join('') + '</div>' +
+      G.map((g) => '<div class="lg' + (g[2] ? ' xtra' : '') + '"><h3>' + g[0] + '</h3>' + g[1].map((r) => '<div class="lr ' + (r[3] || '') + '"><div class="ll">' + r[0] + '</div>' + KEYS.map((k) => '<div class="lv">' + r[1](k, CO[k]) + '</div>').join('') + '</div>').join('') + '</div>').join('') + '</div>' +
+      '<button class="morebtn" aria-expanded="' + allRows + '">' + (allRows ? 'Show fewer figures' : 'Show all figures') + '</button>';
+    d.prepend(h); links(h);
     const mb = h.querySelector('.morebtn'); mb.addEventListener('click', () => { allRows = !allRows; h.classList.toggle('all', allRows); mb.setAttribute('aria-expanded', allRows); mb.textContent = allRows ? 'Show fewer figures' : 'Show all figures'; });
-    if (!drawn && !calm.matches) { drawn = true; paintField(true); void h.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => paintField())); } else { h.classList.add('still'); paintField(); requestAnimationFrame(() => h.classList.remove('still')); }
+    if (!drawn) { drawn = true; window.__reveal.add('pcOv'); }
+    priceChart('pcOv', { keys: ['SHUR', 'SAFE', 'BYG', 'IPRP'] });
   };
 
   // ---- company profile: description under the name
