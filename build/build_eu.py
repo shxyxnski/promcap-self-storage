@@ -18,6 +18,7 @@ parts = {'__LEAFLET_CSS__': open(D + 'leaflet.css').read(), '__MC_CSS__': open(D
 if PROTO:
     b64 = lambda n: 'data:font/woff2;base64,' + base64.b64encode(open(D + 'proto/' + n, 'rb').read()).decode()
     parts['__EU_CSS__'] += '\n' + open(D + 'proto/proto.css').read().replace('__GEIST__', b64('geist.woff2'))
+    t = t.replace('<title>', "<script>try{if(localStorage.getItem('pcTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>\n<title>", 1)
     parts['__CHART_JS__'] += '\n;' + open(D + 'proto/pre.js').read()
 if CLASSIC: t = t.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)
 for k, v in parts.items():

@@ -65,13 +65,14 @@ const BASES = {
   detail: () => L.layerGroup([esri('World_Topo_Map', 19)]),
   sat: () => L.layerGroup([esri('World_Imagery', 19), esri('Reference/World_Transportation', 19), esri('Reference/World_Boundaries_and_Places', 19)]),
   satclean: () => L.layerGroup([esri('World_Imagery', 19)]),
+  dark: () => L.layerGroup([esri('Canvas/World_Dark_Gray_Base', 16), esri('Canvas/World_Dark_Gray_Reference', 16)]),
   light: () => L.layerGroup([esri('Canvas/World_Light_Gray_Base', 16), esri('Canvas/World_Light_Gray_Reference', 16)])
 };
 const BCACHE = {}; const getBase = (k) => BCACHE[k] || (BCACHE[k] = BASES[k]());
 let baseKey = null, base = null;
 function setBase() {
   const sel = document.getElementById('fBase').value;
-  const k = sel === 'auto' ? (map.getZoom() >= 8 ? 'streets' : 'light') : sel;
+  let k = sel === 'auto' ? (map.getZoom() >= 8 ? 'streets' : 'light') : sel; if (k === 'light' && window.__DARK) k = 'dark';
   if (k === baseKey) return;
   if (base) map.removeLayer(base);
   baseKey = k; base = getBase(k).addTo(map);
@@ -88,7 +89,7 @@ const choro = L.geoJSON(DATA.geo, {
   style: () => ({ weight: 0.7, color: '#ffffff', fillOpacity: 0.5 }),
   onEachFeature: (f, lyr) => {
     lyr.on('mouseover', () => { if (!LAYERS[state.layer].none) lyr.setStyle({ weight: 2, color: C.acc }); });
-    lyr.on('mouseout', () => { if (!LAYERS[state.layer].none) lyr.setStyle({ weight: 0.7, color: '#ffffff' }); });
+    lyr.on('mouseout', () => { if (!LAYERS[state.layer].none) lyr.setStyle({ weight: 0.7, color: window.__DARK ? '#101a20' : '#ffffff' }); });
     lyr.on('click', () => { if (map.getZoom() < 8 && !state.sv) openCountry(f.properties.iso, f.properties.name); });
     lyr.bindTooltip(() => { const L0 = LAYERS[state.layer], c = COUNTRY[f.properties.iso], v = c && !L0.none ? L0.f(c) : null; return '<b>' + esc(f.properties.name) + '</b>' + (L0.none ? '' : '<br>' + (v == null ? 'Not in the FEDESSA survey' : L0.fmt(v) + ' · ' + esc(L0.unit))); }, { className: 'tt tt-c', sticky: true });
   }
@@ -102,7 +103,7 @@ function styleChoro() {
   const z = map.getZoom(), op = z >= 8 ? 0 : !state.stores ? 0.72 : z >= 7 ? 0.12 : z >= 6 ? 0.3 : 0.45;
   choro.eachLayer((lyr) => {
     const c = COUNTRY[lyr.feature.properties.iso], v = c ? L0.f(c) : null;
-    lyr.setStyle({ weight: z >= 8 ? 0 : 0.7, color: '#ffffff', opacity: 1, fillOpacity: v == null ? (z >= 8 ? 0 : 0.18) : op, fillColor: v == null ? '#cfd5d9' : interp(L0.ramp[0], L0.ramp[1], hi > lo ? (v - lo) / (hi - lo) : 0.5) });
+    lyr.setStyle({ weight: z >= 8 ? 0 : 0.7, color: window.__DARK ? '#101a20' : '#ffffff', opacity: 1, fillOpacity: v == null ? (z >= 8 ? 0 : 0.18) : op, fillColor: v == null ? (window.__DARK ? '#3a4b56' : '#cfd5d9') : interp(L0.ramp[0], L0.ramp[1], hi > lo ? (v - lo) / (hi - lo) : 0.5) });
   });
   legend();
 }
@@ -120,6 +121,7 @@ const BRAND = { Access: 'Access Self Storage', UKSC: 'UK Storage Company', Homeb
 const grpOf = (b) => SG[b] ? b : 'PRIV';
 const ST = DATA.stores.map((r) => ({ b: r[0], g: grpOf(r[0]), lat: r[1], lon: r[2], cc: r[3], city: r[4], pc: r[5] || '', addr: r[6] || '' }));
 const GROUPS = ['SHUR', 'SAFE', 'BYG', 'ARM', 'PRIV'];
+{ const n = document.getElementById('nStores'); if (n) n.textContent = fmt(ST.length); }
 const EX = { vis: [], layer: null };
 const exRend = L.canvas({ padding: 0.3 }), selRend = L.svg();
 let selRing = null, miniMap = null;
@@ -311,9 +313,9 @@ if (HAS_CHART) {
     B.slice().sort((p, q) => q.r - p.r).forEach((b) => { const w = x.measureText(b.n).width, h = 14;
       const c = [[b.x + b.r + 5, b.y], [b.x - b.r - 5 - w, b.y], [b.x - w / 2, b.y - b.r - 10], [b.x - w / 2, b.y + b.r + 10]]; if (w + 8 < b.r * 2) c.unshift([b.x - w / 2, b.y, 1]);
       for (const p of c) { const box = [p[0] - 2, p[1] - h / 2, p[0] + w + 2, p[1] + h / 2]; if (box[0] < A.left || box[2] > A.right || box[1] < A.top || box[3] > A.bottom || used.some((u) => hit(box, u)) || (!p[2] && B.some((o) => hit(box, [o.x - o.r, o.y - o.r, o.x + o.r, o.y + o.r])))) continue;
-        used.push(box); x.fillStyle = p[2] ? '#fff' : '#1f2a33'; x.fillText(b.n, p[0], p[1]); break; } });
+        used.push(box); x.fillStyle = p[2] ? '#fff' : window.__DARK ? '#d3dce1' : '#1f2a33'; x.fillText(b.n, p[0], p[1]); break; } });
     x.restore(); } });
-  Chart.register({ id: 'whiteBg', beforeDraw(ch) { const x = ch.ctx; x.save(); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, ch.width, ch.height); x.restore(); } });
+  Chart.register({ id: 'whiteBg', beforeDraw(ch) { const x = ch.ctx; x.save(); x.globalCompositeOperation = 'destination-over'; x.fillStyle = window.__DARK ? '#101a20' : '#fff'; x.fillRect(0, 0, ch.width, ch.height); x.restore(); } });
 }
 function vchart(id, type, labels, datasets, o = {}) {
   const el = document.getElementById(id); if (!el) return;
@@ -485,7 +487,7 @@ function priceChart(id, opt) {
       }
     }
     const offPlug = { id: 'offref', afterDraw: (ch) => { if (!off.length) return; const g = ch.ctx, a = ch.chartArea; g.save(); g.font = '12px ' + (Chart.defaults.font.family || 'sans-serif'); g.textAlign = 'right';
-      off.forEach(([lab, v, dir], i) => { const t = (dir === 'up' ? '▲ ' : '▼ ') + lab + ' ' + fmt(v, v < 100 ? 2 : 0) + (dir === 'up' ? ' (above chart)' : ' (below chart)'); g.fillStyle = '#5b6770'; g.fillText(t, a.right - 6, dir === 'up' ? a.top + 14 + i * 16 : a.bottom - 8 - i * 16); }); g.restore(); } };
+      off.forEach(([lab, v, dir], i) => { const t = (dir === 'up' ? '▲ ' : '▼ ') + lab + ' ' + fmt(v, v < 100 ? 2 : 0) + (dir === 'up' ? ' (above chart)' : ' (below chart)'); g.fillStyle = window.__DARK ? '#a0b1bb' : '#5b6770'; g.fillText(t, a.right - 6, dir === 'up' ? a.top + 14 + i * 16 : a.bottom - 8 - i * 16); }); g.restore(); } };
     if (CH[id]) CH[id].destroy();
     if (!HAS_CHART) return;
     CH[id] = new Chart(document.getElementById(id), { type: 'line', plugins: [offPlug], data: { labels: dates, datasets: ds }, options: { animation: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false },
@@ -564,7 +566,7 @@ function viewProfile(d, k) {
   setTimeout(() => {
     const el = document.getElementById('pmap'); if (!el || PMAP || !document.getElementById('doc').contains(el)) return;
     PMAP = L.map(el, { zoomControl: true, attributionControl: false, scrollWheelZoom: false });
-    esri('Canvas/World_Light_Gray_Base', 16).addTo(PMAP);
+    esri(window.__DARK ? 'Canvas/World_Dark_Gray_Base' : 'Canvas/World_Light_Gray_Base', 16).addTo(PMAP);
     const pts = ST.filter((r) => SG[r.g].listed === k);
     pts.forEach((r) => L.circleMarker([r.lat, r.lon], { radius: 3.5, weight: 0.6, color: '#fff', fillColor: SG[r.g].color, fillOpacity: 0.95 }).bindTooltip(esc((BRAND[r.b] || r.b) + ' · ' + (r.city || r.cc)), { className: 'tt' }).on('click', () => { showTab('map', () => { map.setView([r.lat, r.lon], 16); openStore(r); }); }).addTo(PMAP));
     if (pts.length) PMAP.fitBounds(L.latLngBounds(pts.map((r) => [r.lat, r.lon])).pad(0.08));

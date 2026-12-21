@@ -1,5 +1,6 @@
 // ---------------------------------------------------------------- Prototype layer: valuation overview, one-row header, folding phone pages, page transitions
 (() => {
+  const PHONE = matchMedia('(max-width: 719px)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   document.documentElement.classList.add('proto');
 
@@ -15,8 +16,34 @@
 
   const cn = document.querySelector('.bnav [data-id=cov] span'); if (cn) cn.textContent = 'Overview';
 
+  // ---- light and dark
+  const LIGHT = [[C, { ...C }], ...Object.values(SM).map((v) => [v, { color: v.color }]), ...Object.values(OPS).map((v) => [v, { color: v.color }]), ...Object.values(SG).map((v) => [v, { color: v.color }]), ...Object.values(LAYERS).filter((v) => v.ramp).map((v) => [v, { ramp: v.ramp }])];
+  const MAPC = { SHUR: '#c4483e', SAFE: '#3a86a3', BYG: '#e0a400', ARM: '#b98a00', PRIV: '#5f7785' };
+  function paint(dark) {
+    window.__DARK = false; LIGHT.forEach(([o, v]) => Object.assign(o, v)); window.__DARK = dark;
+    if (dark) { LIGHT.forEach(([o, v]) => Object.keys(v).forEach((k) => { if (k !== 'ramp') o[k] = window.__dk(v[k]); })); Object.keys(SG).forEach((k) => { SG[k].color = MAPC[k]; });
+      ['per1k', 'space'].forEach((k) => { LAYERS[k].ramp = ['#4a3434', '#e8776c']; }); ['occ', 'rent'].forEach((k) => { LAYERS[k].ramp = ['#2b3f4a', '#8cc3da']; }); }
+    if (HAS_CHART) { Chart.defaults.color = C.axis; Chart.defaults.plugins.tooltip.backgroundColor = dark ? 'rgba(43,61,72,.97)' : 'rgba(14,47,63,0.94)'; }
+    window.__UPRGB = dark ? '116,188,216' : '31,106,132';
+    if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    setBase(); styleChoro(); drawStores();
+  }
+  const thm = document.createElement('button'); thm.className = 'thm';
+  const svg = (c, d) => '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  thm.innerHTML = svg('moon', '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500z"/>') + svg('sun', '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>');
+  const nameThm = () => { const t = window.__DARK ? 'Switch to light mode' : 'Switch to dark mode'; thm.title = t; thm.setAttribute('aria-label', t); };
+  { const hd = document.querySelector('.site-header'); hd.insertBefore(thm, hd.querySelector('.sbtn')); }
+  thm.addEventListener('click', () => {
+    const run = () => { const y = scrollY; paint(!window.__DARK); nameThm(); qbar(); strip(); if (state.tab !== 'map') { renderDoc(state.tab); scrollTo(0, y); } try { localStorage.setItem('pcTheme', window.__DARK ? 'dark' : 'light'); } catch (e) {} };
+    if (document.startViewTransition && !calm.matches) { const t = document.startViewTransition(run); [t.ready, t.finished, t.updateCallbackDone].forEach((p) => p.catch(() => {})); } else run();
+  });
+  if (window.__DARK) { paint(true); qbar(); } nameThm();
+
+  // ---- the map is measured only once it is on screen
+  let fitted = false; let mt; new ResizeObserver(() => { clearTimeout(mt); mt = setTimeout(() => { if (state.tab === 'map') map.invalidateSize(); }, 60); }).observe(document.getElementById('mapwrap'));
+  const fitOnce = (after) => { if (fitted) return; fitted = true; if (!after) setTimeout(() => { map.invalidateSize(); map.fitBounds([[35, -11], [63, 28]], { animate: false }); if (map.getZoom() < 4 && !PHONE.matches) map.setView([49.5, 6], 4, { animate: false }); }, 40); };
+
   // ---- overview: one valuation range chart, three ways to index it
-  const PHONE = matchMedia('(max-width: 719px)');
   const BASE = {
     nta: { b: 'Asset value', line: 'EPRA NTA per share', s: 'asset value', v: (k, c) => c.nta },
     high: { b: '52-week high', line: '52-week high', s: 'its 52-week high', v: (k, c) => c.hi52 },
@@ -165,7 +192,7 @@
   // ---- page changes cross-fade; the company name carries over to its profile
   const showBase = showTab; let first = true;
   showTab = function (id, after) {
-    const run = () => { showBase(id, after); document.body.dataset.tab = id; moveMark(); buildToc(); };
+    const run = () => { showBase(id, after); document.body.dataset.tab = id; moveMark(); buildToc(); if (id === 'map') fitOnce(after); };
     if (first || !document.startViewTransition || calm.matches || document.hidden || id === state.tab) { first = false; return run(); }
     const t = document.startViewTransition(run); [t.ready, t.finished, t.updateCallbackDone].forEach((p) => p.catch(() => {}));
   };
