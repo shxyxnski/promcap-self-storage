@@ -15,7 +15,7 @@ Run from the repository root. Every change must keep a source in `build/build_da
 4. Prices and consensus update themselves: the GitHub Action `.github/workflows/live-prices.yml` writes delayed Yahoo quotes, daily closes, today's intraday prices and (after the close) analyst consensus to `live.json` on the `live-data` branch every 15 minutes in trading hours; the page reads it on load and every 5 minutes. Do not edit the `live-data` branch. Check the Action is still running (latest `live.json` under a day old on weekdays); if it has failed, say so in the summary. The snapshot values in `build/build_data.py` are only the fallback.
 5. Set `TODAY` to the run date. Build and check:
    ```
-   cd build && python3 build_data.py && PUBLIC=1 python3 build_eu.py && node -e "1"
+   cd build && python3 build_data.py && PUBLIC=1 python3 build_eu.py && PUBLIC=1 CLASSIC=1 python3 build_eu.py && node -e "1"
    ```
    Open `index.html` headless if possible and confirm no page errors.
 6. Pull first (`git pull --rebase`), then commit with a message listing what changed (e.g. "Weekly update 28 Dec 2026: Safestore FY26 results, 3 news items") and push to `main`. GitHub Pages republishes in about a minute.
@@ -26,5 +26,10 @@ Run from the repository root. Every change must keep a source in `build/build_da
 Missing: tolworth, hayes, queensbury, daventry, derby, grimsby, chelmsford, luton, peterborough, gateshead, newcastle, stockton-central, stockton-south, liverpool-aintree, liverpool-bootle, liverpool-edge-lane, liverpool-south, macclesfield, morecambe, warrington, aberdeen, dundee, bracknell, epsom, gloucester, swindon, stoke, hull, sheffield-parkway, sheffield-west-bar. Also find the Armadillo stores (armadillostorage.co.uk), since only 5 of 24 are mapped.
 Safestore stores come from the brands' own store finders (build/stores_safe_eu.txt). Recheck them once a quarter for new openings.
 
-## Design prototype (/prototype/)
-Same data and views as the main page with a different skin (build/proto/). After rebuilding the main page, also run `PROTO=1 PUBLIC=1 python3 build_eu.py` in build/ and commit prototype/index.html, so its figures do not go stale.
+## Two designs, one data set
+- `/` is the current design (build/proto/ on top of the shared views). Build: `PUBLIC=1 python3 build_eu.py`.
+- `/classic/` is the original design. Build: `PUBLIC=1 CLASSIC=1 python3 build_eu.py`.
+Always run both after changing data or code, and commit index.html and classic/index.html together, so the figures never differ. `/prototype/` only forwards to `/`.
+
+## Address
+The site is served at https://selfstorage.shakerishayan.com. Never delete the CNAME file in the repo root: it holds that address.

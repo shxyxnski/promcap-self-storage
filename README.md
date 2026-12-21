@@ -1,6 +1,6 @@
 # European Self Storage Monitor (Prometheus Capital)
 
-Live dashboard: https://shxyxnski.github.io/promcap-self-storage/
+Live dashboard: https://selfstorage.shakerishayan.com/
 
 Equity-research monitor for European listed self storage: Shurgard, Safestore and Big Yellow (Falcore coverage), listed peers, indirect and adjacent names, store map, macro and rates.
 

@@ -2,7 +2,8 @@ import os
 D = os.path.dirname(os.path.abspath(__file__)) + '/'
 t = open(D + 'eu_template.html').read()
 key = 'dbnlua1r01qpqmfl6tqgdbnlua1r01qpqmfl6tr0'
-PROTO = os.environ.get('PROTO') == '1'   # design prototype at /prototype/: same data and views, different skin (build/proto/)
+CLASSIC = os.environ.get('CLASSIC') == '1'   # original design, published at /classic/
+PROTO = os.environ.get('PROTO') == '1' or (os.environ.get('PUBLIC') == '1' and not CLASSIC)   # current design (build/proto/), published at /
 DEMO = os.environ.get('DEMO') == '1'   # optional preview build at /demo/; the phone layout itself is always included
 js = ('window.__H0 = location.hash;\n' + open(D + 'eu.js').read() + '\n' + open(D + 'live.js').read() + '\n' + open(D + 'mobile.js').read()).replace("'__FH_KEY__'", "'" + key + "'").replace("'__AV_KEY__'", "'TCGRZCS946PU5MUU'")
 import json, base64
@@ -18,11 +19,11 @@ if PROTO:
     b64 = lambda n: 'data:font/woff2;base64,' + base64.b64encode(open(D + 'proto/' + n, 'rb').read()).decode()
     parts['__EU_CSS__'] += '\n' + open(D + 'proto/proto.css').read().replace('__GEIST__', b64('geist.woff2'))
     parts['__CHART_JS__'] += '\n;' + open(D + 'proto/pre.js').read()
-    t = t.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)
+if CLASSIC: t = t.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)
 for k, v in parts.items():
     assert k in t, k
     t = t.replace(k, v)
-out = (D + ('../prototype/index.html' if PROTO else '../demo/index.html' if DEMO else '../index.html')) if PUBLIC else (D + ('demo.html' if DEMO else 'European Self Storage Monitor (PromCap).html'))
+out = (D + ('../classic/index.html' if CLASSIC else '../demo/index.html' if DEMO else '../index.html')) if PUBLIC else (D + ('demo.html' if DEMO else 'European Self Storage Monitor (PromCap).html'))
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, 'w').write(t)
 print(out, len(t))
