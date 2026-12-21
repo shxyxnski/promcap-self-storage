@@ -460,12 +460,25 @@ function priceChart(id, opt) {
     const ds = keys.map((k) => { const base = conv(k, dates[0], valAt(k, dates[0]));
       return { label: SM[k].name, data: dates.map((d) => { const v = conv(k, d, valAt(k, d)); return v == null ? null : single ? +v.toFixed(2) : +(v / base * 100).toFixed(2); }), borderColor: SM[k].color, backgroundColor: SM[k].color, borderWidth: SM[k].bench ? 1.5 : 2.4, borderDash: SM[k].bench ? [4, 3] : [], pointRadius: 0, hidden: !P.on.has(k), _k: k }; });
     if (opt.extra) opt.extra(dates, ds, single);
+    // y-axis fits the prices; a reference line (NTA, target) is only drawn if it sits within 15% of the price range, otherwise it is named at the chart edge
+    let yMin, yMax; const off = [];
+    if (single) {
+      const pv = ds.filter((d) => d._k && !d.hidden).flatMap((d) => d.data).filter((v) => v != null);
+      if (pv.length) {
+        let lo = Math.min(...pv), hi = Math.max(...pv);
+        ds.filter((d) => !d._k).forEach((d) => { const v = d.data.find((x) => x != null); if (v == null) return; if (v <= hi * 1.15 && v >= lo * 0.85) { lo = Math.min(lo, v); hi = Math.max(hi, v); } else { off.push([d.label, v, v > hi ? 'up' : 'down', d.borderColor]); d.hidden = true; } });
+        const pad = Math.max((hi - lo) * 0.06, hi * 0.01), raw = (hi - lo + 2 * pad) / 6, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((x) => x >= raw);
+        yMin = Math.floor((lo - pad) / step) * step; yMax = Math.ceil((hi + pad) / step) * step;
+      }
+    }
+    const offPlug = { id: 'offref', afterDraw: (ch) => { if (!off.length) return; const g = ch.ctx, a = ch.chartArea; g.save(); g.font = '12px ' + (Chart.defaults.font.family || 'sans-serif'); g.textAlign = 'right';
+      off.forEach(([lab, v, dir], i) => { const t = (dir === 'up' ? '▲ ' : '▼ ') + lab + ' ' + fmt(v, v < 100 ? 2 : 0) + (dir === 'up' ? ' (above chart)' : ' (below chart)'); g.fillStyle = '#5b6770'; g.fillText(t, a.right - 6, dir === 'up' ? a.top + 14 + i * 16 : a.bottom - 8 - i * 16); }); g.restore(); } };
     if (CH[id]) CH[id].destroy();
     if (!HAS_CHART) return;
-    CH[id] = new Chart(document.getElementById(id), { type: 'line', data: { labels: dates, datasets: ds }, options: { animation: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false },
+    CH[id] = new Chart(document.getElementById(id), { type: 'line', plugins: [offPlug], data: { labels: dates, datasets: ds }, options: { animation: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false },
       tooltip: { callbacks: { title: (it) => dmy(it[0].label), label: (c) => c.dataset.label + ': ' + (single ? (c.dataset._k && SM[c.dataset._k] ? (P.cur === 'EUR' ? '€' + fmt(c.raw, 2) : c.dataset._k === 'SHUR' ? '€' + fmt(c.raw, 2) : fmt(c.raw, 1) + (SM[c.dataset._k].cur === 'GBp' ? 'p' : '')) : fmt(c.raw, 1)) : fmt(c.raw, 1) + ' (' + (c.raw >= 100 ? '+' : '') + (c.raw - 100).toFixed(1) + '%)') } } },
       scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8, autoSkip: true, maxRotation: 0, callback: function (v) { const d = this.getLabelForValue(v); return P.period === '3Y' || P.period === '5Y' ? mmmyy(d) : dmy(d).replace(/ 20\d\d$/, ''); } } },
-        y: { grid: { color: (c) => !single && c.tick && c.tick.value === 100 ? C.zero : C.grid }, ticks: { callback: (v) => single ? fmt(v, v < 100 ? 2 : 0) : fmt(v) } } } } });
+        y: { min: yMin, max: yMax, grace: 0, grid: { color: (c) => !single && c.tick && c.tick.value === 100 ? C.zero : C.grid }, ticks: { callback: (v) => single ? fmt(v, v < 100 ? 2 : 0) : fmt(v) } } } } });
     box.querySelectorAll('.pp').forEach((b) => b.classList.toggle('on', b.dataset.p === P.period));
     box.querySelectorAll('.chip[data-k]').forEach((b) => { const k = b.dataset.k, r = (() => { const v = dates.map((d) => valAt(k, d)); const a = conv(k, dates[0], v[0]), z = conv(k, dates[dates.length - 1], v[v.length - 1]); return a && z ? z / a - 1 : null; })(); b.classList.toggle('off', !P.on.has(k)); const s = b.querySelector('.r'); if (s) s.innerHTML = arrow(r); });
   };
