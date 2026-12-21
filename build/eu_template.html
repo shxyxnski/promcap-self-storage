@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>European Self Storage Monitor · Prometheus Capital</title>
+<style>__LEAFLET_CSS__</style>
+<style>__MC_CSS__</style>
+<style>__PC7_CSS__</style>
+<style>__EU_CSS__</style>
+</head>
+<body>
+<div class="appbar">
+<header class="site-header">
+  <img class="logo" src="__LOGO__" alt="Prometheus Capital">
+  <div class="titles">
+    <div class="kicker">Real Estate Monitor · Europe · Self Storage</div>
+    <h1>European Self Storage Monitor</h1>
+    <div class="rule"></div>
+  </div>
+  <div class="er">Equity Research · Real Estate coverage<small>Prices 18–19 Dec 2026 · Results to Q3/Q4-26 · Built 21 Dec 2026</small><span class="pvlegend"><span><span class="pv R">R</span> reported</span><span><span class="pv D">D</span> derived</span><span><span class="pv E">E</span> estimated</span><span><span class="pv A">A</span> assumed</span></span></div>
+</header>
+<div class="tabs-wrap"><nav class="tabs" role="tablist" id="tabs"><span class="thumb" aria-hidden="true"><i class="l"></i><i class="m"></i><i class="r"></i></span></nav></div>
+<div class="qbar" id="qbar"></div>
+</div>
+
+<div class="toolbar" id="maptools">
+  <label>Country shading <select id="fLayer">
+    <option value="per1k">Space per 1,000 people</option>
+    <option value="occ">Average occupancy</option>
+    <option value="rent">Average net rent per sq m</option>
+    <option value="space">Total storage space</option>
+    <option value="none">None</option>
+  </select></label>
+  <label class="chk"><input type="checkbox" id="fStores" checked> Stores</label>
+  <label class="chk"><input type="checkbox" id="fCluster" checked> Cluster</label>
+  <label>Map <select id="fBase"><option value="auto">Auto (streets when zoomed in)</option><option value="streets">Streets</option><option value="detail">Detailed (buildings, parks)</option><option value="sat">Satellite + roads</option><option value="satclean">Satellite</option><option value="light">Light grey</option></select></label>
+  <label class="chk" title="Click anywhere on the map to open Street View there"><input type="checkbox" id="fSV"> Street View on click</label>
+  <span class="count">1,365 exact stores · zoom in for full street detail · click a store, or tick Street View and click anywhere</span><span class="spacer"></span>
+</div>
+<div class="strip" id="strip"></div>
+
+<main id="main">
+  <div id="mapwrap">
+    <div id="map" aria-label="Map of European self-storage markets"></div>
+    <div id="jump"></div>
+    <div id="layerui"><div class="fh">Legend</div><div id="legend"></div></div>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+  <section id="viewwrap"><div class="doc" id="doc"></div></section>
+</main>
+
+<footer class="site-footer">
+  <img class="logo-sm" src="__LOGO__" alt="Prometheus Capital">
+  <span>Companies: results to Q3/Q4-26 · Prices 18–19 Dec 2026 · Countries: FEDESSA 2025 · Rates: 17 Dec 2026</span>
+  <span>Built 21 December 2026</span>
+  <span>Company documents via Quartr · stores: All The Places, OpenStreetMap · FactSet consensus pending · <strong>For internal research use</strong></span>
+</footer>
+<script>__LEAFLET_JS__</script>
+<script>__MC_JS__</script>
+<script>__CHART_JS__</script>
+<script>
+const DATA = __DATA__;
+__EU_JS__
+</script>
+</body>
+</html>

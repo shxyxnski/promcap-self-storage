@@ -1,0 +1,503 @@
+S|50.6671|5.5391|BE|Rocourt|4000|Rue des Français 370
+S|50.8665|4.7455|BE|Kessel-Lo|3010|Tiensesteenweg 387
+S|50.8469|3.2630|BE|Kortrijk|8500|Ringlaan 38
+S|51.0224|3.6970|BE|Sint-Denijs-Westrem|9051|Kortrijksesteenweg 1040
+S|51.0833|3.7933|BE|Oostakker|9041|Antwerpsesteenweg 1001
+S|50.8723|4.4795|BE|Zaventem|1930|Leuvensesteenweg 504
+S|50.7010|4.5882|BE|Wavre|1300|Boulevard de l'Europe 129
+S|50.6881|4.4082|BE|Braine-l'Alleud|1420|Chaussée de Charleroi 16
+S|50.7744|4.2681|BE|Beersel-Lot|1651|Bergensesteenweg 69
+S|50.7806|4.5150|BE|Overijse|3090|Brusselsesteenweg 299
+S|50.9068|4.4279|BE|Machelen|1830|Woluwelaan 51
+S|55.6434|12.1187|DK|Roskilde|4000|Københavnsvej 141
+S|43.4586|5.2497|FR|Vitrolles|13127|4 allée de la Tourelle
+S|48.7771|9.2354|DE|Stuttgart-Wangen|70327|Ulmer Straße 255
+S|52.1083|5.0507|NL|Utrecht|3543 AS|Hertogswetering 10
+S|59.6151|16.5623|SE|Västerås|721 30|Ängsgärdsgatan 21
+S|52.5951|-2.0859|GB|Wolverhampton|WV11 3DS|Pantheon Park, Wednesfield Way
+S|52.4997|-2.0185|GB|Oldbury|B69 2AP|6 Churchbridge
+S|51.4062|-0.8474|GB|Wokingham|RG41 2RT|Molly Millars Lane
+S|51.4472|-0.9749|GB|Reading|RG2 0RR|251, A33 Relief Road
+S|51.4614|-0.9759|GB|Reading|RG1 8AN|75-77 Caversham Road
+S|52.0311|-0.6897|GB|Milton Keynes|MK10 0BP|Etheridge Avenue, Brinklow
+S|51.4195|-0.7734|GB|Bracknell|RG12 1RT|Western Road
+S|51.5175|-0.7160|GB|Maidenhead|SL6 1AB|Stafferton Way
+S|51.0683|-0.3076|GB|Horsham|RH13 5QR|Blatchford Road, Redkiln Estate
+S|50.7875|0.3047|GB|Eastbourne|BN23 6PD|Birch Road
+S|50.7899|0.2993|GB|Eastbourne|BN23 6QA|Unit 4, Hawthorne Road
+S|51.1344|-0.1676|GB|Crawley|RH10 9NH|Sussex Manor Business Park, Gatwick Road
+S|50.8322|-0.7938|GB|Chichester|PO19 8TX|17 Terminus Road
+S|52.2905|-0.6858|GB|Wellingborough|NN8 2EF|19-21 Whitworth Way
+S|52.2447|-0.8339|GB|Northampton|NN3 9HG|Units 1-3 Carousel Way, Riverside Retail Park
+S|52.2425|-0.9040|GB|Northampton|NN1 2PN|Unit 16 Quorn Way, Grafton Street Industrial Estate
+S|52.3779|-0.7202|GB|Kettering|NN15 6BF|Pytchley Lane
+S|51.1943|0.2845|GB|Tonbridge|TN9 1SU|Unit 6 Deacon Trading Estate, 205 Vale Road
+S|51.3649|0.5799|GB|Gillingham|ME8 0EZ|Courteney Road
+S|51.1521|1.3051|GB|Dover|CT16 3FJ|White Cliffs Business Park
+S|51.3617|1.3999|GB|Broadstairs|CT10 2PT|Poorhole Lane
+S|51.1295|0.8651|GB|Ashford|TN23 6LL|Wotton Road
+S|50.9133|-1.4496|GB|Southampton|SO15 0JX|Third Avenue
+S|50.8136|-1.0879|GB|Portsmouth|PO2 8RW|Rudmore Square
+S|50.9239|-1.3094|GB|Hedge End|SO30 2QT|Waterloo Industrial Estate, Flanders Road
+S|51.3145|-0.7599|GB|Farnborough|GU14 8JE|112 Hawley Lane
+S|50.8622|-1.1684|GB|Fareham|PO16 8XJ|27 Standard Way, Fareham Industrial Park
+S|51.3338|-0.7674|GB|Camberley|GU15 3JE|505-507 London Road
+S|51.2880|-1.0697|GB|Basingstoke|RG24 8NA|Crockford Lane, Chineham
+S|51.2421|-0.7381|GB|Aldershot|GU12 4DD|255 Ash Road
+S|53.4784|-2.2765|GB|Salford|M5 4EA|North Phoebe Street
+S|53.4713|-2.1934|GB|Manchester|M12 5DD|Unit 4 Ambrose Street
+S|53.4747|-2.2121|GB|Manchester|M12 6LP|40-46 Ashton Old Road
+S|53.5747|-2.4222|GB|Bolton|BL2 1DG|26 Lower Bridgeman Street
+S|53.3993|-2.3581|GB|Altrincham|WA14 5QY|30 Davenport Lane
+S|51.7834|0.1105|GB|Harlow|CM20 2GF|Edinburgh Way, Temple Fields
+S|51.5805|0.4461|GB|Basildon|SS14 3UL|St Hilary Retail Park, Miles Gray Road
+S|52.5922|-0.2587|GB|Peterborough|PE1 2BT|Maskew Avenue
+S|52.0348|1.2035|GB|Ipswich|IP3 9SQ|13 Crane Boulevard
+S|51.8614|-2.2248|GB|Gloucester|GL1 1AH|Metz Way, Triangle Park
+S|51.4436|-2.4998|GB|Bristol|BS30 7ET|Longwell Green Trade Park, Aldermoor Way
+S|51.8886|-0.2031|GB|Stevenage|SG1 2GX|Whittle Way
+S|51.8839|-0.4101|GB|Luton|LU2 0HF|25 Brunswick Street
+S|51.7554|-0.4375|GB|Hemel Hempstead|HP2 7FU|47A Maylands Ave
+S|51.7201|-0.0331|GB|Cheshunt|EN8 0GD|Halfhide Lane
+S|52.1308|-0.4578|GB|Bedford|MK42 0EX|69 Cardington Road
+S|51.4906|0.0864|GB|London|SE28 0FA|2 Nathan Way, Thamesmead
+S|51.6752|-0.3880|GB|Watford|WD24 7UX|113 Bushey Mill Lane
+S|51.4509|-0.1931|GB|London|SW18 4DJ|Unit 3, Wandsworth Trading Est, 118-120 Garratt Lane
+S|51.6045|-0.0512|GB|Tottenham|N17 0UR|45-47 Garman Road
+S|51.3751|-0.2064|GB|Sutton|SM1 2NB|Unit A, 55 Oldfields Road
+S|51.3950|-0.3129|GB|Surbiton|KT6 5QQ|Portsmouth Road
+S|51.4330|-0.5317|GB|Staines-Upon-Thames|TW18 3AY|Hawthorn Road
+S|51.4834|-0.0710|GB|London|SE1 5AN|54-80 Ossory Road, Southwark
+S|51.3467|-0.1026|GB|South Croydon|CR2 6EW|491 Brighton Road
+S|51.5560|-0.3910|GB|Ruislip|HA4 0LN|652 Victoria Road
+S|51.5657|0.1847|GB|Romford|RM7 0PT|3 Rush Green Road
+S|51.4596|-0.1982|GB|Putney|SW18 1HR|70 Putney Bridge Road
+S|51.4065|-0.1202|GB|Norbury|SW16 4EJ|1264-1266 London Road
+S|51.5631|-0.2590|GB|Neasden|NW10 0EA|510 Neasden Lane North
+S|51.5306|-0.1409|GB|London|NW1 3FL|1 Stanhope Street
+S|51.5000|-0.1570|GB|London|SW1X 8EA|Level 2 Q-Park, Kinnerton Street, Belgravia
+S|51.5434|-0.1257|GB|London|N7 9AA|Brandon Road
+S|51.5531|-0.1431|GB|London|NW5 1LB|19 Greenwood Place
+S|51.5127|-0.2197|GB|London|W10 6TH|167-185 Freston Road
+S|51.4862|-0.1110|GB|London|SE11 4PT|381 Kennington Road
+S|51.4610|-0.1042|GB|London|SE24 0HL|10 Dylan Road, Herne Hill
+S|51.5199|-0.4135|GB|Hayes|UB4 0HD|Uxbridge Road
+S|51.6056|-0.3586|GB|Harrow|HA3 6NY|3 Chantry Place, Headstone Lane
+S|51.4371|-0.3823|GB|Hanworth|TW13 6JE|Popham Close
+S|51.5201|-0.2623|GB|Gypsy Corner|W3 6RT|3 Portal Way
+S|51.4894|0.0151|GB|London|SE10 0RT|22 Horn Lane
+S|51.5355|-0.3461|GB|Greenford|UB6 8QQ|750-758 Greenford Road
+S|51.4426|-0.0476|GB|London|SE23 1HH|121 Stanstead Road
+S|51.3540|-0.2446|GB|Ewell|KT17 2PS|1 Beaufort Way
+S|51.6062|-0.2734|GB|Edgware|HA8 0GA|250 Burnt Oak Broadway
+S|51.4858|-0.0351|GB|London|SE8 5HY|Blackhorse Road
+S|51.3807|-0.1207|GB|Croydon|CR0 3JP|78 Purley Way
+S|51.3623|-0.1210|GB|Croydon|CR0 4NN|161 Stafford Road
+S|51.4622|0.1900|GB|Crayford|DA1 4QX|Optima Park, Thames Rd
+S|51.5035|0.0400|GB|London|E16 2BZ|5 Oriental Road
+S|51.4933|-0.2816|GB|Chiswick|W4 5PY|210 Power Road
+S|51.6095|-0.0062|GB|London|E4 9JG|13 Hickman Avenue, Chingford
+S|51.5447|-0.1498|GB|Camden|NW1 8HH|Belmont Street, Chalk Farm
+S|51.5674|0.1371|GB|Dagenham|RM8 1RX|83 Freshwater Road
+S|51.5478|-0.1277|GB|London|N7 9LG|145-147 York Way, Camden
+S|51.5219|-0.0162|GB|Bow|E3 3PA|6 St Andrews Way
+S|51.5237|-0.1282|GB|London|WC1H 0ND|3-16 Woburn Pl, Bloomsbury
+S|51.5326|0.1092|GB|Barking|IG11 0BX|1 Alfreds Way
+S|51.5277|0.0791|GB|East Ham, London|IG11 7ZL|100 Jenkins Lane
+S|51.5457|-0.2704|GB|London|NW10 7QS|North Circular Road
+S|51.4634|-3.1951|GB|Cardiff|CF11 8TU|234 Penarth Road
+S|51.5772|-1.7714|GB|Swindon|SN2 8UY|Kembrey Street, Elgin Industrial Estate
+S|50.7350|-1.9896|GB|Poole|BH15 3SY|50 Willis Way, Fleetsbridge
+S|53.3383|-2.9762|GB|Bromborough|CH62 3AJ|10 Wasdale Way
+S|53.3964|-2.5933|GB|Warrington|WA2 7FX|Bluecoat Street, Orford
+S|52.6191|-1.1338|GB|Leicester|LE2 7SQ|Freemens Common Road
+S|59.8545|17.6873|SE|Uppsala|754 50|Wretmansgatan 1
+S|59.8470|17.6763|SE|Uppsala|753 23|Danmarksgatan 34A
+S|58.6126|16.1568|SE|Norrköping|602 23|Koppargatan 4
+S|58.4200|15.5928|SE|Linköping|582 39|Lärlingsgatan 6
+S|59.2770|15.1785|SE|Örebro|703 47|Tengvallsgatan 39
+S|55.5726|13.0350|SE|Malmö|213 74|Östra Hindbyvägen 26C
+S|55.6131|13.0391|SE|Malmö|212 25|Lundavägen 70
+S|55.6885|13.1943|SE|Lund|223 55|Landerigränden 1
+S|55.7164|13.1523|SE|Lund|227 61|Företagsvägen 48
+S|56.0226|12.7274|SE|Helsingborg|252 31|La Cours gata 3
+S|56.0810|12.7217|SE|Helsingborg|254 66|Mörsaregatan 23
+S|57.6610|11.8900|SE|Västra Frölunda|426 53|Traneredsvägen 114
+S|57.6497|12.0200|SE|Mölndal|431 33|Skedebrogatan 2
+S|57.6669|11.9387|SE|Västra Frölunda|421 30|J A Wettergrens gata 1 B
+S|57.7249|12.0325|SE|Göteborg|416 73|Torpavallsgatan 6 a
+S|57.7304|11.9498|SE|Göteborg|417 05|Minelundsvägen 10
+S|59.3563|17.8781|SE|Vällingby|162 60|Jämtlandsgatan 125
+S|59.5128|17.9256|SE|Upplands Väsby|194 54|Släntvägen 3
+S|59.2418|18.2062|SE|Tyresö|135 48|Mediavägen 7
+S|59.4495|18.0870|SE|Täby|183 79|Kemistvägen 10
+S|59.3793|17.9513|SE|Sundbyberg|174 55|Madenvägen 13
+S|59.2013|17.6612|SE|Södertälje|152 42|Klastorpsvägen 5
+S|59.3015|18.0245|SE|Stockholm|117 55|Upplagsvägen 2
+S|59.3481|18.0506|SE|Stockholm|113 46|Vanadisvägen 4
+S|59.3094|18.0628|SE|Stockholm|118 61|Ringvägen 77
+S|59.3505|18.0959|SE|Stockholm|115 41|Lidingövägen 75
+S|59.3541|18.0155|SE|Solna|171 65|Kilgatan 2
+S|59.4462|17.9540|SE|Sollentuna|192 54|Hovslagarevägen 6
+S|59.2622|18.1048|SE|Sköndal|128 62|Bogårdsvägen 47
+S|59.3154|18.2636|SE|Saltsjö-Boo|132 45|Prästkragens väg 36
+S|59.3113|18.1779|SE|Nacka|131 39|Skvaltans väg 10
+S|59.2676|17.8996|SE|Vårby|143 46|Lindvretsvägen 1-5
+S|59.4315|17.8458|SE|Järfälla|176 66|Enköpingsvägen 120
+S|59.2539|18.0110|SE|Huddinge|141 40|Kräpplavägen 13
+S|59.2615|18.0320|SE|Bandhagen|124 59|Magelungsvägen 144
+S|59.1851|18.1490|SE|Haninge|136 47|Nynäsvägen 3D
+S|59.2877|17.9518|SE|Hägersten|129 55|Wendela Hebbes Gata 11
+S|59.2279|18.1276|SE|Trangsund|142 66|Dalarövägen 3
+S|59.4184|18.0433|SE|Danderyd|182 36|Rinkebyvägen 29
+S|59.4845|18.2765|SE|Åkersberga|184 40|Rallarvägen 20
+S|52.1255|5.0927|NL|Utrecht|3565 AC|Franciscusdreef 68
+S|52.1002|5.0852|NL|Utrecht|3534 AM|Nijverheidsweg 2
+S|52.0498|5.1165|NL|Nieuwegein|3439 LD|Ravenswade 1c
+S|51.8958|4.5328|NL|Rotterdam|3077 AP|Stadionweg 35A
+S|51.8511|4.3078|NL|Spijkenisse|3208 LB|Misgomseweg 1
+S|51.8546|4.2932|NL|Spijkenisse|3208 LE|Hofweg 17
+S|51.9232|4.4209|NL|Rotterdam|3044 BA|Schuttevaerweg 39
+S|51.9259|4.4272|NL|Rotterdam|3044 AL|Giessenweg 20
+S|51.9219|4.5042|NL|Rotterdam|3063 BM|Oostzeedijk 200
+S|51.9491|4.5476|NL|Rotterdam|3067 GP|Tinstraat 16
+S|51.9587|4.5796|NL|Capelle aan den IJssel|2908 LL|Molenbaan 3
+S|51.9606|4.5844|NL|Capelle aan den IJssel|2908 KC|Dalkruidbaan 41
+S|51.8498|5.8332|NL|Nijmegen|6541 TW|Industrieweg 50 B
+S|51.8476|5.8312|NL|Nijmegen|6541 CW|Energieweg 11
+S|50.8426|5.7146|NL|Maastricht|6224 LV|Sint Gerardusweg 50
+S|50.8728|5.7119|NL|Maastricht|6222 NS|Galjoenweg 41
+S|52.3446|4.6289|NL|Heemstede|2102 LS|Cruquiusweg 29
+S|52.3949|4.6528|NL|Haarlem|2031 EL|Pieter Goedkoopweg 1
+S|53.2080|6.5405|NL|Groningen|9727 AN|Peizerweg 130
+S|53.2035|6.6039|NL|Groningen|9723 AZ|Bornholmstraat 62 B
+S|51.4343|5.4279|NL|Eindhoven|5652 AN|Wekkerstraat 20
+S|51.4155|5.4260|NL|Veldhoven|5503 LE|De Run 2174
+S|51.4369|5.4984|NL|Eindhoven|5613 DX|Ruysdaelbaan 35 B
+S|51.4794|5.4383|NL|Eindhoven|5627 BZ|Ambachtsweg 1
+S|51.8175|4.7112|NL|Dordrecht|3313 LJ|Veerplaat 10
+S|51.8045|4.6489|NL|Dordrecht|3316 AA|Amperestraat 5
+S|52.0467|4.5081|NL|Zoetermeer|2712 LA|Industrieweg 7
+S|52.0469|4.5137|NL|Zoetermeer|2712 PB|Bleiswijkseweg 35 A
+S|52.1396|4.4099|NL|Wassenaar|2242 AB|Rijksstraatweg 340
+S|52.0392|4.3338|NL|Rijswijk|2288 ER|Visseringlaan 14
+S|52.0602|4.3877|NL|Den Haag|2491 BC|Donau 86
+S|52.0146|4.2796|NL|Wateringen|2291 PE|s-Gravenzandseweg 24
+S|52.0417|4.2438|NL|Den Haag|2544 EK|De Werf 46
+S|52.0519|4.2586|NL|Den Haag|2544 CW|Kerketuinenweg 6-8
+S|52.0623|4.3164|NL|Den Haag|2521 DE|Verheeskade 329
+S|52.0658|4.3465|NL|Den Haag|2516 AH|Saturnusstraat 36
+S|51.9882|4.3592|NL|Delft|2623 AE|Karrepad 4
+S|52.0256|4.3630|NL|Delft|2616 LZ|Kleveringweg 16
+S|52.4290|4.8413|NL|Zaandam|1505 HX|Pieter Lieftinckweg 6
+S|52.5161|4.9762|NL|Purmerend|1442 LB|Van IJsendijkstraat 379
+S|52.3313|4.9745|NL|Diemen|1112 BA|Treubweg 11A
+S|52.3330|4.9778|NL|Diemen|1112 AG|Sniep 21
+S|52.3062|4.9406|NL|Amsterdam ZO|1101 BB|Hoogoorddreef 69
+S|52.3897|4.7852|NL|Amsterdam|1046 AM|Portsmuiden 46
+S|52.3463|4.8330|NL|Amsterdam|1066 BP|Aletta Jacobslaan 3
+S|52.3951|4.8399|NL|Amsterdam|1043 AJ|Donauweg 5
+S|52.3465|4.7650|NL|Lijnden|1175 RB|Tokyostraat 2
+S|52.4094|4.8856|NL|Amsterdam|1033 ML|Softwareweg 4
+S|52.3926|4.8543|NL|Amsterdam|1014 AK|Transformatorweg 24
+S|52.3314|4.9197|NL|Duivendrecht|1114 AG|Van Marwijk Kooystraat 11
+S|52.2801|4.8392|NL|Amstelveen|1185 ZM|Zanderij 11
+S|52.1779|5.4193|NL|Amersfoort|3821 AJ|Terminalweg 33
+S|52.1683|5.3582|NL|Amersfoort|3812 PN|Nijverheidsweg Noord 104
+S|52.3596|5.2626|NL|Almere|1327 GB|De Strubbenweg 27
+S|52.3523|5.1955|NL|Almere|1324 KS|Zenderstraat 26
+S|52.3741|5.2729|NL|Almere|1329 AG|Koningsbeltweg 2
+S|51.5671|5.1005|NL|Tilburg|5013 CD|Ringbaan Oost 114
+S|51.4838|3.6267|NL|Middelburg|4337 RB|Klarinetweg 7
+S|50.8551|6.0036|NL|Kerkrade|6466 NG|Wiebachstraat 79
+S|52.6448|5.0949|NL|Hoorn|1627 LD|Protonweg 4
+S|52.2207|5.1477|NL|Hilversum|1216 CJ|Zuiderloswal 14
+S|52.2746|6.7786|NL|Hengelo|7556 BP|Wegtersweg 5-15
+S|52.9334|5.9483|NL|Heerenveen|8444 AR|Industrieweg 7
+S|52.0268|4.6745|NL|Gouda|2803 PE|Kampenringweg 28
+S|52.0274|5.6458|NL|Ede|6716 AE|Galvanistraat 4
+S|51.7026|5.2713|NL|'s-Hertogenbosch|5222 AS|Rietveldenweg 54A
+S|51.6023|4.7765|NL|Breda|4825 BN|Trekpot 2
+S|52.4799|4.6632|NL|Beverwijk|1948 NV|Wijkermeerweg 113
+S|51.9719|5.9362|NL|Arnhem|6827 BH|Dr. C. Lelyweg 2
+S|52.1828|5.9813|NL|Apeldoorn|7333 NZ|Nagelpoelweg 3
+S|52.6292|4.7633|NL|Alkmaar|1821 BM|Madame Curiestraat 11
+S|48.8197|9.2399|DE|Stuttgart-Bad Cannstatt|70374|Lehmfeldstraße 12
+S|48.7069|9.1454|DE|Leinfelden-Echterdingen|70771|Fasanenweg 16
+S|48.1786|11.6336|DE|München|85774|Feringastraße 15
+S|48.1391|11.5230|DE|München|80687|Landsberger Strasse 161
+S|48.5502|12.1458|DE|Landshut|84030|Liebigstraße 5
+S|51.1947|6.4208|DE|Mönchengladbach|41068|Waldnieler Straße 52
+S|51.2123|6.4698|DE|Mönchengladbach|41066|Krefelder Straße 296
+S|49.4617|8.4901|DE|Mannheim|68199|Neckarauer Straße 68-74
+S|49.5153|8.5481|DE|Mannheim|68309|Kamenzer Straße 1
+S|50.9239|7.0020|DE|Köln|51105|Ernst-Weyden-Straße 7
+S|50.9438|7.0571|DE|Köln|51109|Olpener Strasse 612
+S|50.9506|6.8414|DE|Köln|50859|Zusestraße 38
+S|50.9428|6.9123|DE|Köln|50825|Melatengürtel 69
+S|50.9683|7.0073|DE|Köln|51063|Clevischer Ring 96-102
+S|53.5763|10.0793|DE|Hamburg|22041|Wandsbeker Zollstraße 81-83
+S|53.5756|10.1043|DE|Hamburg|22043|Holstenhofweg 41
+S|53.5870|9.9314|DE|Hamburg|22525|Kieler Straße 339
+S|53.4606|9.9860|DE|Hamburg-Harburg|21073|Buxtehuder Straße 1d
+S|53.5789|10.0388|DE|Hamburg|22083|Hamburger Straße 195
+S|53.5923|10.0565|DE|Hamburg-Barmbek|22305|Bramfelder Straße 149
+S|53.6165|10.0039|DE|Hamburg|22297|Alsterkrugchaussee 339
+S|49.9759|8.2827|DE|Mainz|55130|Heiligkreuzweg 128
+S|50.1226|8.5965|DE|Frankfurt am Main|60489|Westerbachstraße 71
+S|50.1014|8.7916|DE|Offenbach am Main|63071|Dieselstraße 34
+S|49.8877|8.6335|DE|Darmstadt|64293|Gräfenhäuser Straße 91
+S|51.4550|6.9943|DE|Essen|45143|Frohnhauser Straße 76
+S|51.4456|6.9877|DE|Essen|45145|Martin-Luther-Straße 2
+S|51.2182|6.8170|DE|Düsseldorf|40233|Erkrather Straße 256
+S|51.2711|6.8204|DE|Düsseldorf|40472|Oberhausener Strasse 6
+S|51.2313|6.7118|DE|Düsseldorf|40549|Heerdter Landstraße 117
+S|51.2264|6.6848|DE|Neuss|41462|Gladbacher Straße 404
+S|50.7408|7.0732|DE|Bonn|53119|Brühler Straße 5
+S|50.7389|7.0776|DE|Bonn|53119|Bornheimer Straße 133
+S|50.6902|7.1421|DE|Bonn|53175|Friesdorfer Straße 137
+S|52.4915|13.3165|DE|Berlin|10713|Hohenzollerndamm 29
+S|52.4644|13.4011|DE|Berlin|12099|Oberlandstraße 55
+S|52.5819|13.3061|DE|Berlin|13509|Holzhauser Straße 88
+S|52.5782|13.3550|DE|Berlin|13407|Flottenstrasse 24a
+S|52.4694|13.5008|DE|Berlin|12459|Nalepastraße 162
+S|52.4524|13.4329|DE|Berlin|12347|Gradestraße 35
+S|52.5366|13.5265|DE|Berlin|12681|Landsberger Allee 390-392
+S|52.5353|13.5073|DE|Berlin|13055|Landsberger Allee 321
+S|52.5594|13.5258|DE|Berlin|13057|Pablo-Picasso-Straße 45
+S|52.5019|13.4516|DE|Berlin|10245|Stralauer Allee 39
+S|52.5472|13.3146|DE|Berlin|13627|Riedemannweg 1
+S|51.2660|7.1860|DE|Wuppertal|42283|Friedrich-Engels-Allee 341
+S|50.0474|8.2206|DE|Wiesbaden|65203|Friedrich-Bergius-Straße 9
+S|51.4154|6.8690|DE|Mülheim|45481|Düsseldorfer Straße 238
+S|51.3242|6.5942|DE|Krefeld|47805|Dießemer Bruch 152
+S|51.4424|6.7494|DE|Duisburg|47059|Ruhrorter Straße 92
+S|43.3302|5.3713|FR|Marseille|13014|42 boulevard Capitaine Gèze
+S|43.3286|5.3759|FR|Marseille|13014|162 boulevard Danielle Casanova
+S|43.2407|5.4001|FR|Marseille|13009|22 boulevard de l'Océan
+S|43.5067|5.4055|FR|Aix-en-Provence|13290|155 allée des Platanes, La Pioline
+S|43.6326|7.1338|FR|Villeneuve-Loubet|06270|56 avenue des Cavaliers
+S|43.7094|7.1924|FR|Nice|06200|138 boulevard des Jardiniers
+S|43.6720|7.2231|FR|Nice|06200|48 boulevard René Cassin
+S|44.7866|-0.6383|FR|Pessac|33600|2 bis avenue Gustave Eiffel
+S|44.8448|-0.6691|FR|Mérignac|33700|43 rue Jacques Prévert
+S|44.8695|-0.5098|FR|Lormont|33310|ZI des 4 Pavillons, allée René Cassagne
+S|49.0714|2.0804|FR|Osny|95520|19 route de Paris à Dieppe
+S|49.0137|2.0907|FR|Éragny-sur-Oise|95610|244 rue de l'Ambassadeur
+S|48.9275|2.2250|FR|Bezons|95870|1 rue Carnot
+S|48.9252|2.2184|FR|Bezons|95870|44-46 rue de Pontoise
+S|48.9535|2.2525|FR|Argenteuil|95100|70 boulevard Jean Allemane
+S|48.7492|2.3699|FR|Thiais|94320|RN7, 10 rue des Alouettes
+S|48.7732|2.4983|FR|Sucy-en-Brie|94370|1 ter rue de Paris
+S|48.8242|2.4084|FR|Charenton|94220|10 rue Camille Mouquet
+S|48.7626|2.3346|FR|Fresnes|94260|20 avenue de Stalingrad
+S|48.7881|2.4364|FR|Créteil|94000|RN6, 1 avenue des Petites Haies
+S|48.7742|2.3997|FR|Choisy-le-Roi|94600|120 boulevard de Stalingrad
+S|48.8280|2.5163|FR|Champigny-sur-Marne|94500|285 avenue Général de Gaulle
+S|48.9547|2.5604|FR|Villepinte|93420|33 avenue Georges Clemenceau
+S|48.9249|2.5215|FR|Sevran|93270|4 boulevard Westinghouse
+S|48.8505|2.5022|FR|Rosny-sous-Bois|93110|117 boulevard d'Alsace-Lorraine
+S|48.9588|2.3586|FR|Pierrefitte|93380|54 avenue Lénine
+S|48.8924|2.4453|FR|Noisy-le-Sec|93130|10 chemin des Groux
+S|48.8511|2.5340|FR|Noisy-le-Grand|93160|36 route de Neuilly
+S|48.9586|2.3059|FR|Épinay-sur-Seine|93800|145 avenue de Lattre de Tassigny
+S|48.8186|2.3100|FR|Montrouge|92120|95 avenue Pierre Brossolette
+S|48.9067|2.2260|FR|Nanterre|92000|50 rue Noël Pons
+S|48.9146|2.2181|FR|Nanterre|92737|165 rue du 1er mai
+S|48.9035|2.3159|FR|Clichy|92110|27 bis rue Madame de Sanzillon
+S|48.9133|2.3028|FR|Asnières|92600|17 quai Aulagnier
+S|48.7067|2.3422|FR|Morangis|91420|6 avenue de la Croix Boisselière
+S|48.7217|2.3009|FR|Massy|91300|13 rue du Pérou
+S|48.6846|2.2065|FR|Villejust|91140|Avenue de l'Océanie, Courtaboeuf
+S|48.6496|2.3806|FR|Grigny|91350|6 avenue Emile Aillaud
+S|48.6077|2.4532|FR|Corbeil-Essonnes|91100|70 route de Lisses
+S|48.6683|2.2850|FR|Ballainvilliers|91160|Route de la Grange aux Cercles
+S|48.8017|2.1439|FR|Buc|78530|88 rue Audemars
+S|48.9453|2.1848|FR|Sartrouville|78500|2 rue Léon Jouhaux
+S|48.8813|2.1078|FR|Port-Marly|78560|15-17 avenue de Saint-Germain
+S|48.7768|2.0185|FR|Montigny-le-Bretonneux|78180|11 avenue des Prés
+S|48.7558|1.9390|FR|Coignières|78310|RN10, 1 voie latérale sud
+S|48.9058|2.0474|FR|Chambourcy|78240|8 rue du Clos de la Famille
+S|48.9872|1.6925|FR|Buchelay|78200|ZAC des Meuniers
+S|48.6539|2.5619|FR|Combs-la-Ville|77380|9 rue Pierre et Marie Curie
+S|48.7776|2.5882|FR|Pontault-Combault|77340|RN4, La Tête de Buis
+S|48.8715|2.6824|FR|Lagny-sur-Marne|77400|63 rue Jacquard
+S|48.7022|2.6040|FR|Brie-Comte-Robert|77170|11 rue Galilée
+S|48.8876|2.3877|FR|Paris|75019|169 avenue Jean Jaurès
+S|48.8929|2.3527|FR|Paris|75018|96 rue des Poissonniers
+S|48.8378|2.2793|FR|Paris|75015|123 avenue Félix Faure
+S|48.8391|2.4024|FR|Paris|75012|21 rue de Toul
+S|48.8321|2.3867|FR|Paris|75012|12 rue de Libourne
+S|48.8787|2.3634|FR|Paris|75010|21-23 rue Eugène Varlin
+S|48.8752|2.3303|FR|Paris|75009|118 rue de Provence
+S|50.6339|3.0652|FR|Lille|59800|6 rue de la Riviérette
+S|50.5981|3.0548|FR|Wattignies|59139|37 rue Clémenceau
+S|50.6816|3.1334|FR|Wasquehal|59290|4 avenue Grand Cottignies
+S|50.6815|3.0609|FR|Wambrechies|59118|151 rue de l'Union
+S|45.7704|4.7993|FR|Lyon|69009|24 avenue Joannes Masset
+S|45.7405|4.8496|FR|Lyon|69007|13 rue de Toulon
+S|45.7285|4.8461|FR|Lyon|69007|120 rue Challemel-Lacour
+S|45.7339|4.8697|FR|Lyon|69008|6 rue Jean Sarrazin
+S|45.7706|4.8546|FR|Lyon|69006|64 quai Charles de Gaulle
+S|43.9348|4.8467|FR|Avignon|84000|28 avenue de Fontcouverte
+S|43.1189|5.8808|FR|La Seyne-sur-Mer|83500|2080 chemin de Lagoubran
+S|55.9039|12.4785|DK|Kokkedal|2980|Kokkedal Industripark 8
+S|55.6499|12.5236|DK|København SV|2450|Ellebjergvej 37
+S|55.6224|12.6055|DK|Kastrup|2770|Bjørnbaksvej 4
+S|55.7093|12.5506|DK|København N|2200|Vingelodden 4
+S|55.6210|12.3374|DK|Ishøj|2635|Industridalen 1
+S|55.6412|12.4646|DK|Hvidovre|2650|Bibliotekvej 70
+S|55.7246|12.4265|DK|Herlev|2730|Herlev Hovedgade 193
+S|55.6691|12.6110|DK|København S|2300|Laplandsgade 2
+S|55.6524|12.3977|DK|Brøndby|2605|Park Allé 291 B
+S|50.8639|4.2667|BE|Groot-Bijgaarden|1702|Breedveld 31
+S|50.8485|4.3191|BE|Brussel|1080|Ninoofsesteenweg 240
+S|50.8839|4.3172|BE|Jette|1090|Tentoonstellingslaan 250
+S|50.8220|4.3210|BE|Vorst|1190|Sint-Denijsstraat 298
+S|50.8604|4.4224|BE|Evere|1140|Gemeenschappenlaan 3
+S|51.2226|3.2255|BE|Brugge|8000|Sint-Pieterskaai 75
+S|51.2479|4.4541|BE|Merksem|2170|Oude Bareellei 7
+S|51.2198|4.3707|BE|Antwerpen|2050|Blancefloerlaan 179
+S|51.2097|4.4294|BE|Antwerpen|2140|Plantin en Moretuslei 153
+S|51.1337|4.3765|BE|Aartselaar|2630|Boomsesteenweg 24
+F|51.4664|-0.1326|GB|London|SW4 6LY|4 Timber Mill Way
+F|51.4814|-0.1777|GB|London|SW10 0EQ|Blantyre Street
+F|51.4858|-0.1876|GB|London|SW10 9HJ|58a Tregunter Road
+F|51.4888|0.0313|GB|London|SE7 7RU|Unit 6, Charlton Gate Business Park
+F|51.3671|-0.1697|GB|Carshalton|SM5 2RE|Wrythe Lane
+F|51.3718|-0.1721|GB|Carshalton|SM5 2RE|Wrythe Lane
+F|51.4970|-0.0704|GB|London|SE16 4AW|24 Old Jamaica Road
+F|51.4750|-0.1442|GB|London|SW8 3NS|Ingate Place
+F|53.3881|-1.4722|GB|Sheffield|S3 8RW|1 Russell Street
+F|53.7976|-1.5244|GB|Leeds|LS9 8SY|50 York Road
+F|53.8077|-1.5279|GB|Leeds|LS8 5DT|83 Roseville Road
+F|52.5513|-2.0271|GB|Wednesbury|WS10 7DZ|1 Portway Road
+F|52.4935|-2.0243|GB|Oldbury|B69 1DT|Birchley Island
+F|52.4736|-2.1082|GB|Brierley Hill|DY5 2JB|Sun Street
+F|52.4177|-1.4866|GB|Coventry|CV2 4QP|Unit 1, Cyan Business Park
+F|52.4620|-1.8261|GB|Birmingham|B25 8LD|198-202 Waterloo Road
+F|52.4779|-1.7802|GB|Birmingham|B33 0SG|511 Garretts Green Lane
+F|52.4656|-1.8826|GB|Birmingham|B12 0DG|50 Highgate
+F|52.4925|-1.8953|GB|Birmingham|B6 4JX|65 Newtown Middleway
+F|51.4952|-3.1424|GB|Cardiff|CF23 9AE|356 Newport Road
+F|51.4798|-3.1667|GB|Cardiff|CF24 2FU|Unit 1-2, Davis Street
+F|50.7532|-1.9303|GB|Bournemouth|BH11 8PT|518 Wallisdown Road
+F|50.3961|-4.0915|GB|Plymouth|PL6 8LH|12 St Modwen Road
+F|50.7284|-3.4684|GB|Exeter|EX1 3QF|Unit B Dart Building
+F|50.7394|-1.7431|GB|Christchurch|BH23 3RU|Unit 3 Somerford Business Park
+F|51.9145|-2.0975|GB|Cheltenham|GL51 9FD|2 Centrum Park
+F|51.4614|-2.5776|GB|Bristol|BS5 0TG|78-86 Pennywell Road
+F|51.5170|-2.5684|GB|Bristol|BS34 7QH|100 North Bristol Park
+F|51.4338|-2.5330|GB|Bristol|BS4 5RG|214-224 Broomhill Road
+F|51.4445|-2.6200|GB|Bristol|BS3 1RX|10 Clift House Road
+F|50.7218|-1.9010|GB|Bournemouth|BH4 8EA|Heatherbank Road
+F|50.7232|-1.8940|GB|Bournemouth|BH4 9BT|Wharfdale Service Road
+F|51.3807|-2.3821|GB|Bath|BA2 3RT|Bellotts Road
+F|51.0711|-1.2976|GB|Winchester|SO23 7RX|Winnall Industrial Estate
+F|50.9114|-1.3833|GB|Southampton|SO14 5QA|Bond Street
+F|50.9119|-1.3994|GB|Southampton|SO14 0AL|100 St Marys Road
+F|51.5199|-0.6154|GB|Slough|SL1 4UN|105 Farnham Road Trading Estate
+F|50.8312|-0.2382|GB|Brighton|BN42 4DN|41 Albion Street
+F|51.2560|-0.1565|GB|Redhill|RH1 3DR|Unit 5, Wells Place
+F|51.4606|-0.9896|GB|Reading|RG1 8NA|Key House
+F|50.8471|-1.0926|GB|Portsmouth|PO6 4BQ|Unit 2
+F|50.7956|-1.0659|GB|Portsmouth|PO4 8SL|Unit 6a, Pompey Centre
+F|52.0033|-0.7194|GB|Milton Keynes|MK1 1HW|11 Bilton Road
+F|51.6300|-0.7582|GB|High Wycombe|HP11 2PR|Desborough Road
+F|51.2608|-0.5674|GB|Guildford|GU1 1RU|Unit 6
+F|51.2217|-0.7761|GB|Farnham|GU9 9NP|Farnham Trading Estate
+F|50.8393|-1.1829|GB|Fareham|PO14 1RD|22-26 Sharlands Road
+F|50.9780|-1.3659|GB|Eastleigh|SO50 4NT|Unit 8 Boyatt Wood Industrial Estate
+F|50.7933|0.2823|GB|Eastbourne|BN22 9AF|51 Brampton Road
+F|51.1158|-0.1638|GB|Crawley|RH10 1TN|Stephenson Way
+F|55.8412|-4.2477|GB|Glasgow|G5 0TY|588 Lawmoor Street
+F|55.8352|-4.2129|GB|Glasgow|G73 1AE|Rutherglen Retail Park
+F|55.8703|-4.2333|GB|Glasgow|G21 2PR|1 Charles Street
+F|55.8693|-4.2503|GB|Glasgow|G4 0AD|9 Canal Street
+F|55.9731|-3.1581|GB|Edinburgh|EH6 7RE|1 Carron Place
+F|55.9277|-3.2982|GB|Edinburgh|EH11 4EQ|Unit 16
+F|55.9328|-3.1035|GB|Edinburgh|EH15 3HS|Unit 1-3, Eastern Industrial Estate
+F|53.5428|-2.6305|GB|Wigan|WN1 1DU|Chapel Lane
+F|53.4162|-2.5998|GB|Warrington|WA2 8QT|2 Colville Court
+F|53.4346|-2.1590|GB|Stockport|SK5 7BW|Reddish Road
+F|53.4085|-2.1696|GB|Stockport|SK3 0AL|Kingston Business Centre
+F|53.4140|-2.1687|GB|Stockport|SK4 1HS|Bryant House
+F|53.7643|-2.6860|GB|Preston|PR1 5DP|Unit H, Guild Trade Centre
+F|53.5258|-2.1361|GB|Oldham|OL8 4PS|189 Manchester Road
+F|53.5085|-2.3577|GB|Manchester|M28 2SQ|Unit 1-2 Hazelhurst Road
+F|53.4655|-2.2726|GB|Manchester|M16 9HQ|City Park, 34 Brindley Road
+F|53.4961|-2.2377|GB|Manchester|M8 8LW|202-208 Cheetham Hill Road
+F|53.3986|-2.3573|GB|Altrincham|WA14 5FA|1-2 Atlantic Street
+F|53.3951|-2.9824|GB|Liverpool|L1 0BG|Queens Dock Business Centre
+F|53.2930|-2.9087|GB|Ellesmere Port|CH65 1BE|Unit A
+F|53.5964|-2.3087|GB|Bury|BL8 1AF|Crostons Road
+F|53.7823|-2.2980|GB|Burnley|BB11 5TH|Unit 4, Boran Court
+F|53.5862|-2.4309|GB|Bolton|BL1 2HS|Egyptian Mill
+F|53.5645|-2.4142|GB|Bolton|BL3 2NU|440-448 Manchester Road
+F|54.9169|-1.4341|GB|Sunderland|SR5 3XF|Unit H, Hylton Riverside
+F|55.0084|-1.5039|GB|Newcastle upon Tyne|NE28 9NT|Middle Engine Lane Retail Park
+F|54.9662|-1.6209|GB|Newcastle upon Tyne|NE1 3PG|Forth Street
+F|54.9413|-1.6235|GB|Gateshead|NE11 0JH|Meridian House
+F|51.4273|-0.1988|GB|London|SW19 8JA|67 Gap Road
+F|51.4466|-0.1895|GB|Wandsworth|SW18 4DZ|224 Garratt Lane
+F|51.3780|-0.3876|GB|Walton on Thames|KT12 3PU|7-8 Lyon Road
+F|51.5302|-0.1791|GB|London|NW8 9PA|William Court, 6 Hall Road
+F|51.5697|-0.2332|GB|Staples Corner|NW2 7JP|Unit 5, 1000 North Circular Road
+F|51.6040|-0.2977|GB|Stanmore|HA7 1NR|2 Garland Road
+F|51.4380|-0.4962|GB|Staines|TW18 4HR|215-217 London Road
+F|51.5561|-0.3790|GB|South Ruislip|HA4 0NU|1 Bradfield Road
+F|51.5167|-0.1657|GB|London|W2 2HN|Water Gardens
+F|51.5143|-0.2121|GB|London|W11 1TX|Camelford Walk
+F|51.5053|-0.4073|GB|Hayes|UB3 3NF|4 Bilton Way
+F|51.4362|-0.3828|GB|Feltham|TW13 6JE|Unit 2 Links Industrial Estate
+F|51.4732|-0.2055|GB|London|SW6 4ER|37 Munster Road
+F|51.4597|-0.4108|GB|Feltham|TW14 0AN|Unit 1
+F|51.6095|-0.2784|GB|Edgware|HA8 7DD|47 High Street
+F|51.4859|-0.1964|GB|London|SW6 1RP|29 Seagrave Road
+F|51.4854|-0.4008|GB|Hounslow|TW5 9QA|Unit 2 Parkway Point
+F|51.4884|-0.2717|GB|Chiswick|W4 4LD|22 Sutton Lane North
+F|51.4854|-0.3199|GB|Brentford|TW8 9DN|Unit 5, Great West Trading Estate
+F|51.4720|-0.1770|GB|London|SW11 3RH|19 Lombard Road
+F|51.5058|-0.2606|GB|London|W3 7YG|5-10 Eastman Road
+F|51.3884|0.1902|GB|Swanley|BR8 8EE|Southern Cross
+F|51.3913|0.1116|GB|Orpington|BR5 3QF|Mentmore House, Cray Avenue
+F|51.4808|-0.0597|GB|London|SE15 1JL|737 Old Kent Road
+F|51.3832|-0.2240|GB|Morden|SM4 4LG|141 Garth Road
+F|51.3991|-0.1782|GB|Mitcham|CR4 4DA|100-102 Morden Road
+F|51.4127|-0.0641|GB|Anerley|SE20 8QA|1 Oakfield Road
+F|51.3573|-0.1194|GB|Croydon|CR0 4RR|5 Imperial Way
+F|51.5952|-0.1135|GB|London|N22 6UP|105 Mayes Road
+F|51.5564|-0.2693|GB|Wembley|HA9 0LD|Fourth Way
+F|51.6472|-0.3965|GB|Watford|WD18 0GS|Thomas Sawyer Way
+F|51.5536|-0.0740|GB|London|N16 7TX|4 Somerford Grove
+F|51.5338|-0.1346|GB|London|NW1 1NR|155 Chalton Street
+F|51.5314|-0.1117|GB|London|N1 9LG|79-89 Pentonville Road
+F|51.5594|-0.1227|GB|London|N7 6NZ|451-453 Holloway Road
+F|51.6583|-0.0582|GB|Enfield|EN1 3RN|760 Great Cambridge Road
+F|51.6112|-0.0324|GB|London|E4 8PZ|Shadbolt Avenue
+F|51.5364|-0.1384|GB|London|NW1 0HA|Plender Street
+F|51.6101|-0.1377|GB|London|N11 2UD|Bounds Green Industrial Estate
+F|51.6456|-0.2541|GB|Borehamwood|WD6 2BT|Brittanic House
+F|51.5881|-0.1329|GB|London|N8 7HP|Alexandra Palace Way
+F|51.5948|0.0372|GB|London|E18 1HB|1 Raven Road
+F|51.5916|0.2185|GB|Romford|RM3 0AP|11 Bryant Avenue
+F|51.5676|-0.0376|GB|Lea Bridge|E10 7PG|Eastgate Business Park
+F|51.5663|0.1089|GB|Ilford|IG3 8SY|778-784 High Road
+F|51.4499|0.1854|GB|Dartford|DA1 4AL|Unit V, Acorn Industrial Park
+F|51.5217|-0.0102|GB|London|E3 3LB|26 Gillender Street
+F|51.5310|0.1262|GB|Barking|IG11 0TT|Old Essex Works
+F|51.9022|-0.2145|GB|Stevenage|SG1 2AD|Unit 3-4 Argyle Way
+F|51.7499|-0.2826|GB|St Albans|AL4 0JX|Alban Point, Alban Park
+F|51.5670|0.6429|GB|Southend|SS9 5LY|10 Progress Road
+F|52.5768|-0.2199|GB|Peterborough|PE1 5XL|Padholme Road East
+F|51.8876|-0.4634|GB|Luton|LU1 1XL|Unit 12, Cosgrove Way
+F|52.0815|1.1171|GB|Ipswich|IP1 5NX|Unit 1 Quantum Business Park
+F|51.7489|-0.4540|GB|Hemel Hempstead|HP2 4JS|Jarman Park, Jarman Way
+F|51.7870|0.1226|GB|Harlow|CM20 2HW|Unit 9, Ascent Park
+F|51.8972|-0.5362|GB|Dunstable|LU6 1BE|318 High Street North
+F|51.9169|0.9306|GB|Colchester|CO4 9HB|572 Ipswich Road
+F|51.7439|0.5080|GB|Chelmsford|CM2 6UA|17-19 Richmond Road
+F|52.1157|-0.4782|GB|Bedford|MK42 9QZ|Elstow Road
+F|51.5811|0.4520|GB|Basildon|SS14 3BB|Howard Chase
+F|52.9561|-1.1405|GB|Nottingham|NG1 1BZ|Bath Street
+F|52.6513|-1.1386|GB|Leicester|LE4 5QY|1 Pioneer Close

@@ -1,0 +1,77 @@
+Y|51.4340|-2.6146|GB|Bristol|BS3 2NS|Winterstoke Road
+Y|51.4720|-3.1799|GB|Cardiff|CF10 5DL|Penarth Road
+Y|51.4547|-2.5693|GB|Bristol|BS5 0AE|Days Road
+Y|51.9122|-2.1024|GB|Cheltenham|GL51 7PA|Frank Brookes Road
+Y|50.7393|-1.9806|GB|Poole|BH17 0RB|2 Nuffield Road
+Y|50.7986|-1.0615|GB|Portsmouth|PO4 8ES|Milton Road
+Y|51.1567|0.2947|GB|Tunbridge Wells|TN2 3UE|Longfield Road
+Y|50.8400|-0.1217|GB|Brighton|BN2 4BP|Coombe Road
+Y|50.8385|-0.1879|GB|Hove|BN3 7JR|Old Shoreham Road
+Y|51.9016|0.8961|GB|Colchester|CO4 5EU|Turner Road
+Y|51.5639|0.6567|GB|Southend-on-Sea|SS9 4EN|Airborne Close
+Y|51.4290|-0.3065|GB|Kingston North|KT2 5LH|St George's Industrial Estate
+Y|51.2603|-0.5665|GB|Guildford|GU1 1RU|22 Moorfield Road
+Y|51.4344|-0.5262|GB|Staines|TW18 3FE|The Causeway
+Y|51.4551|-0.3372|GB|Twickenham|TW1 1DG|Rugby Road
+Y|51.3321|-0.7735|GB|Camberley|GU15 3DT|
+Y|51.2467|-0.5836|GB|Guildford|GU1 9ZZ|3 Woodbridge Meadows
+Y|51.3468|-0.4812|GB|Byfleet|KT14 7JZ|113-115 Oyster Lane
+Y|51.4667|-0.3743|GB|Hounslow|TW3 3LL|Staines Road
+Y|51.4129|-0.2900|GB|Kingston|KT2 6LF|Gordon Road
+Y|51.4011|-0.2428|GB|New Malden|KT3 4PH|Beverley Way
+Y|51.3767|-0.2057|GB|Sutton|SM3 9DA|Kimpton Park Way
+Y|51.4465|-0.1442|GB|Balham|SW12 0LU|Weir Road
+Y|51.4284|-0.1038|GB|West Norwood|SE27 0HQ|Rothschild Street
+Y|51.4500|0.0306|GB|Eltham|SE9 5LU|Eltham Palace Road
+Y|51.4106|0.0113|GB|Bromley|BR1 3RF|Farwig Lane
+Y|51.3899|0.1092|GB|Orpington|BR5 3QB|Cray Avenue
+Y|51.4864|-0.1166|GB|Kennington|SE11 5QY|289 Kennington Lane
+Y|51.5700|-0.2333|GB|Staples Corner|NW2 7FJ|1000 North Circular Road
+Y|51.5246|-0.2330|GB|North Kensington|NW10 5RH|149 Scrubs Lane
+Y|51.4718|-0.0304|GB|New Cross|SE8 4QE|155 Lewisham Way
+Y|51.5331|-0.2968|GB|Hanger Lane|W5 1DN|Quill Street
+Y|51.5563|-0.2702|GB|Wembley|HA9 0LQ|9 Carey Way
+Y|51.4701|-0.1768|GB|Battersea|SW11 3PG|Holman Road
+Y|51.5192|-0.2616|GB|Gypsy Corner|W3 6EQ|Wales Farm Road
+Y|51.5091|-0.0618|GB|Wapping|E1W 2BX|100 The Highway
+Y|51.4925|-0.2874|GB|Chiswick|TW8 9FX|196 Great West Road
+Y|51.4684|-0.2784|GB|Sheen|TW9 4LN|Lower Richmond Road
+Y|51.4664|-0.2915|GB|Richmond|TW9 2JZ|Lower Mortlake Road
+Y|51.5367|-0.0246|GB|Bow|E3 2BX|400 Wick Lane
+Y|51.4521|-0.1914|GB|Wandsworth|SW18 4DW|Iron Mill Place
+Y|51.4688|-0.1852|GB|Fulham|SW6 2SG|71 Townmead Road
+Y|51.5399|0.0680|GB|Barking|IG11 8AD|Hertford Road
+Y|51.5319|0.1069|GB|Dagenham|IG11 0AG|25 Alfred's Way
+Y|51.5762|0.0625|GB|Ilford|IG2 6NW|Eastern Avenue
+Y|51.5965|0.2232|GB|Romford|RM3 8NF|Bampton Road
+Y|51.5172|-0.6130|GB|Slough Farnham Road|SL1 3TG|Farnham Road
+Y|51.6222|-0.7271|GB|High Wycombe|HP13 7AS|London Road
+Y|51.6509|-0.4240|GB|Watford|WD18 8AL|Ascot Road
+Y|51.5967|-0.3486|GB|Harrow|HA1 4WX|Eastman Road
+Y|51.5095|-0.3491|GB|Ealing Southall|UB1 3EW|399 Uxbridge Road
+Y|51.5237|-0.6160|GB|Slough Bath Road|SL1 4TN|Montrose Avenue
+Y|51.5532|-0.4875|GB|Uxbridge|UB9 4DN|50 Oxford Road
+Y|51.6122|-0.0455|GB|Edmonton|N18 3AF|Advent Way
+Y|51.6033|-0.1752|GB|Finchley North|N12 0AF|High Road
+Y|51.6429|-0.0601|GB|Enfield|EN1 1UT|Progress Way
+Y|51.6006|-0.1739|GB|Finchley East|N2 8HS|North Circular Road
+Y|53.4187|-2.1461|GB|Stockport|SK1 2AD|Bailey Road
+Y|55.9231|-3.2904|GB|Edinburgh|EH11 4HD|2 Bankhead Avenue
+Y|53.4099|-2.9149|GB|Liverpool|L13 5RL|Edge Lane Drive
+Y|51.7379|-1.1966|GB|Oxford|OX4 2TZ|Peterley Road
+Y|53.3655|-1.4687|GB|Sheffield Bramall Lane|S2 4DR|517 Queens Road
+Y|53.4069|-1.4963|GB|Sheffield Hillsborough|S6 2DD|Penistone Road
+Y|53.7879|-1.5690|GB|Leeds|LS12 6HL|Domestic Road
+Y|52.6235|1.3107|GB|Norwich|NR1 1WY|Koblenz Avenue
+Y|52.0269|-0.7617|GB|Milton Keynes|MK6 1BH|Snowdon Drive
+Y|52.4885|-1.8839|GB|Birmingham||
+Y|52.2094|0.1483|GB|Cambridge||
+Y|51.4418|-0.9758|GB|Reading||
+Y|53.1948|-2.9209|GB|Chester||
+Y|53.4766|-2.2594|GB|Manchester||
+Y|52.9373|-1.1742|GB|Nottingham||
+R|50.3690|-4.1560|GB|Plymouth|PL1 3NY|24-26 George Place
+R|50.7052|-3.5304|GB|Exeter|EX2 8PU|103 Grace Road West
+R|50.4853|-3.5418|GB|Torquay|TQ2 8JH|Barton Hill Road
+R|51.2920|1.0986|GB|Canterbury|CT1 1DX|Marshwood Close
+R|51.3966|-0.3783|GB|West Molesey|KT8 2QZ|36 Central Avenue
