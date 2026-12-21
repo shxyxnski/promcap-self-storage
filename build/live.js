@@ -51,7 +51,8 @@ function intraChart(id, keys, P, box) {
   const pc = (k) => dayChg(k)[1] || INTRA[k][0][1];   // yesterday's close from the same daily series as the rest of the page
   const at = (k, t) => { let v = null; for (const r of INTRA[k]) { if (r[0] <= t) v = r[1]; else break; } return v; };
   const hm = (t) => new Date(t * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' });
-  const ds = ks.map((k) => ({ label: SM[k].name, data: ts.map((t) => { const v = at(k, t); return v == null ? null : single ? +v.toFixed(2) : +((v / pc(k) - 1) * 100).toFixed(2); }), borderColor: SM[k].color, backgroundColor: SM[k].color, borderWidth: SM[k].bench ? 1.5 : 2.4, borderDash: SM[k].bench ? [4, 3] : [], pointRadius: 0, spanGaps: true, tension: 0, stepped: 'before', hidden: keys.length > 1 && !P.on.has(k), _k: k }));
+  const own = (k, t) => { const r = INTRA[k].find((x) => x[0] === t); return r ? r[1] : null; };
+  const ds = ks.map((k) => ({ label: SM[k].name, data: ts.map((t) => { const v = own(k, t); return v == null ? null : single ? +v.toFixed(2) : +((v / pc(k) - 1) * 100).toFixed(2); }), borderColor: SM[k].color, backgroundColor: SM[k].color, borderWidth: SM[k].bench ? 1.5 : 2.4, borderDash: SM[k].bench ? [4, 3] : [], pointRadius: 0, pointHoverRadius: 4, spanGaps: true, cubicInterpolationMode: 'monotone', stepped: false, hidden: keys.length > 1 && !P.on.has(k), _k: k }));
   if (single && ks.length === 1) ds.push({ label: 'Previous close', data: ts.map(() => +pc(ks[0]).toFixed(2)), borderColor: C.grey || '#999', borderDash: [3, 3], borderWidth: 1, pointRadius: 0 });
   if (CH[id]) CH[id].destroy();
   if (HAS_CHART) CH[id] = new Chart(document.getElementById(id), { type: 'line', data: { labels: ts.map(hm), datasets: ds }, options: { animation: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false },
