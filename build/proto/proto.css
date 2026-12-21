@@ -38,7 +38,7 @@
   .proto .tabs button:hover,.proto .tabs button[aria-selected=true]{color:#000}
   .proto .tabs .mark{position:absolute;left:0;bottom:0;width:100px;height:4px;background:var(--red-600);transform-origin:0 0;transition:transform .38s cubic-bezier(.3,.8,.2,1)}
   .proto .qbar{grid-column:1/-1;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);gap:34px;height:44px;align-items:center;background:var(--wall);border:0}
-  .proto .qbar .qi{border:0;background:none;padding:0;gap:9px;height:100%}
+  .proto .qbar .qi{flex:none;border:0;background:none;padding:0;gap:9px;height:100%}
   .proto .qbar .qi:hover .qn{text-decoration:underline;text-underline-offset:4px}
   .proto .qbar .qn{font-size:14px;font-weight:600}.proto .qbar .qn small,.proto .qbar .qm br{display:none}
   .proto .qbar .qp{flex-direction:row;gap:8px;align-items:baseline;font-size:14px;font-weight:500}
@@ -51,7 +51,7 @@
   .proto .appbar{grid-template-columns:auto 1fr;padding-top:10px}
   .proto .gsearch{grid-column:2;justify-self:end}
   .proto .tabs-wrap{grid-column:1/-1;grid-row:2;overflow-x:auto}.proto .tabs button{height:48px;padding:0 12px 0 0;margin-right:10px}
-  .proto .qbar .spark{display:none}.proto .qbar{gap:22px}
+  .proto .qbar .spark,.proto .qbar .qs{display:none}.proto .qbar .qi{flex:none}.proto .qbar{gap:32px}
 }
 .proto .tabs .mark{pointer-events:none}
 @media (max-width:719px){.proto .tabs .mark{display:none}.proto [data-tab=cov] .qbar{display:none}}
