@@ -303,4 +303,5 @@ a.fr:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-unde
   .proto .tiles.six{margin:26px 0 24px;gap:6px 20px!important}.proto .tile .v{font-size:26px}
   .proto .covdocs{gap:26px}.proto .ditem .dk{flex-basis:78px}
 }
-@media (min-width:1081px) and (max-width:1340px){.proto .qbar .spark{display:none}}
+@media (min-width:1081px) and (max-width:1430px){.proto .qbar .spark{display:none}}
+@media (min-width:1081px) and (max-width:1190px){.proto .qbar .qs{display:none}}
