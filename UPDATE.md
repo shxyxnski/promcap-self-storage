@@ -5,7 +5,8 @@ Run from the repository root. Every change must keep a source in `build/build_da
 1. New company documents (Quartr connector; company ids SHUR 15592, SAFE 13590, BYG 13586)
    - `list_events` since the last `TODAY` in `build/build_data.py`. For any new results, trading update or call:
      - add it to `DOCS[k]` (official PDF from the company IR site if reachable via web fetch, otherwise the Quartr document link; transcripts as Quartr event links, never the text),
-     - update `CO[k]` / `EXTRA[k]` / `FOOT` / `LFL` figures from the document, `QUARTR` links, `UPCOMING`, `NEWS`, and the `VIEWS` text in `build/eu.js` only if the facts changed.
+     - update `CO[k]` / `EXTRA[k]` / `FOOT` / `LFL` figures from the document, `QUARTR` links, `UPCOMING`, `NEWS`.
+   - The page carries no PromCap forecasts, ratings or opinions on the covered stocks. Do not add any.
    - IR pages: Shurgard https://www.shurgard.com/corporate/investors/reports-and-presentations ·
      Safestore https://corporate.safestore.com/investors/reports-and-presentations/ ·
      Big Yellow https://corporate.bigyellow.co.uk/investors/reports-and-presentations

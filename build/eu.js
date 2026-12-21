@@ -488,11 +488,6 @@ function renderDoc(id) {
   decorate(d);
 }
 let PMAP = null;
-const VIEWS = {
-  SHUR: 'The market prices Shurgard at less than half its stated NTA while the operations re-accelerate. The question is the 5.1% exit cap rate, not the stores. We expect it to move up at the FY results (4 Mar 2027 per Yahoo, unconfirmed).',
-  SAFE: 'Paris is cannibalised by Safestore\'s own openings and the UK is flat; expansion markets carry growth. With LTV at 29% and the last valuation from April, we expect NTA per share to fall at least 5% at the FY results on 14 Jan 2027.',
-  BYG: 'Big Yellow\'s valuer has already moved (cap rate 5.7%, NTA −10%), so its discount is the narrowest of the three. The stock now trades on earnings momentum, the activist push for a sale and a possible Blackstone return.'
-};
 function viewProfile(d, k) {
   const c = CO[k], cs = CONS[k], dc = dayChg(k), dec = k === 'SHUR' ? 2 : 0, gov = k === 'SHUR' ? DATA.macro.bund : DATA.macro.gilt;
   const upTgt = cs.tMean / c.px - 1, fpe = c.px / cs.eps0[0], epsG = cs.eps1[0] / cs.eps0[0] - 1, rev0 = cs.eps0[0] / cs.eps0[4] - 1, rev1 = cs.eps1[0] / cs.eps1[4] - 1;
@@ -514,7 +509,6 @@ function viewProfile(d, k) {
       '<div class="pr"><div class="cap" style="margin:0 0 4px">Analyst targets (' + cs.nA + ', Yahoo)</div>' + rangeBar(Math.min(cs.tLo, c.px), Math.max(cs.tHi, c.px), c.px, [[cs.tMean, 'Mean target', '#1f8a4c']]) + '<div class="rlab"><span>' + pxFmt(k, cs.tLo) + '</span><span>Mean ' + pxFmt(k, cs.tMean) + ' ' + arrow(upTgt, 0) + '</span><span>' + pxFmt(k, cs.tHi) + '</span></div></div>' +
       (next ? '<div class="pn"><div class="cap" style="margin:0 0 2px">Next event</div><b>' + dmy(next[0]) + '</b> · in ' + (-ageD(next[0])) + ' days<br><span class="note">' + esc(next[2]) + '</span></div>' : '') + '</div>' +
     '<div class="tiles six">' + tiles.map((t) => '<div class="tile ' + t[2] + '"><div class="v">' + t[0] + '</div><div class="l">' + esc(t[1]) + '</div></div>').join('') + '</div>' +
-    '<div class="callout pc"><b>PromCap view' + pv('A') + '</b> ' + esc(VIEWS[k]) + '</div>' +
     '<div class="grid2 wide"><div class="chartcell"><div class="cap">1. Share price</div><div id="pp' + k + '_w"></div><div class="src">Yahoo Finance history (weekly before Dec-25, daily after), topped up daily from Alpha Vantage. Dashed: EPRA NTA per share (' + mmmyy(c.nta_date) + '); dotted: mean analyst target.</div></div>' +
       '<div class="chartcell"><div class="cap">2. Returns</div>' + tblX([{ h: 'Period', f: (p) => p }, { hh: esc(c.short), html: 1, num: 1, f: (p) => { const r = retOver(k, p); return '<span style="' + heatCell(r, 0.3, 0.3) + ';padding:2px 6px">' + sgn(r) + '</span>'; } }, { hh: 'European property ETF', html: 1, num: 1, f: (p) => sgn(retOver('IPRP', p)) }, { hh: 'Relative', html: 1, num: 1, f: (p) => { const a = retOver(k, p), b = retOver('IPRP', p); return a == null || b == null ? '—' : arrow((1 + a) / (1 + b) - 1); } }], Object.keys(PERIODS), null, 'tR' + k) +
       '<table class="t" style="margin-top:8px"><tbody>' + row('Volatility, 1 year (annualised)', pct(vol1y(k)), 'D') + row('Max drawdown, 1 year', pct(mdd1y(k)), 'D') + row('Distance from 52-week high', sgn(c.px / c.hi52 - 1), 'D') + row('50-day / 200-day average', pxFmt(k, cs.ma50) + ' / ' + pxFmt(k, cs.ma200), 'R') + row('Beta (Yahoo)', fmt(cs.beta, 2), 'R') + row('Institutions / insiders', pct(cs.inst, 0) + ' / ' + pct(cs.ins, 0) + (k === 'SHUR' ? ' (Public Storage ~35%)' : ''), 'R') + '</tbody></table></div></div>' +
@@ -624,7 +618,7 @@ function viewCov(d) {
         '<div class="cp"><b>' + pxFmt(k, c.px) + '</b> ' + arrow(dayChg(k)[0]) + '<span class="yt">YTD ' + sgn(retOver(k, 'YTD')) + '</span></div>' + spark(k, 182, 320, 46) +
         '<div class="cm">' + [['P/NTA', x1(c.pnta, 2)], ['Div. yield', pct(c.yld)], ['LTV', pct(c.ltv)], ['LFL revenue', sgn(c.lfl)], ['Occupancy', pct(c.occ)], ['Target upside', sgn(cs.tMean / c.px - 1)]].map((m) => '<div><span>' + m[0] + '</span><b>' + m[1] + '</b></div>').join('') + '</div>' +
         ratingBar(cs.rec).split('<div class="note"')[0] +
-        '<p class="cd">' + esc(DATA.desc[k]) + '</p><p class="cv"><b>PromCap view.</b> ' + esc(VIEWS[k]) + '</p>' + (up ? '<div class="cn">Next: <b>' + dmy(up[0]) + '</b> · ' + esc(up[2]) + '</div>' : '') + '<div class="cgo">Open profile →</div></a>'; }).join('') + '</div>' +
+        '<p class="cd">' + esc(DATA.desc[k]) + '</p>' + (up ? '<div class="cn">Next: <b>' + dmy(up[0]) + '</b> · ' + esc(up[2]) + '</div>' : '') + '<div class="cgo">Open profile →</div></a>'; }).join('') + '</div>' +
     '<div class="grid2">' + chartBox('cCovP', 'Price / EPRA NTA vs loan-to-value', 'Bubble size = market cap (€). Lower-left = cheapest with the least leverage.') + chartBox('cCovR', 'Returns: YTD and 1 year (%)', 'Price returns, local currency.') + '</div>' +
     '<div class="cap">Latest results and call transcripts</div><div class="covdocs">' + KEYS.map((k) => '<div class="covdoc"><div class="ch">' + logoChip(k, 24) + '</div>' + docList(k) + '</div>').join('') + '</div>' +
     '<p class="src">Results, presentations and Shurgard\'s transcript link to the company IR sites (checked ' + dmy(DATA.today) + '). Safestore and Big Yellow do not publish transcripts: ' + (DATA.files && Object.keys(DATA.files).length ? 'those PDFs are generated from Quartr and download straight from this file; Quartr text is licensed to PromCap\'s subscription for internal research.' : 'those link to Quartr (login required).') + '</p>' +
@@ -778,7 +772,7 @@ function viewScenario(d, embed) {
 }
 function viewLive(d) {
   const up = DATA.upcoming.filter((u) => u[0] >= DATA.today);
-  d.innerHTML = T('Next up: Safestore\'s full-year results on 14 January, the first test of whether its NTA holds', 'Company and central-bank calendar, sector news and a live headline feed.', 'News & Calendar') +
+  d.innerHTML = T('Next up: Safestore\'s full-year results on 14 January, with its first NTA since April', 'Company and central-bank calendar, sector news and a live headline feed.', 'News & Calendar') +
     '<div class="cap">1. Upcoming events</div>' + tblX([{ h: 'Date', f: (u) => dmy(u[0]) }, { h: 'In', f: (u) => { const n = ageD(u[0]); return n == null ? '—' : -n + ' days'; } }, { h: 'Who', f: (u) => CO[u[1]] ? CO[u[1]].short : u[1] }, { hh: 'Event', html: 1, f: (u) => esc(u[2]) + pv(u[3]) }], up, null, 'tUp') +
     '<p class="src">Company announcements and central-bank calendars. Dates tagged E are estimated from last year\'s pattern; confirm on the investor-relations pages.</p>' +
     '<div class="cap">2. What moved the sector</div><div class="feed">' + DATA.news.map((n) => '<div class="it"><div class="d">' + dmy(n[0]) + ' · ' + esc(CO[n[1]] ? CO[n[1]].short : n[1]) + '</div><div class="h">' + lnk(n[3], n[2]) + '</div></div>').join('') + '</div>' +
