@@ -20,3 +20,8 @@ Run from the repository root. Every change must keep a source in `build/build_da
    Open `index.html` headless if possible and confirm no page errors.
 6. Pull first (`git pull --rebase`), then commit with a message listing what changed (e.g. "Weekly update 28 Dec 2026: Safestore FY26 results, 3 news items") and push to `main`. GitHub Pages republishes in about a minute.
 7. If nothing changed, do not commit.
+
+## Map: Big Yellow stores still to locate (as of 21 Dec 2026)
+84 of 115 Big Yellow/Armadillo stores are on the map. Each week, fetch at most 5 of the store pages below on bigyellow.co.uk (one page every 20 s or more; the coordinates are in the page's JSON-LD) and add them to build/stores_byg.txt as `Y|lat|lon|GB|city|postcode|Big Yellow <name>`. If the site serves a bot-check page, stop for the week. Never try to get around it.
+Missing: tolworth, hayes, queensbury, daventry, derby, grimsby, chelmsford, luton, peterborough, gateshead, newcastle, stockton-central, stockton-south, liverpool-aintree, liverpool-bootle, liverpool-edge-lane, liverpool-south, macclesfield, morecambe, warrington, aberdeen, dundee, bracknell, epsom, gloucester, swindon, stoke, hull, sheffield-parkway, sheffield-west-bar. Also find the Armadillo stores (armadillostorage.co.uk), since only 5 of 24 are mapped.
+Safestore stores come from the brands' own store finders (build/stores_safe_eu.txt). Recheck them once a quarter for new openings.
