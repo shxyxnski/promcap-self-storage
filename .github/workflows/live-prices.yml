@@ -1,0 +1,37 @@
+name: Live prices (Yahoo Finance)
+# Writes live.json to the live-data branch. The dashboard reads it from raw.githubusercontent.com,
+# so these updates never rebuild the site or add commits to main.
+on:
+  schedule:
+    - cron: '*/15 7-16 * * 1-5'   # every 15 minutes during European trading hours (UTC)
+    - cron: '15 21 * * 1-5'       # after the close: final prices plus analyst consensus and stats
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['build/live_prices.py', '.github/workflows/live-prices.yml']
+concurrency: { group: live-prices, cancel-in-progress: false }
+permissions:
+  contents: write
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet "yfinance>=0.2.54"
+      - name: Previous file
+        run: git fetch --depth 1 origin live-data && git show origin/live-data:live.json > prev.json || echo '{}' > prev.json
+      - name: Fetch
+        env:
+          STATS: ${{ github.event.schedule == '15 21 * * 1-5' || github.event_name != 'schedule' }}
+        run: python build/live_prices.py prev.json live.json
+      - name: Publish to live-data branch
+        run: |
+          mkdir out && cp live.json out/ && cd out
+          git init -q -b live-data
+          git config user.name "live-prices bot"; git config user.email "actions@users.noreply.github.com"
+          git add live.json && git commit -qm "Live prices $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live-data
