@@ -84,6 +84,6 @@
   PHONE.addEventListener('change', () => { placeStrip(); setTools(false); setTimeout(() => map.invalidateSize(), 150); });
   placeStrip();
   // phones open on the coverage overview unless a link names a section
-  const h = (location.hash.match(/#tab-(\w+)/) || [])[1];
+  const h = ((window.__H0 || '').match(/#tab-(\w+)/) || [])[1];
   if (!h && PHONE.matches) showTab('cov'); else showTab(state.tab || 'map');
 })();

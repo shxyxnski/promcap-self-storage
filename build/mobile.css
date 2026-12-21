@@ -64,7 +64,7 @@ html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%
   #mapwrap{height:calc(100dvh - var(--appbar-h) - var(--bar) - var(--safe-b));min-height:360px}
   #maptools{display:none!important}
   #maptools.open{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:1400;flex-direction:column;align-items:stretch;gap:12px;padding:46px 18px calc(18px + var(--safe-b));border-radius:14px 14px 0 0;border:0;box-shadow:0 -10px 30px rgb(0 0 0/.18);max-height:80dvh;overflow-y:auto}
-  #maptools.open label{display:flex;flex-direction:column;gap:4px;font-size:.8125rem}
+  #maptools.open label{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:4px;font-size:.8125rem}
   #maptools.open label.chk{flex-direction:row;align-items:center;gap:10px;font-size:1rem;min-height:2.75rem}
   #maptools.open label.chk input{width:22px;height:22px}
   #maptools.open select{width:100%}
