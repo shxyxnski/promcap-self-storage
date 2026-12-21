@@ -7,7 +7,7 @@ PROTO = os.environ.get('PROTO') == '1' or (os.environ.get('PUBLIC') == '1' and n
 DEMO = os.environ.get('DEMO') == '1'   # optional preview build at /demo/; the phone layout itself is always included
 js = ('window.__H0 = location.hash;\n' + open(D + 'eu.js').read() + '\n' + open(D + 'live.js').read() + '\n' + open(D + 'mobile.js').read()).replace("'__FH_KEY__'", "'" + key + "'").replace("'__AV_KEY__'", "'TCGRZCS946PU5MUU'")
 import json, base64
-if PROTO: js = js + '\n' + open(D + 'proto/post.js').read()
+if PROTO: js = js + '\n' + open(D + 'proto/post.js').read().replace('/*TOUR*/', open(D + 'proto/tour.js').read())
 PUBLIC = os.environ.get('PUBLIC') == '1'   # public site: Quartr-derived transcripts are linked to Quartr instead of embedded (licence: internal research)
 dd = json.load(open(D + 'eu_data.json'))
 dd['files'] = {} if PUBLIC else {x[3]: base64.b64encode(open(D + x[3], 'rb').read()).decode() for k in dd['docs'] for x in dd['docs'][k] if x[3].startswith('docs/') and os.path.exists(D + x[3])}
@@ -17,7 +17,7 @@ parts = {'__LEAFLET_CSS__': open(D + 'leaflet.css').read(), '__MC_CSS__': open(D
          '__DATA__': data, '__EU_JS__': js}
 if PROTO:
     b64 = lambda n: 'data:font/woff2;base64,' + base64.b64encode(open(D + 'proto/' + n, 'rb').read()).decode()
-    parts['__EU_CSS__'] += '\n' + open(D + 'proto/proto.css').read().replace('__GEIST__', b64('geist.woff2'))
+    parts['__EU_CSS__'] += '\n' + (open(D + 'proto/proto.css').read() + open(D + 'proto/tour.css').read()).replace('__GEIST__', b64('geist.woff2'))
     t = t.replace('<title>', "<script>try{if(localStorage.getItem('pcTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>\n<title>", 1)
     parts['__CHART_JS__'] += '\n;' + open(D + 'proto/pre.js').read()
 if CLASSIC: t = t.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)

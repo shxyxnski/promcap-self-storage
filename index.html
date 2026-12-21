@@ -1737,6 +1737,67 @@ html.proto[data-theme=dark]{color-scheme:dark;
 }
 @media (min-width:1081px) and (max-width:1430px){.proto .qbar .spark{display:none}}
 @media (min-width:1081px) and (max-width:1190px){.proto .qbar .qs{display:none}}
+
+/* ================================================================ first-visit tour */
+.tour{position:fixed;inset:0;z-index:6000;--scrim:rgb(9 22 30/.62);font-size:15px}
+.tour.bye{opacity:0;transition:opacity .35s;pointer-events:none}
+.tcover{position:absolute;inset:0}
+.thole{position:absolute;left:0;top:0;width:0;height:0;box-shadow:0 0 0 200vmax var(--scrim);opacity:0;transition:opacity .45s;pointer-events:none;outline:2px solid #fff;outline-offset:0}
+.tour.live .thole{opacity:1}
+[data-theme=dark] .tour{--scrim:rgb(0 0 0/.72)}[data-theme=dark] .thole{outline-color:#8a9ca7}
+.tcard{position:absolute;left:0;top:0;width:356px;background:var(--paper);color:var(--ink);opacity:0;transition:opacity .35s;box-shadow:0 18px 50px rgb(4 14 20/.35)}
+.tcard.wide{width:440px}.tour.live .tcard{opacity:1}.tour:not(.live) .tcard{visibility:hidden}
+.tb{padding:22px 24px 6px;animation:tin .45s cubic-bezier(.2,.7,.2,1)}
+.tcard h2{font-size:23px;font-weight:500;letter-spacing:-.025em;line-height:1.15;margin:0;color:var(--strong);outline:0}
+.tcard p{font-size:15px;line-height:1.5;margin:9px 0 0}
+.tcard ul{list-style:none;margin:14px 0 0;padding:0}
+.tcard li b{display:block;font-weight:600;color:var(--strong);font-size:14.5px}.tcard li span:not(.pv){display:block;font-size:13.5px;line-height:1.4;color:var(--quiet)}
+.tprog{display:flex;gap:4px;padding:14px 24px 0}.tprog i{height:3px;flex:1;background:var(--hair);position:relative;overflow:hidden}.tprog .was{background:var(--mid2)}
+.tprog .now::after{content:"";position:absolute;inset:0;background:var(--red-600);animation:tfill .7s cubic-bezier(.3,.8,.2,1) both;transform-origin:0 0}@keyframes tfill{from{transform:scaleX(0)}}
+.tf{display:flex;align-items:center;gap:6px;padding:12px 24px 18px}.tf span{flex:1}
+.tour button{border:0;background:none;padding:0 14px;height:42px;font-size:15px;color:var(--quiet)}.tour button:hover{color:var(--strong)}
+.tour .tf .tskip{padding-left:0}
+.tour:not(.kb) button:focus-visible{outline:0}
+.tour .tnext{background:var(--red-900);color:#fff;font-weight:600;padding:0 20px;transition:background .15s}.tour .tnext:hover{background:var(--red-600);color:#fff}
+[data-theme=dark] .tour .tnext{background:#c4483e}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+#doc.tin{animation:tin .5s cubic-bezier(.2,.7,.2,1)}
+/* freshness: each dot beats at its own pace */
+.pace li{position:relative;padding:0 0 12px 34px}
+.pace i{position:absolute;left:4px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pace i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c);animation:beat var(--s) ease-out infinite}
+.p1{--c:#c41f14;--s:1.1s}.p2{--c:#e3837b;--s:2.8s}.p3{--c:#2e7b96;--s:5.5s}.p4{--c:#0e2f3f;--s:11s}[data-theme=dark] .p4{--c:#8cc3da}
+@keyframes beat{0%{transform:scale(1);opacity:.7}60%,100%{transform:scale(3);opacity:0}}
+.p2 i::after,.p3 i::after,.p4 i::after{animation-name:beatS}@keyframes beatS{0%{transform:scale(1);opacity:.7}30%,100%{transform:scale(3);opacity:0}}
+.holds li{padding:8px 0 8px 12px;border-left:3px solid var(--hair);transition:border-color .3s,background .3s}.holds li.now{border-color:var(--red-600);background:var(--wall)}
+.tags li{display:grid;grid-template-columns:28px 1fr;padding:5px 0;align-items:start}.tags .pv{font-size:17px!important;margin:1px 0 0!important;vertical-align:0!important}
+.tglow{background:var(--wall);box-shadow:0 0 0 6px var(--wall)}.lr{transition:background .35s,box-shadow .35s}
+/* pointer */
+.ghost{position:absolute;left:0;top:0;opacity:0;transition:transform .72s cubic-bezier(.45,.05,.2,1),opacity .3s;pointer-events:none;filter:drop-shadow(0 2px 4px rgb(0 0 0/.35));z-index:2}
+.ghost.on{opacity:1}.ghost svg{display:block;margin:-3px 0 0 -5px}
+.ghost i{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;border:2px solid #c41f14;opacity:0}
+.ghost.press i{animation:thit .55s ease-out}.ghost.press svg{animation:tpress .3s}@keyframes thit{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.25);opacity:0}}@keyframes tpress{45%{transform:scale(.84)}}
+/* opening */
+.topen{position:absolute;inset:0;overflow:hidden}
+.topen::before{content:"";position:absolute;inset:0;background:var(--paper);transition:opacity .6s .38s}
+.tlines{position:absolute;inset:0;width:100%;height:100%;animation:tdraw 2.3s .25s cubic-bezier(.45,.05,.25,1) both}@keyframes tdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.tlines g{transform-origin:0 0;transition:transform 1s cubic-bezier(.65,0,.15,1)}
+.tnames span{position:absolute;transform:translateY(-50%);font-size:16px;font-weight:600;white-space:nowrap;animation:tfade .6s 2.300s both}@keyframes tfade{from{opacity:0}}
+.thello{position:absolute;left:5vw;top:9vh;max-width:660px;animation:tin .7s .1s cubic-bezier(.2,.7,.2,1) both}
+.thello h2{font-size:clamp(36px,4.700vw,68px);font-weight:400;letter-spacing:-.042em;line-height:1;margin:0;color:var(--strong);text-wrap:balance}
+.thello p{font-size:18px;line-height:1.5;margin:20px 0 26px;max-width:33em;color:var(--ink)}
+.thello div{display:flex;gap:10px;flex-wrap:wrap}.tour .thello button{height:50px;font-size:16.500px}.tour .thello .tnext{padding:0 26px}
+.topen.land::before{opacity:0}.topen.land .thello,.topen.land .tnames{opacity:0;transition:opacity .25s;animation:none}.topen.gone .tlines{opacity:0;transition:opacity .3s}
+.topen.land .tlines{animation:none}
+@media (min-width:720px){.tq{grid-column:4!important}.thm:not(.tq){grid-column:5}.proto .appbar{grid-template-columns:auto minmax(0,1fr) auto auto auto;column-gap:8px}.proto .tabs-wrap{margin-left:14px}.proto .gsearch{margin-right:8px}}
+@media (min-width:720px) and (max-width:1080px){.proto .appbar{grid-template-columns:auto 1fr auto auto}.proto .tq{grid-column:3!important}.proto .thm:not(.tq){grid-column:4!important}.proto .tabs-wrap{margin-left:0}}
+@media (max-width:719px){.tq{display:none}
+  .tcard,.tcard.wide{width:calc(100vw - 20px)}.tb{padding:18px 18px 2px}.tcard h2{font-size:20px}.tcard p{font-size:14.500px;line-height:1.42;margin-top:6px}.tprog{padding:12px 18px 0}.tf{padding:8px 18px 12px}.tour button{height:44px}
+  .pace li{padding-bottom:7px}.tcard ul{margin-top:10px}.tcard li b{font-size:14px}.tcard li span:not(.pv){font-size:13px}.tags li{padding:3px 0}.holds li{padding:5px 0 5px 12px}
+  .thello{left:20px;right:20px;top:7vh}.thello h2{font-size:38px}.thello p{font-size:16px;margin:14px 0 18px}.tnames span{display:none}
+  .ghost svg{display:none}.ghost::before{content:"";position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:rgb(196 31 20/.55);border:2px solid #fff}}
+@media (max-height:560px){.thello{top:4vh}.thello h2{font-size:34px}.thello p{margin:10px 0 14px}}
+@media print{.tour{display:none}}
 </style>
 </head>
 <body>
@@ -3143,6 +3204,146 @@ const SN = { IPRP: 'Property ETF', SSS: 'Stor-Age', CITY: 'Cityvarasto', SRE: 'S
   renderDoc = function (id) { renderBase(id); fold(id); held = false; buildToc(); };
   PHONE.addEventListener('change', () => { if (state.tab !== 'map') renderDoc(state.tab); });
 
+  // =====================================================================  first-visit tour
+  // One spotlight that glides over the real page and works it as it goes. One idea per stop; skippable at any point; replayed from the ? button.
+  let touring = false;
+  const TOUR = (() => {
+    const $ = (s) => document.querySelector(s), vis = (e) => e && e.offsetParent !== null ? e : null;
+    let root, hole, card, ghost, at = 0, run = 0, raf = 0, cur = null, tgt = null, focusBack = null;
+    const seen = () => { try { return localStorage.getItem('pcTour') === 'done'; } catch (e) { return true; } };
+    const setSeen = () => { try { localStorage.setItem('pcTour', 'done'); } catch (e) {} };
+    const mix = (els) => { const r = els.filter(Boolean).map((e) => e.getBoundingClientRect()).filter((q) => q.width); return r.length ? { left: Math.min(...r.map((q) => q.left)), top: Math.min(...r.map((q) => q.top)), right: Math.max(...r.map((q) => q.right)), bottom: Math.max(...r.map((q) => q.bottom)) } : null; };
+    const text = (k) => '<b>' + k[0] + '</b><span>' + k[1] + '</span>';
+
+    // ---- the stops. el: what the light falls on; go: what the tour does there
+    const nta = () => KEYS.map((k) => CO[k].short + ' ' + mmmyy(CO[k].nta_date)).join(', ');
+    const STOPS = [
+      { t: 'Start with the market', tab: 'cov', el: () => $('.ovc'), top: () => $('.ovc'),
+        b: 'All three share prices against the European property ETF. Choose one day to five years, or click a name to hide its line.',
+        go: async (S) => { for (const p of ['5Y', '1Y']) { await S.click('.ovc .pp[data-p="' + p + '"]'); await S.wait(1500); } } },
+      { t: 'Then the business', tab: 'cov', el: () => mix([$('.lh'), $('.ledger .lg')]), top: () => $('.ledger'),
+        b: 'Like-for-like revenue growth comes first, then occupancy, rent and valuation. The small print gives the period, because the three companies report at different times.',
+        go: async (S) => { const r = [...document.querySelectorAll('.ledger .lg:not(.xtra) .lr')].slice(0, 3); for (const e of r) { if (!S.on()) return; e.classList.add('tglow'); await S.wait(750); e.classList.remove('tglow'); } } },
+      { t: 'How fresh is each figure?', tab: 'cov', el: () => $('.ovc .src'), top: () => $('.ovc .src'), wide: true,
+        b: 'Prices are delayed, by about 15 minutes at best. The highlighted line shows when they were last checked; outside trading hours you see the last close.',
+        x: () => '<ul class="pace"><li class="p1"><i></i>' + text(['Through the trading day', 'Share prices, and what moves with them: price / NTA, yields, P/E']) + '</li><li class="p2"><i></i>' + text(['After the close', 'Analyst targets and estimates']) + '</li><li class="p3"><i></i>' + text(['Reviewed weekly', 'News, calendar, interest rates']) + '</li><li class="p4"><i></i>' + text(['When a company reports', 'Revenue, occupancy, debt and NTA (' + nta() + ')']) + '</li></ul>' },
+      { t: 'Open a company', tab: 'cov', el: () => state.tab === 'SHUR' ? $('.phead') : $('.lh'), top: () => state.tab === 'SHUR' ? $('.subnav') : $('.lh'),
+        b: 'Click a company name for its own page: price, returns, valuation against the other two, operations by country, results and call transcripts.',
+        go: async (S) => { await S.wait(500); await S.click('.lh a[data-k=SHUR]', () => showTab('SHUR')); } },
+      { t: 'Move around a long page', tab: 'SHUR', phone: 'Each page is a list of sections. Tap one to open it, tap again to close it.', el: () => PHONE.matches ? S_fold() : toc, top: () => PHONE.matches ? S_fold() : null,
+        b: 'Every page has this marker on its right edge. Hover over it to see what the page contains, then click a heading to go there.',
+        go: async (S) => { if (PHONE.matches) { const f = S_fold(); await S.wait(500); await S.click(f.querySelector('summary'), () => { f.open = true; }); return; }
+          await S.move(toc); if (!S.on()) return; openToc(true); await S.wait(900); const b = [...toc.querySelectorAll('button')].find((q) => /Valuation/.test(q.textContent)); await S.click(b, () => b.click()); }, end: () => openToc(false) },
+      { t: 'See the price in context', tab: 'comps', el: () => vis($('.rwrap')) || $('.rwrap'), top: () => $('.rwrap'), pre: () => { const f = $('.rwrap') && $('.rwrap').closest('details'); if (f) f.open = true; },
+        b: 'Comps puts the three side by side. Here the same prices are measured against asset value, then the 52-week high, then analyst targets.',
+        go: async (S) => { for (const m of ['high', 'tgt', 'nta']) { await S.click('.meas [data-m=' + m + ']'); await S.wait(1300); } }, end: () => { base = 'nta'; if ($('.field')) paintField(); } },
+      { t: 'Every store, where it stands', tab: 'map', el: () => $('#mapwrap'), pre: () => scrollTo(0, 0),
+        b: () => fmt(ST.length) + ' stores at their exact location, covered companies and private chains. Zoom in and click one for its address and nearby competitors. Some Big Yellow stores are still to be added; the legend keeps count.',
+        go: async (S) => { await S.wait(900); if (!S.on()) return; map.flyTo([51.51, -0.12], 11, { duration: calm.matches ? 0 : 2.6 }); await S.wait(4600); if (!S.on()) return; map.flyTo([49.5, 6], 4, { duration: calm.matches ? 0 : 1.8 }); }, end: () => map.setView([49.5, 6], PHONE.matches ? 3 : 4, { animate: false }) },
+      { t: 'What the other tabs hold', tab: 'map', el: () => PHONE.matches ? $('.bnav') : $('.tabs'), keep: true, up: true,
+        b: '', x: () => '<ul class="holds">' + [['peers', 'Peers', 'Other listed names, and the private capital behind the platforms'], ['land', 'Landscape', 'Which company operates where, by country'], ['macro', 'Macro', 'Policy rates, bond yields and housing'], ['live', 'News', 'What moved the sector, and the results calendar']].map((q) => '<li data-h="' + q[0] + '">' + text([q[1], q[2]]) + '</li>').join('') + '</ul>' + (PHONE.matches ? '<p>Landscape, Macro and News are under More.</p>' : ''),
+        go: async (S) => { for (const id of ['peers', 'land', 'macro', 'live']) { if (!S.on()) return; card.querySelectorAll('.holds li').forEach((l) => l.classList.toggle('now', l.dataset.h === id)); const e = PHONE.matches ? $('.bnav [data-id=' + id + ']') || $('.bnav [data-id=more]') : $('.tabs [data-id=' + id + ']'); await S.move(e); await S.wait(1150); } card.querySelectorAll('.holds li').forEach((l) => l.classList.remove('now')); } },
+      { t: 'Check any number', tab: 'sources', el: () => $('#doc table.t'), top: () => $('#doc h2'),
+        b: 'Sources lists where each dataset comes from and how old it is. Across the dashboard, a small letter tells you what kind of figure you are looking at:',
+        x: () => '<ul class="tags">' + [['R', 'Reported', 'straight from a source document'], ['D', 'Derived', 'calculated from reported figures'], ['E', 'Estimated', 'approximate, check before quoting'], ['A', 'Assumed', 'an assumption, or data still to come']].map((q) => '<li><span class="pv ' + q[0] + '">' + q[0] + '</span><div>' + text([q[1], q[2]]) + '</div></li>').join('') + '</ul>' },
+      { t: 'Or just search', tab: 'sources', el: () => mix([PHONE.matches ? $('.site-header') : $('.gsearch'), $('#gres.on')]), keep: true,
+        b: () => 'Find any company, country or figure from here.' + (PHONE.matches ? ' To see this tour again, open More.' : ' The moon switches to dark mode, and the question mark replays this tour.'), next: 'Start exploring',
+        pre: () => { if (PHONE.matches) $('.site-header').classList.add('searching'); scrollTo(0, 0); },
+        go: async (S) => { const q = document.getElementById('gq'); await S.move(q); for (let i = 1; i <= 9; i++) { if (!S.on()) return; q.value = 'occupancy'.slice(0, i); await S.wait(95); } q.dispatchEvent(new Event('input')); },
+        end: () => { const q = document.getElementById('gq'); q.value = ''; document.getElementById('gres').classList.remove('on'); $('.site-header').classList.remove('searching'); } }
+    ];
+    const S_fold = () => [...document.querySelectorAll('.fold')].find((f) => /Valuation/.test(f.textContent)) || $('.fold');
+
+    // ---- the light follows its target every frame, so scrolling, resizing and live refreshes never leave it behind
+    function area() { const phone = PHONE.matches, s = STOPS[at], bar = $('.appbar').getBoundingClientRect().bottom, ch = card.offsetHeight;
+      return { l: 6, r: innerWidth - 6, t: s && s.keep ? 6 : bar + 4, b: phone && !(s && s.up) ? innerHeight - ch - 22 : innerHeight - 8 }; }
+    function frame() {
+      raf = requestAnimationFrame(frame); const s = STOPS[at]; if (!s || !root.classList.contains('live')) return;
+      let r = s.el(); if (r instanceof Element) r = r.getBoundingClientRect(); const A = area();
+      if (r && r.right > r.left) { const p = s.keep ? 6 : 12; tgt = [Math.max(A.l, r.left - p), Math.max(A.t, r.top - p), Math.min(A.r, r.right + p), Math.min(A.b, r.bottom + p)]; if (tgt[3] - tgt[1] < 24) tgt = [A.l, A.t, A.r, A.t + 24]; }
+      if (!tgt) return; if (!cur || calm.matches) cur = tgt.slice(); const k = .15; cur = cur.map((v, i) => Math.abs(tgt[i] - v) < .3 ? tgt[i] : v + (tgt[i] - v) * k);
+      hole.style.transform = 'translate(' + cur[0] + 'px,' + cur[1] + 'px)'; hole.style.width = Math.max(0, cur[2] - cur[0]) + 'px'; hole.style.height = Math.max(0, cur[3] - cur[1]) + 'px';
+      place(s);
+    }
+    let cp = null;
+    function place(s) {
+      const w = card.offsetWidth, h = card.offsetHeight, m = 18; let x, y;
+      if (PHONE.matches) { x = (innerWidth - w) / 2; y = s.up ? innerHeight - h - $('.bnav').offsetHeight - 20 : innerHeight - h - 10; }
+      else { const [l, t, r, b] = tgt, mid = Math.max(m, Math.min(innerWidth - w - m, (l + r) / 2 - w / 2)), my = Math.max(76, Math.min(innerHeight - h - m, (t + b) / 2 - h / 2));
+        if (l - w - m > m) { x = l - w - m; y = my; } else if (innerWidth - r - w - m > m) { x = r + m; y = my; } else if (innerHeight - b - h - m > m) { x = mid; y = b + m; } else if (t - h - m > 70) { x = mid; y = t - h - m; } else { x = innerWidth - w - 64; y = innerHeight - h - 28; } }
+      if (!cp || calm.matches) cp = [x, y]; cp = [cp[0] + (x - cp[0]) * .16, cp[1] + (y - cp[1]) * .16]; card.style.transform = 'translate(' + cp[0].toFixed(1) + 'px,' + cp[1].toFixed(1) + 'px)';
+    }
+
+    // ---- hands: a pointer that moves to a control and presses it
+    function hands(id) {
+      const on = () => touring && id === run, wait = (ms) => new Promise((f) => setTimeout(f, ms));
+      const move = async (e) => { if (typeof e === 'string') e = $(e); if (!on() || !e) return; const r = e.getBoundingClientRect(); ghost.classList.add('on'); ghost.style.transform = 'translate(' + (r.left + Math.min(r.width * .6, r.width - 6)) + 'px,' + (r.top + r.height * .6) + 'px)'; await wait(calm.matches ? 0 : 760); };
+      return { on, wait, move, click: async (e, fn) => { const el = typeof e === 'string' ? $(e) : e; await move(el); if (!on() || !el) return; ghost.classList.remove('press'); void ghost.offsetWidth; ghost.classList.add('press'); await wait(calm.matches ? 0 : 170); if (!on()) return; if (fn) fn(); else (typeof e === 'string' ? $(e) : el).click(); } };
+    }
+
+    async function show(i) {
+      const old = STOPS[at]; if (root.classList.contains('live') && old && old.end) old.end(); ghost.classList.remove('on');
+      at = i; const s = STOPS[i], id = ++run, S = hands(id), val = (v) => typeof v === 'function' ? v() : v;
+      if (state.tab !== s.tab) { showTab(s.tab); const d = document.getElementById('doc'); d.classList.remove('tin'); void d.offsetWidth; d.classList.add('tin'); }
+      if (s.pre) s.pre();
+      const b = PHONE.matches && s.phone ? s.phone : val(s.b);
+      card.classList.toggle('wide', !!s.wide); card.innerHTML = '<div class="tb"><h2 id="tourT" tabindex="-1">' + s.t + '</h2>' + (b ? '<p>' + b + '</p>' : '') + (s.x ? s.x() : '') + '</div><div class="tprog" role="img" aria-label="Stop ' + (i + 1) + ' of ' + STOPS.length + '">' + STOPS.map((q, j) => '<i class="' + (j < i ? 'was' : j === i ? 'now' : '') + '"></i>').join('') + '</div>' +
+        '<div class="tf"><button class="tskip">' + (i === STOPS.length - 1 ? 'Close' : 'Skip tour') + '</button><span></span>' + (i ? '<button class="tback">Back</button>' : '') + '<button class="tnext">' + (s.next || 'Next') + '</button></div>';
+      card.querySelector('.tskip').onclick = () => stop(false); card.querySelector('.tnext').onclick = () => i === STOPS.length - 1 ? stop(true) : show(i + 1); const bk = card.querySelector('.tback'); if (bk) bk.onclick = () => show(i - 1);
+      card.querySelector('.tnext').focus({ preventScroll: true });
+      const settle = () => { const e = s.top && s.top(); if (e) scrollTo({ top: Math.max(0, scrollY + e.getBoundingClientRect().top - $('.appbar').offsetHeight - 26), behavior: calm.matches ? 'auto' : 'smooth' }); };
+      root.classList.add('live'); requestAnimationFrame(settle); await S.wait(950); if (S.on() && s.go) { try { await s.go(S); if (S.on()) { await S.wait(500); ghost.classList.remove('on'); } } catch (e) { console.warn('tour', e); } }
+      if (S.on() && s.tab === 'cov' && state.tab === 'SHUR') { await S.wait(80); settle(); }
+    }
+
+    function build() {
+      root = document.createElement('div'); root.className = 'tour'; root.innerHTML = '<div class="tcover"></div><div class="thole"></div><div class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 2.500l13.500 11.200-6 .8 3.500 6.700-2.900 1.500-3.400-6.800L5 20z" fill="#111" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg><i></i></div><div class="tcard" role="dialog" aria-modal="true" aria-labelledby="tourT"></div>';
+      document.body.appendChild(root); hole = root.querySelector('.thole'); card = root.querySelector('.tcard'); ghost = root.querySelector('.ghost');
+      // keep the tour's own clicks away from the page's outside-click handlers
+      root.addEventListener('click', (e) => e.stopPropagation());
+      touring = true; cur = tgt = cp = null; focusBack = document.activeElement; raf = requestAnimationFrame(frame); addEventListener('keydown', keys, true);
+    }
+    function keys(e) {
+      if (root) root.classList.add('kb');
+      if (!touring) return; const live = root.classList.contains('live');
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); live ? stop(false) : leave(false); }
+      else if (live && e.key === 'ArrowRight') { e.preventDefault(); if (at < STOPS.length - 1) show(at + 1); } else if (live && e.key === 'ArrowLeft') { e.preventDefault(); if (at) show(at - 1); }
+      else if (e.key === 'Tab') { const f = [...root.querySelectorAll('button')].filter((b) => b.offsetParent || b.getClientRects().length); if (!f.length) return; const i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+      else if (e.key === '/') { e.preventDefault(); e.stopPropagation(); }
+    }
+    function stop(home) {
+      const s = STOPS[at]; run++; if (s && s.end) s.end(); setSeen(); touring = false; cancelAnimationFrame(raf); removeEventListener('keydown', keys, true);
+      root.classList.add('bye'); const r = root; setTimeout(() => r.remove(), 380); if (PC.pcOv) PC.pcOv.period = '1Y'; if (home) { showTab('cov'); scrollTo(0, 0); } if (focusBack && focusBack.focus) focusBack.focus({ preventScroll: true });
+    }
+
+    // ---- opening: the real price lines draw themselves across the page, then settle into the chart they belong to
+    let opening = null;
+    function linePaths() { const ch = CH.pcOv; if (!ch) return []; return ch.data.datasets.map((d, i) => { const p = ch.getDatasetMeta(i).data.map((m, j) => d.data[j] == null ? null : [m.x, m.y]).filter(Boolean); return { d: 'M' + p.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'), c: d.borderColor, e: p[p.length - 1], n: SM[d._k] ? SM[d._k].name : '', k: d._k, w: d.borderWidth }; }).filter((l) => l.e); }
+    function open() {
+      if (!CH.pcOv) { build(); show(0); return; }
+      build(); const o = document.createElement('div'); o.className = 'topen'; opening = o; const L0 = linePaths(), a = CH.pcOv.chartArea, ph = PHONE.matches;
+      const big = { x: innerWidth * (ph ? .06 : .05), y: innerHeight * (ph ? .54 : .47), w: innerWidth * (ph ? .88 : .8), h: innerHeight * (ph ? .36 : .44) }, sx = big.w / (a.right - a.left), sy = big.h / (a.bottom - a.top);
+      o.innerHTML = '<svg class="tlines" aria-hidden="true"><g style="transform:translate(' + (big.x - a.left * sx) + 'px,' + (big.y - a.top * sy) + 'px) scale(' + sx + ',' + sy + ')">' + L0.map((l) => '<path d="' + l.d + '" fill="none" stroke="' + l.c + '" stroke-width="' + (KEYS.includes(l.k) ? 3 : 1.5) + '" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"' + (KEYS.includes(l.k) ? '' : ' opacity=".5"') + '/>').join('') + '</g></svg>' +
+        '<div class="tnames" aria-hidden="true">' + L0.filter((l) => KEYS.includes(l.k)).sort((p, q) => p.e[1] - q.e[1]).map((l) => ({ l, y: big.y + (l.e[1] - a.top) * sy })).map((q, i, A) => { if (i && q.y < A[i - 1].y + 24) q.y = A[i - 1].y + 24; return '<span style="left:' + (big.x + (l_x(q.l) - a.left) * sx + 12) + 'px;top:' + q.y + 'px;color:' + q.l.c + '">' + q.l.n + '</span>'; }).join('') + '</div>' +
+        '<div class="thello" role="dialog" aria-modal="true" aria-labelledby="helloT"><h2 id="helloT">European self storage, in one place</h2><p>Prices, operations, valuation and every store for Shurgard, Safestore and Big Yellow. New here? Ten short stops show you where everything is and how current it is.</p><div><button class="tnext go">Show me around</button><button class="tskip">Skip, I’ll explore myself</button></div></div>';
+      root.appendChild(o); o.querySelector('.go').onclick = () => leave(true); o.querySelector('.tskip').onclick = () => leave(false); setTimeout(() => o.querySelector('.go') && o.querySelector('.go').focus({ preventScroll: true }), 60);
+    }
+    const l_x = (l) => l.e[0];
+    function leave(tour) {
+      const o = opening; if (!o) return; opening = null; if (state.tab !== 'cov') showTab('cov'); scrollTo(0, 0);
+      const cv = CH.pcOv && CH.pcOv.canvas.getBoundingClientRect(), g = o.querySelector('g'), L1 = linePaths(); if (g && L1.length === g.children.length) [...g.children].forEach((p, i) => p.setAttribute('d', L1[i].d));
+      o.classList.add('land'); if (cv && g) g.style.transform = 'translate(' + cv.left + 'px,' + cv.top + 'px) scale(1,1)';
+      const T = calm.matches ? 0 : 1050; setTimeout(() => o.classList.add('gone'), T); setTimeout(() => { o.remove(); if (tour && touring) show(0); else if (!tour) stop(false); }, T + (calm.matches ? 0 : 320));
+      if (!tour) setSeen();
+    }
+
+    // ---- ways in
+    const q = document.createElement('button'); q.className = 'thm tq'; q.title = 'Take the tour'; q.setAttribute('aria-label', 'Take the tour'); q.innerHTML = svg('qm', '<circle cx="12" cy="12" r="9"/><path d="M9.300 9.300a2.800 2.800 0 1 1 3.900 2.600c-.8.4-1.200.9-1.200 1.800M12 17v.01"/>');
+    thm.before(q); const start = () => { if (touring) return; if (state.tab !== 'cov') showTab('cov'); scrollTo(0, 0); setTimeout(open, 60); }; q.addEventListener('click', start);
+    const sheet = $('.sheet .body'); if (sheet) { const b = document.createElement('button'); b.className = 'sh-i'; b.innerHTML = '<b>Take the tour</b><span>Ten short stops through the dashboard</span>'; b.addEventListener('click', (e) => { e.stopPropagation(); const d = b.closest('dialog'); if (d.open) d.close(); start(); }); sheet.insertBefore(b, sheet.querySelector('.sh-n')); }
+    return { first: () => { if (/[?&]tour\b/.test(location.search) || (!seen() && !(window.__H0 || ''))) open(); } };
+  })();
+
   // ---- wipe a price chart in only when the reader changes its period
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.pp'); if (!b) return; const w = b.closest('[id$=_w]'); if (w) window.__reveal.add(w.id.slice(0, -2)); }, true);
 
@@ -3150,11 +3351,12 @@ const SN = { IPRP: 'Property ETF', SSS: 'Stor-Age', CITY: 'Cityvarasto', SRE: 'S
   const showBase = showTab; let first = true;
   showTab = function (id, after) {
     const run = () => { showBase(id, after); document.body.dataset.tab = id; moveMark(); buildToc(); if (id === 'map') fitOnce(after); };
-    if (first || !document.startViewTransition || calm.matches || document.hidden || id === state.tab) { first = false; return run(); }
+    if (first || !document.startViewTransition || calm.matches || document.hidden || touring || id === state.tab) { first = false; return run(); }
     const t = document.startViewTransition(run); [t.ready, t.finished, t.updateCallbackDone].forEach((p) => p.catch(() => {}));
   };
   const h0 = (window.__H0 || '').replace('#tab-', '');
   showTab(ROUTES.includes(h0) ? h0 : 'cov');
+  TOUR.first();
 })();
 
 </script>

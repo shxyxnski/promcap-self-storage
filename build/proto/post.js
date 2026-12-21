@@ -188,6 +188,7 @@ const SN = { IPRP: 'Property ETF', SSS: 'Stor-Age', CITY: 'Cityvarasto', SRE: 'S
   renderDoc = function (id) { renderBase(id); fold(id); held = false; buildToc(); };
   PHONE.addEventListener('change', () => { if (state.tab !== 'map') renderDoc(state.tab); });
 
+/*TOUR*/
   // ---- wipe a price chart in only when the reader changes its period
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.pp'); if (!b) return; const w = b.closest('[id$=_w]'); if (w) window.__reveal.add(w.id.slice(0, -2)); }, true);
 
@@ -195,9 +196,10 @@ const SN = { IPRP: 'Property ETF', SSS: 'Stor-Age', CITY: 'Cityvarasto', SRE: 'S
   const showBase = showTab; let first = true;
   showTab = function (id, after) {
     const run = () => { showBase(id, after); document.body.dataset.tab = id; moveMark(); buildToc(); if (id === 'map') fitOnce(after); };
-    if (first || !document.startViewTransition || calm.matches || document.hidden || id === state.tab) { first = false; return run(); }
+    if (first || !document.startViewTransition || calm.matches || document.hidden || touring || id === state.tab) { first = false; return run(); }
     const t = document.startViewTransition(run); [t.ready, t.finished, t.updateCallbackDone].forEach((p) => p.catch(() => {}));
   };
   const h0 = (window.__H0 || '').replace('#tab-', '');
   showTab(ROUTES.includes(h0) ? h0 : 'cov');
+  TOUR.first();
 })();

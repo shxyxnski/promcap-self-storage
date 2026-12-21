@@ -33,3 +33,6 @@ Always run both after changing data or code, and commit index.html and classic/i
 
 ## Address
 The site is served at https://selfstorage.shakerishayan.com. Never delete the CNAME file in the repo root: it holds that address.
+
+## First-visit tour
+The tour (build/proto/tour.js) points at real elements of the page. If a section it names is moved or renamed, update the matching stop. Its freshness table must stay true: if the update schedule changes, change that text too. Open `/?tour` to replay it.
