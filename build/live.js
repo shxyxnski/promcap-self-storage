@@ -4,8 +4,9 @@ var INTRA = INTRA || {};   // key -> [[epoch seconds, price], ...] for today's s
 var LIVE_J = null, LIVE_AT = null;
 const _avUpdate = liveUpdate;
 async function liveYahoo() {
-  let j = null;
-  try { const r = await fetch(LIVE_URL + '?t=' + Math.floor(Date.now() / 120000), { cache: 'no-store' }); if (r.ok) j = await r.json(); } catch (e) {}
+  // two copies of the same file: GitHub's raw address (fastest) and this site's own (works where a company network blocks GitHub). Newest wins.
+  const get = async (u) => { try { const r = await fetch(u + '?t=' + Math.floor(Date.now() / 120000), { cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined }); const x = r.ok ? await r.json() : null; return x && x.d && x.asof ? x : null; } catch (e) { return null; } };
+  const j = (await Promise.all([LIVE_URL].concat(/^http/.test(location.protocol) ? [location.origin + '/live.json'] : []).map(get))).filter(Boolean).sort((a, b) => Date.parse(b.asof) - Date.parse(a.asof))[0];
   if (!j || !j.d || Date.now() - Date.parse(j.asof) > 4 * 864e5) return false;
   LIVE_J = j;
   Object.keys(SM).concat(['FX']).forEach((k) => {

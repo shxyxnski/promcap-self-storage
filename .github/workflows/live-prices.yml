@@ -1,6 +1,6 @@
 name: Live prices (Yahoo Finance)
 # Writes live.json to the live-data branch. The dashboard reads it from raw.githubusercontent.com,
-# so these updates never rebuild the site or add commits to main.
+# with a second copy at /live.json on the site itself for networks that block GitHub's raw address.
 #
 # GitHub starts scheduled runs hours late or not at all, so one run per day does the work: a run that starts in
 # trading hours refreshes every 15 minutes, and after five hours hands over to a new run until the close.
@@ -18,6 +18,7 @@ concurrency: { group: live-prices, cancel-in-progress: false }
 permissions:
   contents: write
   actions: write      # to start the follow-on run
+  pages: write        # to republish the site after updating /live.json
 jobs:
   prices:
     runs-on: ubuntu-latest
@@ -44,11 +45,20 @@ jobs:
               && git add live.json && git commit -qm "Live prices $(date -u +%FT%TZ)" \
               && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live-data )
           }
+          mirror() {    # same file on the site's own domain; a push from an Action does not republish the site, so ask for it
+            for n in 1 2 3; do
+              git fetch -q --depth 1 origin main && git checkout -q -f -B mirror FETCH_HEAD && cp prev.json live.json \
+                && git add live.json && git -c user.name="live-prices bot" -c user.email="actions@users.noreply.github.com" commit -qm "Live prices" \
+                && git push -q origin mirror:main && gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status && return 0
+              sleep 5
+            done
+            echo "::warning::site copy not updated at $(date -u +%T)"
+          }
           end=$(( $(date +%s) + 5*3600 )); export STATS=true; good=0; first=1
           while :; do
             next=$(( $(date +%s) + 900 ))
             if timeout 600 python build/live_prices.py prev.json live.json && publish; then
-              cp live.json prev.json; good=$((good+1)); [ $first = 1 ] && export STATS=false; first=0
+              cp live.json prev.json; mirror; good=$((good+1)); [ $first = 1 ] && export STATS=false; first=0
             else echo "::warning::refresh failed at $(date -u +%T)"; fi
             trading || break
             if [ "$(date +%s)" -ge "$end" ]; then
