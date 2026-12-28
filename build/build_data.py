@@ -1,7 +1,7 @@
 """Builds eu_data.json for the European Self Storage Monitor. Every number carries a source; see SOURCES at the bottom."""
 import json
 
-TODAY = '2026-12-21'
+TODAY = '2026-12-28'
 FX = {'GBPEUR': 1.1964, 'asof': '2026-12-15', 'src': 'Currency.Wiki mid-rate, 15 Dec 2026 (EUR/GBP 0.8358)'}
 
 # ---------------------------------------------------------------- country shapes (Natural Earth 1:50m, public domain)
@@ -147,7 +147,6 @@ MACRO = {
  'flats': {'EU, all': 0.48, 'EU, cities': 0.73, 'Spain': 0.653, 'Greece': 0.598, 'Ireland (houses: 90%)': 0.10}}
 
 UPCOMING = [
- ['2026-12-23', 'ECB', 'ECB rate rise to 2.75% takes effect', 'R'],
  ['2026-12-31', 'BYG', 'Big Yellow ex-dividend (23.8p interim)', 'R'],
  ['2027-01-14', 'SAFE', 'Safestore FY2026 results (year to 31 Oct), first NTA since Apr', 'R'],
  ['2027-01-20', 'BYG', 'Big Yellow Q3 trading update (date estimated from Jan-26 pattern)', 'E'],
@@ -157,7 +156,10 @@ UPCOMING = [
  ['2027-05-17', 'BYG', 'Big Yellow FY2027 results (Yahoo calendar; unconfirmed)', 'E']]
 
 NEWS = [
+ ['2026-12-22', 'Peers', 'Cityvarasto buys Helsinki Varastot (M2 Self Storage, about 725 m² in Ullanlinna), its 13th acquisition of 2026', 'https://www.placera.se/pressmeddelanden/cityvarasto-cityvarasto-has-acquired-helsinki-varastot-in-ullanlinna-20261222'],
+ ['2026-12-18', 'BYG', 'Ancora (more than 4%) threatens to requisition an EGM to push the Big Yellow board to engage with bidders (Sky News)', 'https://hedgeweek.com/news/ancora-threatens-egm-over-big-yellow-boards-approach-to-takeover-interest'],
  ['2026-12-17', 'Rates', 'ECB raises deposit rate to 2.75%, third hike of 2026', 'https://stockanalysis.com/news/ecb-raises-rates-december-2026/'],
+ ['2026-12-17', 'Deals', 'Spectrum Storage Group (Storebox UK, Lovespace; backed by Oakglen) buys Boxx Storage and Make Space: nine UK sites, 260,000 sq ft, taking it to 38', 'https://www.insideselfstorage.com/acquisitions-buying/spectrum-storage-group-acquires-boxx-storage-and-make-space-self-storage-in-the-uk'],
  ['2026-12-17', 'Rates', 'Bank of England holds at 4% on a 5–4 vote; four members wanted a hike', 'https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026?type=content'],
  ['2026-12-14', 'Brokers', 'KBC Securities and Van Lanschot Kempen launch Falcore, their 50/50 equities joint venture', 'https://www.ideal-investisseur.fr/en/stock-news/kbc-securities-and-van-lanschot-kempen-launch-falcore-their-joint-equities-brokerage-company/31642.html'],
  ['2026-11-26', 'SAFE', 'Safestore Q4: revenue +2.9% CER, LFL +0.7%; Paris LFL −3.9%, expansion markets +12.0%', 'https://www.proactiveinvestors.com/companies/news/1102490'],
@@ -247,6 +249,7 @@ PRIVCAP = [
  ['Patron Capital and DeA Capital', 'New French regional platform', 'First assets Oct 2026; Safestore holds 10%. DeA Capital S.p.A. is listed in Milan', 'https://www.bclplaw.com/en-US/events-insights-news/bclp-advises-patron-capital-and-dea-capital-on-a-french-self-storage-platform.html'],
  ['QuadReal (British Columbia pension manager)', 'Cinch Self Storage (UK)', 'Acquired, H1 2026', 'https://www.savills.co.uk/research_articles/229130/393075-0'],
  ['Fremont Group (Bechtel family office)', 'Bluespace (Spain, Portugal, France, Italy)', 'Owner since 2014', 'https://www.bluespace.es/wp-content/uploads/2025/07/Bluespace-ESG-Report-2024_EN_compressed.pdf'],
+ ['Oakglen (via LBS Properties)', 'Spectrum Storage Group (Storebox UK and Lovespace)', 'Lead investor; backed the Dec 2026 purchase of Boxx Storage and Make Space (nine sites), taking Spectrum to 38 UK sites', 'https://www.insideselfstorage.com/acquisitions-buying/spectrum-storage-group-acquires-boxx-storage-and-make-space-self-storage-in-the-uk'],
  ['Davidson Kempner and Pithos Capital', 'UK Storage Company', 'Bought from the founders', 'https://www.oaklins.com/news/en-CZ/228377-large-independent-uk-self-storage-business-acquired-by-global-investor-syndicate/'],
  ['CapitaLand Investment (listed in Singapore)', 'Access Self Storage (UK, about 57 stores)', 'Reported agreement to buy for just over £1bn; paperwork not signed at the time of the report', 'https://bmmagazine.co.uk/news/temasek-capitaland-access-self-storage-uk-deal/']]
 BACKER = {'Bluespace': 'Fremont Group (Bechtel family office), since 2014', 'Access': 'Lalji family; CapitaLand reported to have agreed a £1bn+ purchase', 'UKSC': 'Davidson Kempner and Pithos Capital', 'Homebox': 'Groupe Rousselet (founding family)'}
@@ -303,8 +306,8 @@ SOURCES = [
  ['Analyst targets, ratings, EPS estimates', 'Yahoo Finance consensus snapshot (not FactSet)', '2026-12-20', 'R', 'https://finance.yahoo.com/quote/BYG.L/analysis/', 14],
  ['Listed peer universe: prices, multiples, targets', 'Yahoo Finance quoteSummary and 5-year history (indirect and adjacent names 21 Dec 2026)', '2026-12-21', 'R', 'https://finance.yahoo.com/quote/SRE.L/key-statistics/', 7],
  ['Indirect exposure: Sirius, Renta Corporación', 'Sirius RNS 25 Jun 2026 and FY26 call; Renta H1 2026 results (29 Jul 2026)', '2026-07-29', 'R', 'https://www.investegate.co.uk/announcement/rns/sirius-real-estate-ltd---sre/uk-disposals-and-self-storage-acquisitions-update/9635328', 200],
- ['Private capital and take-privates', 'IPE Real Assets, FEDESSA 2026, Savills 2026, company releases', '2026-12-09', 'R', 'https://www.fedessa.org/static/7c2fa87c-afc0-4fc5-8948430c5d43e563/FEDESSAAnnualIndustryReport2026web.pdf', 200],
- ['Results documents and transcripts', 'Company IR sites (checked 21 Dec 2026); Quartr transcripts', '2026-12-21', 'R', 'https://www.shurgard.com/corporate/investors/reports-and-presentations', 60],
+ ['Private capital and take-privates', 'IPE Real Assets, FEDESSA 2026, Savills 2026, Inside Self-Storage, company releases', '2026-12-17', 'R', 'https://www.fedessa.org/static/7c2fa87c-afc0-4fc5-8948430c5d43e563/FEDESSAAnnualIndustryReport2026web.pdf', 200],
+ ['Results documents and transcripts', 'Company IR sites and Quartr event list (checked 28 Dec 2026: no new documents); Quartr transcripts', '2026-12-28', 'R', 'https://www.shurgard.com/corporate/investors/reports-and-presentations', 60],
  ['Share price history (5 years) and benchmarks', 'Yahoo Finance; daily top-up from Alpha Vantage when the file opens', '2026-12-18', 'R', 'https://finance.yahoo.com/quote/SHUR.BR/history/', 5],
  ['FactSet consensus NTA, DPS, multiples history', 'Not yet loaded: FactSet screenshots requested', None, 'A', '', 0],
  ['Exact store locations (Shurgard)', 'Shurgard store finder, shurgard.com (365 stores incl. 3 not yet open)', '2026-12-21', 'R', 'https://www.shurgard.com/corporate/about-shurgard/all-stores', 90],
